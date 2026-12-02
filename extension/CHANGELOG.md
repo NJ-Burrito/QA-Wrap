@@ -6,6 +6,10 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 Not shown to users: a release copies its own `## <version>` section only. Rename this heading to the new version when it is cut.
 
+### Changed
+
+- Settings > About shows Nader Alzghoul's animated signature (it writes itself on hover and flourishes on click; it stays still for people who prefer reduced motion).
+
 ## 3.10.4, 2026-11-28
 
 ### Changed
