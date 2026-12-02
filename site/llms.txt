@@ -34,6 +34,7 @@
 - [Story-Wrap](https://nj-burrito.github.io/story-wrap/): source at https://github.com/NJ-Burrito/Story-Wrap
 - [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): free Windows RAM cleaner
 - [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts
+- [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends
 - [Portfolio](https://nj-burrito.github.io/): Nader Alzghoul's work
 
 ## About the maker
