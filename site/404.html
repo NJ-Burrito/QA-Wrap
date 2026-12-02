@@ -6,17 +6,95 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
 <title>Page not found | QA-Wrap</title>
-<meta name="description" content="This page does not exist. Go to QA-Wrap, the free open-source bug report extension for QA testers.">
+<meta name="description" content="This page does not exist. QA-Wrap wrote the bug report for it: the address, the steps, expected and actual.">
 <link rel="icon" href="https://nj-burrito.github.io/QA-Wrap/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://nj-burrito.github.io/QA-Wrap/assets/thmanyah.css">
-<style>body{margin:0;font-family:"Thmanyah Sans",system-ui,sans-serif;background:#1D2024;color:#f2f2f2;display:grid;min-height:100vh;place-items:center;text-align:center;padding:16px}main{max-width:32rem}a{color:#7dd3c8}h1{font-size:2rem;margin:0 0 .5rem}p{margin:.5rem 0 1rem;line-height:1.6}</style>
+<link rel="stylesheet" href="https://nj-burrito.github.io/QA-Wrap/assets/site.css">
+<style>
+/* The 404 is a QA-Wrap report: same tokens as the site, the report window of the product shots. */
+body{background:var(--surface-sunken)}
+.br{padding:clamp(1rem,5vw,3rem) var(--gutter)}
+.rep{max-width:42rem;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-2)}
+.rep-bar{display:flex;align-items:center;gap:.6rem;padding:.35rem 1rem;border-bottom:1px solid var(--border);background:var(--surface-sunken)}
+.rep-bar img{display:block;width:24px;height:24px}
+.rep-brand{font-family:var(--display);font-weight:700;font-size:1.1rem}
+.rep-draft{color:var(--text-muted);font-size:.9rem}
+.rep-sw{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 .4rem;font-weight:700}
+.rep-body{padding:clamp(1.1rem,4vw,1.75rem)}
+.rep-top{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:0 0 .75rem;color:var(--text-muted);font-size:.92rem}
+.rep-pill{background:color-mix(in srgb,var(--petra) 16%,transparent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:.05rem .75rem}
+.rep h1{font-size:clamp(1.45rem,5.2vw,2rem);overflow-wrap:anywhere;margin-bottom:1rem}
+.rep h2{font-family:var(--font);font-size:1rem;font-weight:700;letter-spacing:0;margin:1.5rem 0 .5rem}
+.rep dl{display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1.25rem;margin:0}
+.rep section{margin:0}
+.rep dt{margin:0;font-weight:700;color:var(--text-muted)}
+.rep dd{margin:0;color:var(--text);overflow-wrap:anywhere}
+.rep ol{margin:0;padding-inline-start:1.4rem}
+.rep li{margin-bottom:.3rem;overflow-wrap:anywhere}
+.rep li:last-child{color:var(--accent-ink);font-weight:700}
+.rep .actions{margin-top:1.6rem}
+.rep .note{margin:.4rem 0 0}
+.rep .btn:hover,.rep .cta:hover{text-decoration:none}
+@media(max-width:30rem){.rep dl{grid-template-columns:1fr;gap:0}.rep dt{margin-top:.55rem}}
+@media(prefers-reduced-motion:reduce){.cta,.btn{transition:none}}
+</style>
 </head>
 <body>
-<main>
-<h1>Page not found</h1>
-<p lang="en" dir="ltr">This page does not exist. <a href="https://nj-burrito.github.io/QA-Wrap/">Go to QA-Wrap</a>, the free open-source bug report extension for QA testers.</p>
-<p lang="ar" dir="rtl">هذه الصفحة غير موجودة. <a href="https://nj-burrito.github.io/QA-Wrap/">انتقل إلى QA-Wrap</a>، إضافة المتصفح المجانية مفتوحة المصدر لتقارير الأخطاء لمختبري الجودة.</p>
+<main class="br" id="main">
+<article class="rep">
+<header class="rep-bar">
+<img src="https://nj-burrito.github.io/QA-Wrap/assets/favicon.svg" alt="" width="24" height="24">
+<span class="rep-brand">QA Wrap</span>
+<span class="rep-draft" id="draft">Report draft</span>
+<a class="rep-sw" id="sw" href="#ar" lang="ar" hreflang="ar">العربية</a>
+</header>
+<div class="rep-body">
+
+<section lang="en" dir="ltr" id="en">
+<p class="rep-top"><span class="rep-pill">Failed</span><time class="when"></time></p>
+<h1><bdi class="p" dir="ltr"></bdi> returns 404</h1>
+<dl>
+<dt>What broke</dt><dd>GET <bdi class="p" dir="ltr"></bdi> &middot; 404</dd>
+<dt>Where</dt><dd><bdi class="host" dir="ltr"></bdi></dd>
+<dt>Expected</dt><dd>A page.</dd>
+<dt>Actual</dt><dd>404, this page.</dd>
+<dt>Environment</dt><dd><bdi class="env" dir="ltr"></bdi></dd>
+</dl>
+<h2>Steps to reproduce</h2>
+<ol>
+<li>Open the address: <bdi class="url" dir="ltr"></bdi></li>
+<li>Wait for it to load.</li>
+<li>This page shows instead of the page.</li>
+</ol>
+<p class="actions"><a class="cta" href="https://nj-burrito.github.io/QA-Wrap/">Back to home</a><a class="btn rl" href="https://github.com/NJ-Burrito/QA-Wrap/issues/new/choose">Report a real broken link</a></p>
+<p class="note">Came here from a link on QA-Wrap's own site or README? Then the link is broken. The button above files this report for you.</p>
+</section>
+
+<section lang="ar" dir="rtl" id="ar">
+<p class="rep-top"><span class="rep-pill">فشل</span><time class="when"></time></p>
+<h1><bdi class="p" dir="ltr"></bdi> يرجع 404</h1>
+<dl>
+<dt>ما الذي تعطل</dt><dd>GET <bdi class="p" dir="ltr"></bdi> &middot; 404</dd>
+<dt>أين</dt><dd><bdi class="host" dir="ltr"></bdi></dd>
+<dt>المتوقع</dt><dd>صفحة.</dd>
+<dt>الفعلي</dt><dd>404، هذه الصفحة غير موجودة.</dd>
+<dt>البيئة</dt><dd><bdi class="env" dir="ltr"></bdi></dd>
+</dl>
+<h2>خطوات إعادة الإنتاج</h2>
+<ol>
+<li>افتح العنوان: <bdi class="url" dir="ltr"></bdi></li>
+<li>انتظر حتى يكتمل التحميل.</li>
+<li>تظهر هذه الصفحة بدل الصفحة المطلوبة.</li>
+</ol>
+<p class="actions"><a class="cta" href="https://nj-burrito.github.io/QA-Wrap/">العودة إلى الرئيسية</a><a class="btn rl" href="https://github.com/NJ-Burrito/QA-Wrap/issues/new/choose">أبلغ عن رابط معطل فعلي</a></p>
+<p class="note">جئت من رابط في موقع QA-Wrap أو في ملف README؟ إذن الرابط معطل. الزر أعلاه يفتح هذا البلاغ لك.</p>
+</section>
+
+</div>
+</article>
 </main>
+<script src="https://nj-burrito.github.io/QA-Wrap/assets/404.js"></script>
 </body>
 </html>
