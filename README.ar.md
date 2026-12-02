@@ -250,6 +250,11 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 - 🐙 [GitHub](https://github.com/NJ-Burrito): الشيفرة وكل المستودعات المفتوحة
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): ملف نادر
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
+</picture></a></p>
+
 ---
 
 حقوق النشر (c) 2026 نادر الزغول. مرخَّص بموجب [رخصة MIT](LICENSE). تحتفظ المكوّنات الخارجية برخصها: انظر [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

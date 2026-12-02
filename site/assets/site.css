@@ -512,6 +512,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-conte
 footer p { margin: 0; color: var(--on-band); font-weight: 600; }
 footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 footer li { margin: 0; }
+footer nj-signature { color: var(--on-band); --nj-sig-glow: var(--band-accent); inline-size: min(100%, 10rem); }
 footer a { color: var(--on-band-mid); text-decoration: none; }
 footer a:hover { color: var(--band-accent); text-decoration: underline; }
 

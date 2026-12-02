@@ -273,6 +273,11 @@ Run from source: `chrome://extensions` > Developer mode > **Load unpacked** > pi
 - 🐙 [GitHub](https://github.com/NJ-Burrito): the source and all the open repositories
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): Nader's profile
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
+
 ---
 
 Copyright (c) 2026 Nader Alzghoul. Released under the [MIT licence](LICENSE). Third-party components keep their own licences: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

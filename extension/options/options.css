@@ -380,6 +380,8 @@ dl.about { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-
 dl.about dt { font-weight: 600; color: var(--text-muted); }
 dl.about dd { margin: 0; }
 dl.about .mono { font-family: inherit; letter-spacing: 0.02em; }
+.about-signature { margin-block: var(--sp-4) 0; }
+.about-signature nj-signature { color: var(--text); --nj-sig-glow: var(--accent); inline-size: min(100%, 14rem); }
 /* Four links on one line, wrapping rather than stacking: they are a row of
    references, not four separate settings. */
 .legal-links { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3h); }
