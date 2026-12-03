@@ -15,6 +15,11 @@
 
 [![QA-Wrap animated banner](site/assets/banner.gif)](https://nj-burrito.github.io/QA-Wrap/)
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
+</picture></a></p>
+
 🌐 [الموقع](https://nj-burrito.github.io/QA-Wrap/) · ⬇️ [تنزيل آخر إصدار](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) · ✨ [الجديد](#الجديد) · 📥 [احصل عليها](#احصل-عليها) · ⚖️ [مقارنة](#مقارنة) · ❓ [أسئلة](#أسئلة) · 🚀 [التثبيت](#التثبيت) · 🔄 [التحديثات](#التحديثات) · 🔒 [الخصوصية](#الخصوصية) · 🧰 [أدوات أخرى](#عن-المشروع)
 
 **التثبيت:** على Edge وFirefox بنقرة واحدة من [إضافات Edge](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha) أو [إضافات Firefox](https://addons.mozilla.org/firefox/addon/qa-wrap/). وعلى Chrome سطر واحد يجلب الإصدار، ثم **تحميل الإضافة غير المضغوطة** ([الخطوات](#التثبيت)):
@@ -250,11 +255,6 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 - 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): [الشيفرة على GitHub](https://github.com/NJ-Burrito/Story-Wrap)
 - 🐙 [GitHub](https://github.com/NJ-Burrito): الشيفرة وكل المستودعات المفتوحة
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): ملف نادر
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
-  <img src="docs/signature/nj-signature-light.gif" alt="توقيع نادر الزغول" width="360">
-</picture></a></p>
 
 ---
 

@@ -21,6 +21,11 @@ By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/), an AI QA automa
 
 [![QA-Wrap animated banner](site/assets/banner.gif)](https://nj-burrito.github.io/QA-Wrap/)
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
+
 🌐 [Website](https://nj-burrito.github.io/QA-Wrap/) · ⬇️ [Download](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) · 📥 [Get it](#get) · ⚖️ [Compare](#compare) · ❓ [FAQ](#faq) · 🚀 [Install](#install) · ✨ [New](#new) · 🔄 [Updates](#updates) · 🔒 [Privacy](#privacy) · 🧰 [More tools](#about)
 
 </div>
@@ -273,11 +278,6 @@ Run from source: `chrome://extensions` > Developer mode > **Load unpacked** > pi
 - 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): [source on GitHub](https://github.com/NJ-Burrito/Story-Wrap)
 - 🐙 [GitHub](https://github.com/NJ-Burrito): the source and all the open repositories
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): Nader's profile
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
-  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a></p>
 
 ---
 
