@@ -6,8 +6,26 @@
 
 ### 🔒 لا شيء يغادر حاسوبك حتى ترسله إلى Jira أو أداة تتبع أو ويب هوك.
 
-[![Edge Add-ons](https://img.shields.io/badge/Edge-Add--ons-0078D7?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha)
-[![Firefox Add-ons](https://img.shields.io/badge/Firefox-Add--ons-FF7139?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/firefox/addon/qa-wrap/)
+<p align="center">
+  <a href="https://nj-burrito.github.io/QA-Wrap/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io%2FQA--Wrap-FF8A6E?labelColor=15181B" alt="website: nj-burrito.github.io/QA-Wrap"></a>
+  <a href="https://github.com/NJ-Burrito/QA-Wrap/actions/workflows/ci.yml"><img src="https://github.com/NJ-Burrito/QA-Wrap/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-FF8A6E?labelColor=15181B" alt="licence: MIT"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Chrome-116%2B-FF8A6E?labelColor=15181B&logo=googlechrome&logoColor=FF8A6E" alt="Chrome: 116+"></a>
+</p>
+
+<details>
+<summary>🏷️ شارات أخرى</summary>
+
+<p align="center">
+  <a href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><img src="https://img.shields.io/badge/Edge-Add--ons-FF8A6E?labelColor=15181B&logo=microsoftedge&logoColor=FF8A6E" alt="Edge: Add-ons"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><img src="https://img.shields.io/badge/Firefox-Add--ons-FF8A6E?labelColor=15181B&logo=firefoxbrowser&logoColor=FF8A6E" alt="Firefox: Add-ons"></a>
+  <a href="https://www.npmjs.com/package/qa-wrap-bridge"><img src="https://img.shields.io/badge/npm-qa--wrap--bridge-FF8A6E?labelColor=15181B&logo=npm&logoColor=FF8A6E" alt="npm: qa-wrap-bridge"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge"><img src="https://img.shields.io/badge/MCP-Registry-FF8A6E?labelColor=15181B" alt="MCP: Registry"></a>
+  <a href="README.ar.md"><img src="https://img.shields.io/badge/Arabic%20%2B%20English-first--class-FF8A6E?labelColor=15181B" alt="Arabic + English: first-class"></a>
+  <a href="https://github.com/NJ-Burrito/QA-Wrap/stargazers"><img src="https://img.shields.io/github/stars/NJ-Burrito/QA-Wrap?style=social" alt="Stars"></a>
+</p>
+
+</details>
 
 **QA-Wrap إضافة متصفح مجانية ومفتوحة المصدر لكتابة تقارير الأخطاء، صُنعت لمختبري الجودة.** تسجّل جلسة الاختبار اليدوي، وتربط كل خلل بالإجراء الذي سبّبه، وتكتب لك تقرير الخلل. بلا حساب وبلا خادم. [English](README.md)
 
