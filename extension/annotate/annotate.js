@@ -451,16 +451,29 @@ canvas.addEventListener('pointerup', () => {
  *    focus handling, and the browser wins often enough to be a bug report.
  * 3. `done` makes finishing idempotent, because Enter blurs the input and the
  *    blur handler would otherwise commit the same label twice.
+ *
+ * `keepInView` keeps the words in view: the box grows with the text, moves back when it meets the image's edge (the label
+ * lands where the box is seen), and the zoomed stage scrolls along with it.
  */
 function placeText(p) {
   const input = $('text-input');
   const box = canvas.getBoundingClientRect();
   const scale = box.width / canvas.width;
   input.hidden = false;
-  input.style.left = `${p.x * scale}px`;
+  let x = p.x;
+  const keepInView = () => {
+    input.style.width = '';
+    const width = Math.min(Math.max(input.offsetWidth, input.scrollWidth + 8), box.width);
+    input.style.width = `${width}px`;
+    x = Math.max(0, Math.min(p.x, (box.width - width) / scale));
+    input.style.left = `${x * scale}px`;
+    input.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
   input.style.top = `${p.y * scale}px`;
   input.style.fontSize = `${Math.max(11, fontSize * scale)}px`;
   input.value = '';
+  input.oninput = keepInView;
+  keepInView();
 
   let focused = false;
   let done = false;
@@ -473,8 +486,9 @@ function placeText(p) {
     input.onkeydown = null;
     input.onblur = null;
     input.onfocus = null;
+    input.oninput = null;
     if (keep && text) {
-      shapes.push({ tool: 'text', x: p.x, y: p.y, colour, fontSize, text });
+      shapes.push({ tool: 'text', x, y: p.y, colour, fontSize, text });
       commit();
     }
   };
