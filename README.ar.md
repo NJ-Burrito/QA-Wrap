@@ -58,9 +58,9 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 
 | | أين | الحالة |
 | --- | --- | --- |
-| 🦊 **Firefox** | [إضافات Firefox](https://addons.mozilla.org/firefox/addon/qa-wrap/) | ✅ متاحة (3.9.3، والإصدار 3.10.4 لاحقًا) |
-| 🟢 **Chrome** | [ملف الإصدار على GitHub](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) ([الخطوات](#التثبيت)) | ✅ متاحة (3.10.4، وليست في متجر Chrome) |
-| 🔷 **Edge** | [إضافات Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha) | ✅ متاحة (3.9.2، والإصدار 3.10.4 لاحقًا) |
+| 🦊 **Firefox** | [إضافات Firefox](https://addons.mozilla.org/firefox/addon/qa-wrap/) | ✅ متاحة (3.9.3، والإصدار 3.10.5 لاحقًا) |
+| 🟢 **Chrome** | [ملف الإصدار على GitHub](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) ([الخطوات](#التثبيت)) | ✅ متاحة (3.10.5، وليست في متجر Chrome) |
+| 🔷 **Edge** | [إضافات Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha) | ✅ متاحة (3.9.2، والإصدار 3.10.5 لاحقًا) |
 | 🎭 **Opera** | إضافات Opera | ⏳ لم تنشر بعد (قيد المراجعة منذ 2026-10-23)؛ استخدم ملف `opera` من صفحة الإصدار حتى ذلك الحين |
 | 🤖 **جسر MCP** (npm) | [qa-wrap-bridge](https://www.npmjs.com/package/qa-wrap-bridge) الإصدار 0.1.0 | ✅ متاح |
 | 📚 **سجل MCP** | [io.github.NJ-Burrito/qa-wrap-bridge](https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge) | ✅ متاح |
@@ -81,6 +81,11 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 🎬 ستة أفلام أخرى، كل منها بالعربية والإنجليزية، على [الموقع](https://nj-burrito.github.io/QA-Wrap/#films): كل لحظة محفوظة · تقرير واحد لكل مكتب · أره ولا تصفه · عدة الاختبار كاملة · عملك، مختوم · بلغتك، وبأرقامك، ومع وكيلك.
 
 <a id="الجديد"></a>
+
+## ✨ الجديد في 3.10.5
+
+- 🤖 **اقتراح الذكاء الاصطناعي:** مع تشغيل «الكتابة بالذكاء الاصطناعي» (بمفتاحك الخاص)، صار طلب Claude يترك مساحة لتفكير النموذج، فلا يُقطع الاقتراح ويظهر كأنه غير مقروء.
+- ✍️ **التوقيع:** الإعدادات، «حول»: يظهر توقيع نادر الزغول المتحرك.
 
 ## ✨ الجديد في 3.10.4
 

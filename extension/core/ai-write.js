@@ -37,6 +37,8 @@ export const PROVIDER_IDS = Object.freeze(Object.keys(PROVIDERS));
 const MAX_TITLE = 120;
 const MAX_STEPS = 30;
 const MAX_STEP_CHARS = 300;
+/** Claude 5.x models think before they answer and the thinking counts toward max_tokens, so a 1024 cap can cut the JSON off. A cap, not a spend. */
+const CLAUDE_MAX_TOKENS = 4096;
 
 /** @typedef {{ on: boolean, provider: string, model: string }} AiConfig */
 export const DEFAULT_CONFIG = Object.freeze({ on: false, provider: 'anthropic', model: '' });
@@ -80,12 +82,12 @@ export function buildRequest(providerId, model, key, text) {
       init: {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model, max_tokens: 1024, system: SYSTEM_PROMPT, messages: [{ role: 'user', content: text }] }),
+        body: JSON.stringify({ model, max_tokens: CLAUDE_MAX_TOKENS, system: SYSTEM_PROMPT, messages: [{ role: 'user', content: text }] }),
       },
     };
   }
   const messages = [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: text }];
-  const body = providerId === 'openai' ? { model, messages, max_completion_tokens: 1024 } : { model, messages, max_tokens: 1024 };
+  const body = providerId === 'openai' ? { model, messages, max_completion_tokens: 1024 } : { model, messages, max_tokens: CLAUDE_MAX_TOKENS };
   return { url: p.url, init: { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: JSON.stringify(body) } };
 }
 

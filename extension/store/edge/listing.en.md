@@ -1,4 +1,4 @@
-# Microsoft Edge Add-ons: listing text (English) for QA Wrap 3.10.4
+# Microsoft Edge Add-ons: listing text (English) for QA Wrap 3.10.5
 
 Paste each block into the field named above it. Source of truth: `tools/store-packs-text.mjs`.
 
@@ -25,6 +25,10 @@ Record, explain, hand over.
 - Record: wake it on the site you are testing, name what you are testing, press Start. It keeps your clicks, typing and navigation, the page's requests and the console in one timeline.
 - Explain: when something fails it shows the click that caused it. Press Stop and the report is ready: a headline, the cause-and-effect chain, the screenshots, accessibility and speed findings, and a timeline you can scrub.
 - Hand over: copy the report as Markdown, save it as files in a folder you choose, or file it to Jira with the project's own fields. Nine other trackers and seven chat destinations are there too, each only when you set it up and press the button.
+
+New in 3.10.5
+- With "AI writing" on (your own key), a Claude request now leaves room for the model's thinking, so a suggestion is not cut off and reported as unreadable.
+- Settings > About shows Nader Alzghoul's animated signature.
 
 New in 3.10.4
 - Every extension page that opens in a tab now shows the QA Wrap mark as its tab icon instead of the browser's blank one.
