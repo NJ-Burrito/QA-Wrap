@@ -136,7 +136,7 @@
       <p class="status" id="status" role="status" aria-live="polite" data-live></p>
 
       <section id="step-idle">
-        <input id="charter" type="text" autocomplete="off" data-i18n-aria="popup.session.charterAria" aria-label="What are you testing?" data-i18n-placeholder="popup.session.charterPlaceholder" placeholder="What are you testing?" />
+        <input id="charter" type="text" data-follow-caret autocomplete="off" data-i18n-aria="popup.session.charterAria" aria-label="What are you testing?" data-i18n-placeholder="popup.session.charterPlaceholder" placeholder="What are you testing?" />
         <p class="fine" data-i18n="popup.session.startNote">
           Records every tab in this window until you press stop. No time limit.
         </p>
@@ -189,7 +189,7 @@
         <!-- cap1022: a button, not a toggle. The last minute of this tab is kept in memory only while a session runs. popup/buffer.js -->
         <button id="roll-save" class="btn btn-xs btn-quiet" type="button" hidden data-i18n="popup.cap1022.rollSave" data-i18n-title="popup.cap1022.rollHint" title="Saves the last minute of this tab as a video. The minute is kept in memory only while a session runs.">Save last 1 minute</button>
         <div class="note-row" id="note-row">
-          <input id="note-text" type="text" data-i18n-aria="popup.note.textAria" aria-label="Note" data-i18n-placeholder="popup.note.placeholder" placeholder="Name it, e.g. Submit stays disabled" autocomplete="off" />
+          <input id="note-text" type="text" data-follow-caret data-i18n-aria="popup.note.textAria" aria-label="Note" data-i18n-placeholder="popup.note.placeholder" placeholder="Name it, e.g. Submit stays disabled" autocomplete="off" />
           <span class="note-split"><button id="note-add" class="btn" data-i18n="popup.note.add">Add note</button><button id="note-type" class="icon-btn" type="button" data-icon="chevron-down" aria-expanded="false" aria-controls="note-chips" data-i18n-aria="popup.note.typeChevron" aria-label="Note type"></button></span>
           <!-- One row with the note: the row is the field, the Note split button and this icon. -->
           <button id="shot" class="icon-btn note-shot" type="button" data-icon="screenshot" data-i18n-title="popup.note.shotTitle" data-i18n-aria="popup.note.shot" title="Take a screenshot and attach this note to it" aria-label="Screenshot, note" data-sound="none"></button>
@@ -237,7 +237,7 @@
           <summary data-i18n="popup.done.more">More</summary>
           <!-- The one-press start leaves the test unnamed; the name is asked here, once, and may be skipped. -->
           <div class="done-name" id="done-name-row" hidden>
-            <input id="done-name" type="text" autocomplete="off" data-i18n-aria="popup.onboard.nameLabel" aria-label="Name this test" data-i18n-placeholder="popup.onboard.namePlaceholder" placeholder="Name this test (optional)" />
+            <input id="done-name" type="text" data-follow-caret autocomplete="off" data-i18n-aria="popup.onboard.nameLabel" aria-label="Name this test" data-i18n-placeholder="popup.onboard.namePlaceholder" placeholder="Name this test (optional)" />
             <button type="button" class="btn btn-sm" id="done-name-save" data-i18n="popup.onboard.nameSave">Save name</button>
           </div>
           <label class="keep-row"><input type="checkbox" id="keep-session" /> <span data-i18n="popup.keep.label">Keep this test (the 30-day cleanup skips it)</span></label>
@@ -798,6 +798,7 @@
     <script defer src="interrupted.js"></script>
     <script type="module" src="../ui/profile-chip.js"></script>
     <script type="module" src="action-stack.js"></script>
+    <script type="module" src="../ui/follow-caret.js"></script>
     <script type="module" src="note-slider.js"></script>
     <script defer src="updates-menu.js"></script>
   </body>

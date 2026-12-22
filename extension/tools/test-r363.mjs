@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { thumbModel, scrollForFraction } from '../popup/note-slider.js';
+import { textDir, followCaret } from '../ui/follow-caret.js';
 import { rateUrl, RATE_TARGETS, GITHUB_REPO } from '../core/rate-links.js';
 import { surfaceSource } from './lib-src.mjs';
 
@@ -47,6 +48,27 @@ test('slider is a data-live scrollbar indicator bound to the note box, not a con
   assert.match(js, /role', 'scrollbar'/); assert.match(js, /aria-controls', 'note-text'/); assert.match(js, /aria-valuenow/); assert.match(js, /dataset\.live/);
   assert.doesNotMatch(js, /createElement\('(button|input)'\)/);
   assert.match(read('popup', 'popup.html'), /src="note-slider\.js"/);
+});
+test('a box takes the direction of its text, so the words being typed stay in view', () => {
+  assert.equal(textDir('زر Submit'), 'rtl'); assert.equal(textDir('Submit زر'), 'ltr');
+  assert.equal(textDir('12. زر'), 'rtl'); assert.equal(textDir('404 !'), ''); assert.equal(textDir(''), '');
+  globalThis.getComputedStyle = (el) => ({ direction: el.dataset.textDir || 'ltr' });
+  const box = { value: 'زر الإرسال معطل', selectionEnd: 15, scrollWidth: 400, scrollLeft: 0, dataset: {} };
+  followCaret(box);
+  assert.equal(box.dataset.textDir, 'rtl'); assert.equal(box.scrollLeft, -400, 'a pasted Arabic note shows its end');
+  box.scrollLeft = -10; followCaret(box);
+  assert.equal(box.scrollLeft, -10, 'same direction: the view is the browser\'s, never moved under the caret');
+  box.value = ''; followCaret(box);
+  assert.equal('textDir' in box.dataset, false);
+  delete globalThis.getComputedStyle;
+});
+test('the note box and the screenshot label both follow the caret; the label box stays on the image', () => {
+  for (const [file, id] of [[['popup', 'popup.html'], 'note-text'], [['annotate', 'annotate.html'], 'text-input']]) {
+    assert.match(read(...file), new RegExp(`id="${id}"[^>]*data-follow-caret`)); assert.match(read(...file), /ui\/follow-caret\.js/);
+  }
+  for (const file of [['popup', 'popup-chrome.css'], ['annotate', 'annotate.css']]) assert.match(read(...file), /data-text-dir='rtl'\]:not\(:placeholder-shown\) \{ direction: rtl/);
+  const js = read('annotate', 'annotate.js');
+  assert.match(js, /input\.oninput = keepInView/); assert.match(js, /\(box\.width - width\) \/ scale/); assert.match(js, /tool: 'text', x, y: p\.y/);
 });
 test('rating link: one map per dist, empty placeholder falls back to GitHub', () => {
   assert.equal(GITHUB_REPO, 'https://github.com/NJ-Burrito/QA-Wrap');

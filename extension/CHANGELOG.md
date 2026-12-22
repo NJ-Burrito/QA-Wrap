@@ -8,6 +8,7 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 ### Fixed
 
+- The view follows what you type: a long note, and a text label on a screenshot, keep the words being written in sight, in Arabic and English. The label's box grows with the text and stays on the image.
 - With "AI writing" on (your own key), a Claude request now leaves room for the model's thinking, so a suggestion is not cut off and reported as unreadable.
 
 ### Changed

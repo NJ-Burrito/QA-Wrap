@@ -196,6 +196,9 @@ canvas {
   background: var(--surface);
 }
 
+/* ui/follow-caret.js: the box reads in the direction of its text, so the words being typed stay in view. */
+input[data-text-dir='rtl']:not(:placeholder-shown) { direction: rtl; }
+input[data-text-dir='ltr']:not(:placeholder-shown) { direction: ltr; }
 /* Typed in place, at the size and position the label will land. */
 .text-input {
   position: absolute;
