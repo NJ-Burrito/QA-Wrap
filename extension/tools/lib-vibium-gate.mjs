@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-export const DEFAULT_MODEL = 'claude-sonnet-5-6';
+export const DEFAULT_MODEL = 'claude-sonnet-5-5';
 export const WANT = { PASS: 'passed', FAIL: 'failed' };   // row status -> the status Vibium should give
 const TIMEOUT_MS = 240000;
 
