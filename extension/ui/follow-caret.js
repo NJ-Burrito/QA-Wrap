@@ -5,7 +5,7 @@
  * its first words and hid the ones being written. The box takes the direction of its text; an empty box keeps the
  * page's (the CSS rule asks for :not(:placeholder-shown)), so the placeholder never moves.
  */
-const STRONG = /[A-Za-z\u00C0-\u024F\u0370-\u052F]|([\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC])/;
+const STRONG = /([\p{Script=Arabic}\p{Script=Hebrew}])|\p{L}/u;
 
 /** 'rtl' | 'ltr' from the first letter, '' when there is none (digits, spaces, signs). */
 export function textDir(text) {
