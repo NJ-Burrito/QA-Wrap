@@ -4,7 +4,11 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 ## Unreleased
 
-Not shown to users: a release copies its own `## <version>` section only. Rename this heading to the new version when it is cut.
+## 3.10.5, 2026-12-22
+
+### Fixed
+
+- With "AI writing" on (your own key), a Claude request now leaves room for the model's thinking, so a suggestion is not cut off and reported as unreadable.
 
 ### Changed
 

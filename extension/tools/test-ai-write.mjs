@@ -98,6 +98,14 @@ await test('Anthropic request: browser header, no sampling parameter, the defaul
   assert.ok(!/\d{8}$/.test(body.model), 'no dated suffix');
 });
 
+await test('a Claude request leaves room for thinking, and a thinking block before the text is skipped', async () => {
+  for (const id of ['anthropic', 'openrouter']) assert.equal(JSON.parse(W.buildRequest(id, W.PROVIDERS[id].defaultModel, KEY, 'x').init.body).max_tokens, 4096, id);
+  const before = reply;
+  reply = () => ({ status: 200, json: { content: [{ type: 'thinking', thinking: '{not json}' }, { type: 'text', text: '{"title":"T","steps":["a"]}' }] } });
+  assert.deepEqual(await W.suggest({ provider: 'anthropic', model: 'claude-sonnet-5-6', key: KEY, block: 'x' }), { title: 'T', steps: ['a'] });
+  reply = before;
+});
+
 await test('the send is written to the egress ledger: kind, host, size, no content', async () => {
   const rows = local[E.LEDGER_KEY] || [];
   const row = rows.filter((r) => r.kind === 'ai-write').pop();
