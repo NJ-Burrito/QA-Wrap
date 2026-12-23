@@ -2,6 +2,8 @@
 
 All notable changes, newest first. Versions are `major.minor.patch`.
 
+## Unreleased
+
 ## 3.10.6, 2026-12-23
 
 ### Fixed
