@@ -71,8 +71,10 @@ VERSION=$(field version); ZIP=$(field zip); ZIPAPI=$(field zipApi); SUM=$(field 
 [ -n "$MTOKEN" ] && TOKEN="$MTOKEN"
 printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || fail "bad version"
 printf '%s' "$REPO" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || fail "bad repository in the config"
-[ -n "$FOLDER" ] && [ -f "$FOLDER/manifest.json" ] || fail "extension folder not found"
+[ -n "$FOLDER" ] && [ -f "$FOLDER/manifest.json" ] || fail "the QA Wrap folder was moved: run updater/install.sh in the folder you loaded"
 FOLDER="${FOLDER%/}"
+# the files are already that version: the page only has to reload the extension
+[ "$(jfield version "$FOLDER/manifest.json")" = "$VERSION" ] && { reply "{\"ok\":true,\"already\":true,\"to\":\"$VERSION\"}"; exit 0; }
 
 WORK=$(mktemp -d) || fail "no temp folder"
 trap 'rm -rf "$WORK"' EXIT

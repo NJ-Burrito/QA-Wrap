@@ -1,6 +1,6 @@
 # QA Wrap native messaging host: com.njburrito.qawrap.updater (Chrome starts it; no admin rights).
 # One request {op:'update', version, zip, zipApi, sha256, token} -> download, verify, swap the extension folder in place, answer {ok}.
-# The folder comes from config.json written by install.cmd, never from the message. Rolls back from the backup on any failure.
+# The folder comes from config.json written by install.cmd (or, once that folder is gone, from the browser's own list), never from the message. Rolls back from the backup on any failure.
 # An update touches nothing outside the extension folder: the browser profile (storage, IndexedDB, sessions, settings) lives elsewhere.
 # A second request {op:'icons', action} puts QA Wrap's folder icons on its own download folders (a desktop.ini per folder; see Invoke-Icons).
 # Test hooks (never used by Chrome): -ConfigPath <file> -MessageFile <json file> run one request without stdin/stdout framing.
@@ -82,11 +82,43 @@ function Get-Public($url, $repo, $out) {
   }
   throw 'too many redirects'
 }
+# The extension folder was moved after install.cmd ran: ask the browsers where the unpacked QA Wrap is loaded from now. Their own settings files are
+# read, never the message; a folder counts only when its manifest is QA Wrap with the key of the ID this host is registered for. Two folders: no guess.
+function Find-Folder($cfg, $m) {
+  if ($cfg.folder -and (Test-Path -LiteralPath (Join-Path $cfg.folder 'manifest.json'))) { return $cfg }
+  $home0 = Split-Path -Parent $ConfigPath
+  $reg = Join-Path $home0 'com.njburrito.qawrap.updater.json'
+  $ids = @(if (Test-Path -LiteralPath $reg) { (Get-Content -LiteralPath $reg -Raw | ConvertFrom-Json).allowed_origins | ForEach-Object { ("$_" -replace '^chrome-extension://', '').TrimEnd('/') } })
+  $data = if ($MessageFile) { @($m.userData) } else { @('Google\Chrome', 'Google\Chrome Beta', 'Google\Chrome Dev', 'Google\Chrome SxS', 'Chromium', 'Microsoft\Edge', 'BraveSoftware\Brave-Browser', 'Vivaldi') | ForEach-Object { Join-Path $env:LOCALAPPDATA "$_\User Data" } }
+  $hits = @{}
+  foreach ($d in $data) {
+    if (-not $d -or -not (Test-Path -LiteralPath $d)) { continue }
+    foreach ($p in Get-ChildItem -LiteralPath $d -Directory) { foreach ($n in 'Secure Preferences', 'Preferences') {
+      $f = Join-Path $p.FullName $n
+      if (-not (Test-Path -LiteralPath $f)) { continue }
+      foreach ($x in [regex]::Matches([IO.File]::ReadAllText($f), '"path":"([A-Za-z]:\\\\(?:[^"\\]|\\.)*)"')) { # an absolute path: an unpacked extension
+        try {
+          $dir = ('"' + $x.Groups[1].Value + '"' | ConvertFrom-Json).TrimEnd('\')
+          $man = Get-Content -LiteralPath (Join-Path $dir 'manifest.json') -Raw | ConvertFrom-Json
+          $hash = [Security.Cryptography.SHA256]::Create().ComputeHash([Convert]::FromBase64String($man.key))
+        } catch { continue } # gone, or not an extension with a key: not ours
+        $id = -join ($hash[0..15] | ForEach-Object { [char](97 + ($_ -shr 4)); [char](97 + ($_ -band 15)) })
+        if ($man.name -eq 'QA Wrap' -and $ids -contains $id) { $hits[$dir.ToLower()] = $dir }
+      }
+    } }
+  }
+  if ($hits.Count -ne 1) { throw "the QA Wrap folder is not at $($cfg.folder) any more: run updater\install.cmd in the folder you loaded" }
+  $cfg.folder = @($hits.Values)[0]
+  $cfg | ConvertTo-Json | Set-Content -LiteralPath $ConfigPath -Encoding UTF8
+  $cfg
+}
 function Invoke-Update($cfg, $m) {
   $folder = $cfg.folder.TrimEnd('\')
   $repo = if ($cfg.repo) { $cfg.repo } else { 'NJ-Burrito/QA-Wrap' }
   if ($m.version -notmatch '^\d+\.\d+\.\d+$') { throw 'bad version' }
   $installed = Get-Content -LiteralPath (Join-Path $folder 'manifest.json') -Raw | ConvertFrom-Json
+  # The files are already that version (copied by hand, or the browser was never reloaded): the page only has to reload the extension.
+  if ("$($installed.version)" -eq "$($m.version)") { return @{ ok = $true; already = $true; from = $installed.version; to = $m.version } }
   $work = Join-Path ([IO.Path]::GetTempPath()) ('qaw-' + [guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory $work | Out-Null
   $zip = Join-Path $work 'release.zip'
@@ -290,6 +322,7 @@ try {
   elseif ($m.op -eq 'icons') { $res = Invoke-Icons $cfg $m }
   elseif ($m.op -ne 'update') { throw 'unknown op' }
   else {
+    $cfg = Find-Folder $cfg $m
     $res = Invoke-Update $cfg $m
     try { $null = Invoke-Icons $cfg ([pscustomobject]@{ action = 'refresh' }) } catch {} # the new build's icons, on the folders, after every update
   }
