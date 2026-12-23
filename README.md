@@ -60,9 +60,9 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 
 | | Where | Status |
 | --- | --- | --- |
-| 🦊 **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/qa-wrap/) | ✅ Live (3.9.3; 3.10.5 to follow) |
-| 🟢 **Chrome** | [GitHub release zip](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) ([steps](#install)) | ✅ Live (3.10.5; not in the Chrome Web Store) |
-| 🔷 **Edge** | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha) | ✅ Live (3.9.2; 3.10.5 to follow) |
+| 🦊 **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/qa-wrap/) | ✅ Live (3.9.3; 3.10.6 to follow) |
+| 🟢 **Chrome** | [GitHub release zip](https://github.com/NJ-Burrito/QA-Wrap/releases/latest) ([steps](#install)) | ✅ Live (3.10.6; not in the Chrome Web Store) |
+| 🔷 **Edge** | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha) | ✅ Live (3.9.2; 3.10.6 to follow) |
 | 🎭 **Opera** | Opera add-ons | ⏳ Not public yet (in moderation since 2026-10-23); use the `opera` zip from the release meanwhile |
 | 🤖 **MCP bridge** (npm) | [qa-wrap-bridge](https://www.npmjs.com/package/qa-wrap-bridge) 0.1.0 | ✅ Live |
 | 📚 **MCP Registry** | [io.github.NJ-Burrito/qa-wrap-bridge](https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge) | ✅ Live |
@@ -83,6 +83,11 @@ Also submitted: Glama, mcpservers.org, mcp.directory, [awesome-mcp-servers](http
 🎬 Six more films, each in English and Arabic, on the [website](https://nj-burrito.github.io/QA-Wrap/#films): Every Moment, Kept · One Report, Every Desk · Show It, Don't Describe It · The Whole Toolbox · Yours, and Sealed · Your Language, Your Numbers, Your Agent.
 
 <a id="new"></a>
+
+## ✨ New in 3.10.6
+
+- 📁 **Update works after a move:** if the QA Wrap folder was moved, the updater asks the browser where it is now, or says what to do.
+- 🔄 **No false failure:** when the new files are already in the folder, Update reloads the extension instead of saying it did not finish.
 
 ## ✨ New in 3.10.5
 

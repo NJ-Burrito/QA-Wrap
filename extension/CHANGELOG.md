@@ -4,6 +4,13 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 ## Unreleased
 
+## 3.10.6, 2026-12-23
+
+### Fixed
+
+- Updating works again after the QA Wrap folder was moved: the updater asks the browser where the extension is loaded from now, and says what to do if it cannot tell.
+- Pressing Update when the new files are already in the folder reloads the extension instead of ending in "The update did not finish".
+
 ## 3.10.5, 2026-12-22
 
 ### Fixed

@@ -1,4 +1,4 @@
-# Opera add-ons: listing text (English) for QA Wrap 3.10.5
+# Opera add-ons: listing text (English) for QA Wrap 3.10.6
 
 Paste each block into the field named above it. Source of truth: `tools/store-packs-text.mjs`.
 
@@ -25,6 +25,10 @@ Record, explain, hand over.
 - Record: wake it on the site you are testing, name what you are testing, press Start. It keeps your clicks, typing and navigation, the page's requests and the console in one timeline.
 - Explain: when something fails it shows the click that caused it. Press Stop and the report is ready: a headline, the cause-and-effect chain, the screenshots, accessibility and speed findings, and a timeline you can scrub.
 - Hand over: copy the report as Markdown, save it as files in a folder you choose, or file it to Jira with the project's own fields. Nine other trackers and seven chat destinations are there too, each only when you set it up and press the button.
+
+New in 3.10.6
+- Update works after a move: if the QA Wrap folder was moved, the updater asks the browser where it is now, or says what to do.
+- No false failure: when the new files are already in the folder, Update reloads the extension instead of saying it did not finish.
 
 New in 3.10.5
 - With "AI writing" on (your own key), a Claude request now leaves room for the model's thinking, so a suggestion is not cut off and reported as unreadable.

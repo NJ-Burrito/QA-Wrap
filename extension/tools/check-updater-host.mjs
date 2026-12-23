@@ -130,6 +130,45 @@ await test('host (powershell.exe): the "../" bypass, other repos, encoded dots a
   assert.equal(fs.readFileSync(path.join(ext, 'code.js'), 'utf8'), 'v1.0.0');
 });
 
+await test('host: a moved folder is found through the browser settings, saved, and updated; two candidates or a foreign key are refused', async () => {
+  if (!win) return;
+  const mk = (name, folders) => {
+    const base = path.join(tmp, name);
+    const prof = path.join(base, 'User Data', 'Profile 1');
+    fs.mkdirSync(prof, { recursive: true });
+    for (const [f, key] of folders) mkext(path.join(base, f), '1.0.0', key);
+    const id = [...crypto.createHash('sha256').update(Buffer.from('KEY1', 'base64')).digest('hex').slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join('');
+    fs.writeFileSync(path.join(prof, 'Secure Preferences'), JSON.stringify({ extensions: { settings: Object.fromEntries(folders.map(([f], i) => [`x${i}`, { path: path.join(base, f) }])) } }));
+    fs.writeFileSync(path.join(base, 'com.njburrito.qawrap.updater.json'), JSON.stringify({ allowed_origins: [`chrome-extension://${id}/`] }));
+    const src = path.join(base, 'src'); mkext(src, '1.1.0'); zipOf(src, path.join(base, 'rel.zip'));
+    fs.writeFileSync(path.join(base, 'config.json'), JSON.stringify({ folder: path.join(base, 'gone'), repo: 'NJ-Burrito/QA-Wrap', token: '' }));
+    fs.writeFileSync(path.join(base, 'msg.json'), JSON.stringify({ op: 'update', version: '1.1.0', localZip: path.join(base, 'rel.zip'), sha256: sum(path.join(base, 'rel.zip')), userData: [path.join(base, 'User Data')] }));
+    return { base, r: ps(path.join(EXT, 'updater', 'host.ps1'), ['-ConfigPath', path.join(base, 'config.json'), '-MessageFile', path.join(base, 'msg.json')]) };
+  };
+  const a = mk('moved', [['new place', 'KEY1'], ['other', 'KEY2']]);
+  assert.equal(a.r.ok, true, JSON.stringify(a.r));
+  assert.equal(fs.readFileSync(path.join(a.base, 'new place', 'code.js'), 'utf8'), 'v1.1.0');
+  assert.equal(fs.readFileSync(path.join(a.base, 'other', 'code.js'), 'utf8'), 'v1.0.0');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(a.base, 'config.json'), 'utf8').replace(/^\uFEFF/, '')).folder.toLowerCase(), path.join(a.base, 'new place').toLowerCase());
+  for (const b of [mk('two', [['a', 'KEY1'], ['b', 'KEY1']]), mk('foreign', [['a', 'KEY2']])]) {
+    assert.equal(b.r.ok, false);
+    assert.match(b.r.error, /install\.cmd/);
+    assert.equal(fs.readFileSync(path.join(b.base, 'a', 'code.js'), 'utf8'), 'v1.0.0');
+  }
+});
+
+await test('host: files that are already the asked version answer ok without a download', async () => {
+  if (!win) return;
+  const base = path.join(tmp, 'already');
+  const ext = path.join(base, 'QA Wrap');
+  mkext(ext, '1.1.0');
+  fs.writeFileSync(path.join(base, 'config.json'), JSON.stringify({ folder: ext }));
+  fs.writeFileSync(path.join(base, 'msg.json'), JSON.stringify({ op: 'update', version: '1.1.0' }));
+  const r = ps(path.join(EXT, 'updater', 'host.ps1'), ['-ConfigPath', path.join(base, 'config.json'), '-MessageFile', path.join(base, 'msg.json')]);
+  assert.equal(r.ok, true, JSON.stringify(r)); assert.equal(r.already, true);
+  assert.equal(fs.existsSync(`${ext}.backup-1.1.0`), false);
+});
+
 // ---- the macOS/Linux host (bash), when bash, unzip and curl exist ----
 const hasBash = (() => { try { execFileSync('bash', ['-c', 'command -v unzip && command -v curl'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 const fwd = (p) => p.replaceAll('\\', '/');
