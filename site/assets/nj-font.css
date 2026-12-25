@@ -1,4 +1,4 @@
-/* QA-Wrap site: NJ-Font (SIL Open Font License 1.1, fonts/OFL-NJ-Font.txt), one variable face a family.
+/* QA-Wrap site: NJ-Font (fonts/OFL-NJ-Font.txt), one variable face a family.
  * The extension's tools/build-fonts.mjs inlines the same two files into ui/fonts.css.
  *
  * font-display: swap: the fallback face shows until the real one arrives, never blank text.
