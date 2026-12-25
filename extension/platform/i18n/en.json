@@ -251,7 +251,7 @@
   "buffer.popup.on": "On for this site. The last 2 minutes stay in this page's memory. Nothing is saved until you press Save last 2 minutes.",
   "buffer.save": "Save last 2 minutes",
   "buffer.save.hint": "Starts a session that begins with what just happened on this page.",
-  "common.canvasFontMissing": "The NJ-Font font did not load, so text on the image could be drawn in a system font. Reload this page before you save.",
+  "common.canvasFontMissing": "NJ-Font did not load, so text on the image could be drawn in a system font. Reload this page before you save.",
   "common.close": "Close",
   "common.err.aborted": "The action was cancelled.",
   "common.err.cannotScan": "QA Wrap cannot run this tool on this page. Open the site you are testing, then try again.",

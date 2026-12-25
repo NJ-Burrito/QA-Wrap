@@ -37,13 +37,13 @@ const FRAME = {
   'export-and-seal': 30, 'profile-and-fine-print': 14, 'kpi-dashboard': 30,
 };
 
-const font = (fam, file) => `@font-face{font-family:${fam};font-weight:200 900;src:url("${pathToFileURL(path.join(KIT, 'fonts', file))}")}`;
+const font = (fam, file, range) => `@font-face{font-family:${fam};font-weight:${range};src:url("${pathToFileURL(path.join(KIT, 'fonts', file))}")}`;
 const lockup = fs.readFileSync(path.join(KIT, 'qa-wrap-lockup-dark.svg'), 'utf8').replace(/<!--[\s\S]*?-->/, '');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /** One poster card, laid out at 1280x720 CSS px (the commercial renders the same card at 1.5x for 1920x1080). */
 const card = ({ frame, title, secs, big, banner }) => `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
-${font('S', 'nj-sans.woff2')}${font('D', 'nj-serif-display.woff2')}
+${font('S', 'nj-sans.woff2', '200 900')}${font('D', 'nj-serif-display.woff2', '400 700')}
 *{margin:0;box-sizing:border-box}
 body{width:1280px;height:720px;position:relative;overflow:hidden;background:#171a1d;color:#ecebe7;font-family:S}
 .f{position:absolute;left:0;right:0;top:72px;bottom:-72px;background:url("${pathToFileURL(frame)}") center/cover;filter:brightness(.82) saturate(.95)}
