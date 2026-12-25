@@ -3,7 +3,7 @@
    request always above the response, because that is the order of the act. */
 
 /* api.html links identity-tokens.css but not ui/fonts.css, so the @font-face
-   rules that make "Thmanyah Sans" resolve to anything are pulled in here
+   rules that make "NJ Sans" resolve to anything are pulled in here
    instead — otherwise --font names a face nothing ever loaded and the panel
    quietly renders system-ui. */
 @import url('../ui/fonts.css');

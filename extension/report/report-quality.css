@@ -762,7 +762,7 @@ bdi.code, .flow-loc, .pre { unicode-bidi: isolate; }
   .case, .cols, .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Round 3 token adjustments, this page only: Thmanyah is the only face (monospace included),
+/* Round 3 token adjustments, this page only: NJ-Font is the only face (monospace included),
    and the light muted text reaches 4.5:1 on the sunken ground (it measured 4.35:1). Dark themes
    set their own --n-500 with a more specific selector, so this reaches light only. */
 :root { --mono: var(--font); --n-500: #565C63; /* literal: muted text needs 4.5:1 on --surface-sunken in light; the shared ramp gives 4.35 */ }

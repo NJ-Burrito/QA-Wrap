@@ -1,0 +1,8 @@
+/* QA-Wrap site: NJ-Font (SIL Open Font License 1.1, fonts/OFL-NJ-Font.txt), one variable face a family.
+ * The extension's tools/build-fonts.mjs inlines the same two files into ui/fonts.css.
+ *
+ * font-display: swap: the fallback face shows until the real one arrives, never blank text.
+ */
+
+@font-face { font-family: 'NJ Sans'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('fonts/nj-sans.woff2') format('woff2'); }
+@font-face { font-family: 'NJ Serif Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/nj-serif-display.woff2') format('woff2'); }

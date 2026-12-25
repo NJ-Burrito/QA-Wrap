@@ -756,7 +756,7 @@ test('r3-10-3: the settings search folds the term and the row text through norma
   assert.match(code, /fold\(`\$\{r\.textContent\} \$\{r\.dataset\.kw \|\| ''\}`\)\.includes\(term\)/);
 });
 
-test('r3-10-5: identity-tokens.css names Thmanyah, not Cairo', () => {
+test('r3-10-5: identity-tokens.css names NJ-Font, not Cairo', () => {
   assert.ok(!/cairo/i.test(fs.readFileSync(path.join(EXT, 'ui', 'identity-tokens.css'), 'utf8')), 'identity-tokens.css mentions Cairo');
 });
 

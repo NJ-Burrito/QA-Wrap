@@ -34,7 +34,7 @@
 }
 
 /* UI rework round 2 (DESIGN-SPEC §1.1): only 400/500/700 ship now, so a
-   browser reaching for a synthetic bold or italic on a weight/style Thmanyah
+   browser reaching for a synthetic bold or italic on a weight/style NJ-Font
    never shipped is exactly the faux type this line forbids. */
 html { font-synthesis: none; }
 
@@ -260,7 +260,7 @@ kbd {
   border-radius: 50%;
 }
 
-/* The name is set in Thmanyah Sans 800 (research/138),
+/* The name is set in NJ Sans 800 (research/138),
    bundled in ui/fonts.css — the wordmark in brand/wordmark.svg predates the
    font swap and is not redrawn by this stage. */
 .brand-name {

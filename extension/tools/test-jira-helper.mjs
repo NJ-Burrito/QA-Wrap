@@ -316,7 +316,7 @@ try {
       return { op: +c.opacity, w: r.width, top: r.top, z: +c.zIndex, fam: c.fontFamily, rg: getComputedStyle(b.querySelector('.qaw-r')).getPropertyValue('--qaw-water').trim(), lg: getComputedStyle(b.querySelector('.qaw-l')).getPropertyValue('--qaw-water').trim() }; });
     const idle = await st();
     assert.ok(idle.op < 1 && idle.top < 0, `idle is translucent and tucked up (${idle.op}, ${idle.top})`);
-    assert.match(idle.fam, /Thmanyah/);
+    assert.match(idle.fam, /NJ (Sans|Serif)/);
     assert.notEqual(idle.rg, idle.lg, 'amber water RTL, green water LTR');
     await page.hover('#qaw-jira-dir');
     await page.waitForTimeout(350);

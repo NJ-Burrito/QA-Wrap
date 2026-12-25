@@ -16,14 +16,14 @@ const IC = { arrow: '<path d="M5 19L18 6M9 6h9v9"/>', step: '<circle cx="12" cy=
 const PW = 900, PH = 560, CN = N.cart;
 const tx = (s, x, y, fs, wt, col, bare, extra = "") => bare
   ? `<div class="bar" style="left:${x}px;top:${y + fs * 0.32}px;width:${Math.round(s.length * fs * 0.5)}px;height:${Math.round(fs * 0.42)}px;background:${col};opacity:.55"></div>`
-  : `<div class="abs" style="left:${x}px;top:${y}px;font:${wt} ${fs}px/1.2 'Thmanyah Sans';color:${col};white-space:nowrap;${extra}">${s}</div>`;
+  : `<div class="abs" style="left:${x}px;top:${y}px;font:${wt} ${fs}px/1.2 'NJ Sans';color:${col};white-space:nowrap;${extra}">${s}</div>`;
 const cartHTML = (bare, marks) => `
  <div class="abs" style="left:0;right:0;top:0;height:86px;border-bottom:1px solid #343a41"></div>
  ${tx(CN.brand, 30, 24, 34, 900, "#cfcdc8", bare)}${tx(CN.email, 500, 28, 30, 500, "#a5abb0", bare)}
  <div class="abs" style="left:826px;top:22px">${K.ico("bag", "dim", 42)}</div>
  ${tx(CN.title, 30, 108, 32, 700, "#ecebe7", bare)}
  <div class="abs" style="left:30px;top:170px;width:840px;height:150px;border-radius:10px;background:#2a2e33"></div>
- <div class="abs" style="left:54px;top:215px;width:60px;height:60px;border-radius:8px;border:1.5px solid #4a5057;font:500 30px/58px 'Thmanyah Serif Text';text-align:center;color:#d9d7d2">${bare ? "" : CN.qty}</div>
+ <div class="abs" style="left:54px;top:215px;width:60px;height:60px;border-radius:8px;border:1.5px solid #4a5057;font:500 30px/58px 'NJ Serif Text';text-align:center;color:#d9d7d2">${bare ? "" : CN.qty}</div>
  ${tx(CN.item, 140, 200, 32, 700, "#ecebe7", bare)}${tx(CN.price, 140, 252, 30, 500, "#a5abb0", bare)}
  <div class="abs" style="left:30px;top:450px;width:330px;height:74px;border-radius:10px;border:2px solid #5a6068"></div>${bare ? "" : tx(CN.back, 30, 468, 30, 700, "#e3e1dc", false, "width:330px;text-align:center")}
  <div class="abs" style="left:620px;top:450px;width:250px;height:74px;border-radius:10px;background:#d8d6d1"></div>${bare ? "" : tx(CN.checkout, 620, 468, 30, 700, "#1d2024", false, "width:250px;text-align:center")}
@@ -48,7 +48,7 @@ const SLOT = L(590, 560); // centre x of the media slot on the inline-start side
 const bubbles = S("b1").map((t, i) => add(`<div class="abs" style="left:${mx(BB.x, BB.w)}px;top:${BB.ys[i]}px;width:${BB.w}px;height:${BB.h}px;opacity:0;${AR ? "direction:rtl;" : ""}">
   <div class="bb" style="position:absolute;inset:0;border-radius:${BB.h / 2}px;background:linear-gradient(#2c3137,#25292e);border:3px solid #ff7d63;box-shadow:0 20px 40px rgba(0,0,0,.4)"></div>
   <div class="abs" style="inset-inline-start:22px;top:${(BB.h - 70) / 2}px;width:70px;height:70px;border-radius:50%;background:#1f2327;border:2px solid #4a5057;display:flex;align-items:center;justify-content:center">${K.ico("chat", "dim", 36)}</div>
-  <div class="lbl" style="position:absolute;inset-inline-start:114px;top:${(BB.h - BB.fs * 1.25) / 2}px;font:700 ${BB.fs}px/1.25 'Thmanyah Sans';color:#f1efea">${iso(t)}</div>
+  <div class="lbl" style="position:absolute;inset-inline-start:114px;top:${(BB.h - BB.fs * 1.25) / 2}px;font:700 ${BB.fs}px/1.25 'NJ Sans';color:#f1efea">${iso(t)}</div>
   <div class="abs bc" style="inset-inline-end:28px;top:${(BB.h - 56) / 2}px;width:56px;height:56px;opacity:0">${K.CHECK}</div></div>`));
 bubbles.forEach((b, i) => pop(b, 0.3 + i * 0.6, 0.45, 2, 0.4));
 // exit: the ticket slides out past the frame edge, the bubbles shrink (the flash wipes the frame at 5.5)
@@ -74,7 +74,7 @@ const LN = L({ x0: 160, x1: 1760, y: 790, dot: 1290 }, { x0: 470, x1: 1450, y: 9
 const line = add(`<div class="abs" style="left:${mx(LN.x0, LN.x1 - LN.x0)}px;top:${LN.y - 2}px;width:${LN.x1 - LN.x0}px;height:4px;border-radius:2px;background:#dddbd6;opacity:0;transform-origin:${AR ? "100%" : "0"} 50%"></div>`);
 fr(line, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "none" }, 6.2);
 const dot = add(`<div class="dot" style="left:${MX(LN.dot)}px;top:${LN.y}px;width:30px;height:30px;margin:-15px 0 0 -15px;background:#7bd389;opacity:0;box-shadow:0 0 0 6px rgba(123,211,137,.18)"></div>`);
-const t23 = K.pill({ x: L(LN.dot, LN.dot - 170), y: L(LN.y + 56, LN.y), anchor: "c", text: S2[2], style: P30 + "direction:ltr;font-family:'Thmanyah Serif Text';font-weight:500" });
+const t23 = K.pill({ x: L(LN.dot, LN.dot - 170), y: L(LN.y + 56, LN.y), anchor: "c", text: S2[2], style: P30 + "direction:ltr;font-family:'NJ Serif Text';font-weight:500" });
 // the still: a copy of the page lifts (back.out 1.6), hovers, then flies on an arc and lands above the dot as a thumbnail
 const TH = { w: 240, k: 240 / PW }, TH_H = PH * TH.k;
 const land = { x: LN.dot - TH.w / 2, y: LN.y - 34 - TH_H };
@@ -103,7 +103,7 @@ const rail = [IC.arrow, IC.step, IC.text, IC.redact].map((ic, i) => {
 const SX = L(290, 30), SY = L(40, 168), SWd = PW * SK;
 const big = pageEl(SX, SY, SK, false, true, canvas, "", CV.w);
 const q = (s) => big.querySelector(s);
-const badge = add(`<div class="abs" style="left:540px;top:440px;width:84px;height:84px;border-radius:50%;background:#7bd389;color:#10331a;font:500 48px/84px 'Thmanyah Serif Text';text-align:center;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.4)">${names[4]}</div>`, big);
+const badge = add(`<div class="abs" style="left:540px;top:440px;width:84px;height:84px;border-radius:50%;background:#7bd389;color:#10331a;font:500 48px/84px 'NJ Serif Text';text-align:center;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.4)">${names[4]}</div>`, big);
 gsap.set(q(".arw"), { strokeDasharray: 1, strokeDashoffset: 1 }); gsap.set(q(".arh"), { opacity: 0 }); gsap.set(q(".red"), { opacity: 0 });
 fr(canvas, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power2.inOut" }, 10.3);
 rail.forEach((r, i) => pop(r, 10.7 + i * 0.08, 0.3, 2, 0.5));
@@ -119,7 +119,7 @@ out([page, shotB, altC, line, dot, t23, thumb0], 10.6, 0.2);
 const TRAY = L({ x: 1520, y: 64 }, { x: 1210, y: -300 });
 const thumb = pageEl(TRAY.x, TRAY.y, TH.k, true, true, w, "border:3px solid #f1efea;opacity:0");
 thumb.setAttribute("data-layout-ignore", "");
-const badge2 = add(`<div class="abs" style="left:${MX(TRAY.x - 56) - 36}px;top:${TRAY.y + TH_H / 2 - 36}px;width:72px;height:72px;border-radius:50%;background:#7bd389;color:#10331a;font:500 42px/72px 'Thmanyah Serif Text';text-align:center;opacity:0">${names[4]}</div>`);
+const badge2 = add(`<div class="abs" style="left:${MX(TRAY.x - 56) - 36}px;top:${TRAY.y + TH_H / 2 - 36}px;width:72px;height:72px;border-radius:50%;background:#7bd389;color:#10331a;font:500 42px/72px 'NJ Serif Text';text-align:center;opacity:0">${names[4]}</div>`);
 to(canvas, { scale: 0.22, opacity: 0, x: SG((TRAY.x + 120) - (CV.x + CV.w / 2)), y: TRAY.y + 75 - (CV.y + CV.h / 2), duration: 0.45, ease: "power2.in" }, 16.0);
 cam(16.15, { s: 1, vs: 1, d: 0.5 }); to(w, { opacity: 1, filter: "blur(0px)", duration: 0.4 }, 16.2);
 fr(thumb, { opacity: 0, scale: TH.k * 0.6 }, { opacity: 1, scale: TH.k, duration: 0.35, ease: "back.out(1.6)" }, 16.4); pop(badge2, 16.5, 0.3, 2, 0.4);
@@ -188,7 +188,7 @@ to(arc, { opacity: 0, duration: 0.25 }, 25.3);
 const CL = L({ x: 1130, y: 470, w: 640, h: 150 }, { x: 560, y: 820, w: 800, h: 150 });
 const clip = add(`<div class="card" style="left:${mx(CL.x, CL.w)}px;top:${CL.y}px;width:${CL.w}px;height:${CL.h}px;opacity:0;border-color:#8a6a2a;${AR ? "direction:rtl;" : ""}">
   <div class="abs" style="inset-inline-start:30px;top:31px;width:88px;height:88px;border-radius:20px;background:#2d3238;display:flex;align-items:center;justify-content:center">${svg(IC.film, 52, "stroke:#f0b94a")}</div>
-  <div class="abs" style="inset-inline-start:150px;top:22px;font:500 84px/104px 'Thmanyah Serif Text';color:#f1efea"><bdi dir="ltr">${S5[1]}</bdi></div>
+  <div class="abs" style="inset-inline-start:150px;top:22px;font:500 84px/104px 'NJ Serif Text';color:#f1efea"><bdi dir="ltr">${S5[1]}</bdi></div>
   <div class="abs" style="inset-inline-end:34px;top:52px;width:${CL.w - 470}px;height:46px;border-radius:8px;background:repeating-linear-gradient(90deg,#f0b94a 0 34px,transparent 34px 44px);opacity:.75"></div></div>`);
 const arcPt = [RC.x + RC.r * Math.cos(-50 * Math.PI / 180), RC.y + RC.r * Math.sin(-50 * Math.PI / 180)];
 fr(clip, { opacity: 0, scale: 0.3, x: SG(arcPt[0] - (CL.x + CL.w / 2)), y: arcPt[1] - (CL.y + CL.h / 2) }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 25.3);

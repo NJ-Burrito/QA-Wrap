@@ -7,13 +7,9 @@
 <meta charset="utf-8">
 <script src="./assets/gsap.min.js"></script>
 <style>
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Black.woff2") format("woff2");font-weight:900}
-@font-face{font-family:"Thmanyah Serif Display";src:url("./assets/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");font-weight:700}
-@font-face{font-family:"Thmanyah Serif Display";src:url("./assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");font-weight:900}
-@font-face{font-family:"Thmanyah Serif Text";src:url("./assets/fonts/thmanyahseriftext-Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"NJ Sans";src:url("./assets/fonts/nj-sans.woff2") format("woff2");font-weight:200 900}
+@font-face{font-family:"NJ Serif Display";src:url("./assets/fonts/nj-serif-display.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"NJ Serif Text";src:url("./assets/fonts/nj-serif-text.woff2") format("woff2");font-weight:300 700}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:__W__px;height:__H__px;overflow:hidden;background:#181c20}
 :root{--ink:#ecebe7;--dim:#8a9096;--card:#25292e;--card2:#2c3137;--line:#3a4047;--salmon:#ff7d63;--amber:#f0b94a;--green:#7bd389;--bg:#181c20}
@@ -21,7 +17,7 @@ html,body{width:__W__px;height:__H__px;overflow:hidden;background:#181c20}
    (a soft vignette), and a fine film grain (frame-to-frame std 0.7-1.0 levels on flat ground in the shipped encode) */
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse 62% 62% at 50% 50%,rgba(255,255,255,.024) 0,rgba(255,255,255,.016) 45%,transparent 100%)}
 #grain{position:absolute;inset:0;pointer-events:none;z-index:50;mix-blend-mode:overlay;background-repeat:repeat;background-size:384px 384px;image-rendering:pixelated}
-#stage{position:relative;width:__W__px;height:__H__px;overflow:hidden;background:var(--bg);font-family:"Thmanyah Sans",sans-serif;color:var(--ink)}
+#stage{position:relative;width:__W__px;height:__H__px;overflow:hidden;background:var(--bg);font-family:"NJ Sans",sans-serif;color:var(--ink)}
 /* ai: the shipped 9:16 ground is about 2 levels lighter than the 16:9 one (rendered master at 3 s: corners luma 25.3 vs ref 28.1) */
 .v #stage{background:#1a1e22}
 .abs{position:absolute}
@@ -34,10 +30,10 @@ html,body{width:__W__px;height:__H__px;overflow:hidden;background:#181c20}
 .v #world{left:-420px;top:420px}
 .card{position:absolute;left:600px;top:340px;width:720px;height:440px;border-radius:18px;background:linear-gradient(#2a2e33,#24282c);border:1px solid #343a41;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .card .hd{position:absolute;left:0;right:0;top:0;height:76px;border-bottom:1px solid #343a41}
-.card .id{position:absolute;left:33px;top:23px;font:700 25px "Thmanyah Sans";letter-spacing:.06em;color:#aeb3b8;direction:ltr}
+.card .id{position:absolute;left:33px;top:23px;font:700 25px "NJ Sans";letter-spacing:.06em;color:#aeb3b8;direction:ltr}
 /* card internals measured on the shipped EN at 0.4 s and 17.5 s (card 600,340 720x440): 150x40 tags, 420x18 bar,
    rows centred 178/255/331 px down the card, 41 px grey icons, a 584x28 outlined track of seven pills */
-.tag{position:absolute;right:29px;top:19px;width:150px;height:40px;border-radius:20px;font:900 20px/40px "Thmanyah Sans";letter-spacing:.08em;text-align:center;direction:rtl}
+.tag{position:absolute;right:29px;top:19px;width:150px;height:40px;border-radius:20px;font:900 20px/40px "NJ Sans";letter-spacing:.08em;text-align:center;direction:rtl}
 .tag.open{border:1.5px solid #3f454c;color:#aeb3b8;line-height:37px}
 .tag.closed{background:var(--salmon);color:#2a1410;opacity:0}
 .tag.fixed{background:var(--green);color:#123018;opacity:0}
@@ -49,20 +45,20 @@ html,body{width:__W__px;height:__H__px;overflow:hidden;background:#181c20}
 .pills{position:absolute;left:70px;top:7px;right:0;height:28px;display:flex;gap:4px;padding:3px 4px;border-radius:14px;border:1px solid #393d43;background:#25292e}
 .pills i{flex:1;border-radius:11px;background:#45494f}
 .pb{position:absolute;left:74px;top:10px;right:4px;height:22px;border-radius:11px}
-.stamp{position:absolute;left:560px;top:497px;width:800px;text-align:center;font:900 70px/1 "Thmanyah Sans";letter-spacing:.02em;color:var(--salmon);border:6px solid var(--salmon);border-radius:14px;padding:8px 20px;transform:rotate(-9deg);white-space:nowrap;direction:__DIR__}
+.stamp{position:absolute;left:560px;top:497px;width:800px;text-align:center;font:900 70px/1 "NJ Sans";letter-spacing:.02em;color:var(--salmon);border:6px solid var(--salmon);border-radius:14px;padding:8px 20px;transform:rotate(-9deg);white-space:nowrap;direction:__DIR__}
 .stamp.sm{font-size:48px;padding:12px 16px;border-width:4px;width:auto}
 .stamp.g{color:var(--green);border-color:var(--green)}
 .chip{position:absolute;width:60px;height:60px;border-radius:14px;background:linear-gradient(#2d3238,#23272c);box-shadow:0 10px 22px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
 .chip svg{width:44px;height:44px}
 .ic{fill:none;stroke:#eceae6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sal{stroke:var(--salmon)}.amb{stroke:var(--amber)}
-.btn{position:absolute;border-radius:20px;background:var(--amber);color:#2a2008;font:900 24px/1 "Thmanyah Sans";display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #c08a25,0 18px 30px rgba(0,0,0,.4);letter-spacing:.04em}
-.pill{position:absolute;height:34px;padding:0 18px;border-radius:17px;background:#272b30;border:1px solid #3a4047;font:700 17px/32px "Thmanyah Sans";letter-spacing:.08em;white-space:nowrap}
+.btn{position:absolute;border-radius:20px;background:var(--amber);color:#2a2008;font:900 24px/1 "NJ Sans";display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #c08a25,0 18px 30px rgba(0,0,0,.4);letter-spacing:.04em}
+.pill{position:absolute;height:34px;padding:0 18px;border-radius:17px;background:#272b30;border:1px solid #3a4047;font:700 17px/32px "NJ Sans";letter-spacing:.08em;white-space:nowrap}
 .dot{position:absolute;width:14px;height:14px;border-radius:50%;margin:-7px 0 0 -7px}
-.ttl{font:700 70px/1.15 "Thmanyah Serif Display";color:#d8d6d1;letter-spacing:.01em;display:inline-block;vertical-align:top} /* ai: shrink-wrapped so a clip-path wipe runs across the words, not across a 1500 px box */
-.cap{position:absolute;font:500 40px/1.3 "Thmanyah Sans";color:#eeede9;white-space:nowrap}
+.ttl{font:700 70px/1.15 "NJ Serif Display";color:#d8d6d1;letter-spacing:.01em;display:inline-block;vertical-align:top} /* ai: shrink-wrapped so a clip-path wipe runs across the words, not across a 1500 px box */
+.cap{position:absolute;font:500 40px/1.3 "NJ Sans";color:#eeede9;white-space:nowrap}
 .v .cap{white-space:normal;width:940px}
-.mono{font-family:"Thmanyah Sans";letter-spacing:.06em;font-weight:700}
+.mono{font-family:"NJ Sans";letter-spacing:.06em;font-weight:700}
 .v .cap{width:840px}
 /* Arabic cut: the ticket is Arabic UI, so its layout mirrors (treatment commercial-ar.md, "Mirror direction") */
 .ar .card .id{left:auto;right:33px}
@@ -88,21 +84,21 @@ bdi{unicode-bidi:isolate}
 /* V2 (s09-s13, 20-40 s): own classes, sizes measured on the shipped film (work/film/c40/an/v2-measure.md) */
 .v2card{position:absolute;border-radius:16px;background:linear-gradient(#2b2f35,#272b30);border:1px solid #343a41;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .v2bar{position:absolute;border-radius:8px;background:#4b4f55}
-.v2txt{position:absolute;left:0;top:148px;width:100%;font:500 44px/70px "Thmanyah Serif Text";color:#eeece8;white-space:nowrap}
+.v2txt{position:absolute;left:0;top:148px;width:100%;font:500 44px/70px "NJ Serif Text";color:#eeece8;white-space:nowrap}
 .v2br{position:absolute;top:159px;height:54px}
 .v2br i{position:absolute;width:18px;height:16px;border:0 solid #f0b94a}
 .v2fld{position:absolute;width:280px;height:96px;border-radius:14px;border:1.5px solid #3b4249;background:linear-gradient(#2a2e34,#262a2f);box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .v2dot{position:absolute;top:42px;width:12px;height:12px;border-radius:50%;background:#5d6268}
 .v2slot{position:absolute;top:35px;width:95px;height:26px;border-radius:13px;background:#16191c}
-.v2tok{position:absolute;left:41px;right:41px;top:42px;font:700 36px/47px "Thmanyah Sans";color:#e8e6e1;white-space:normal}
+.v2tok{position:absolute;left:41px;right:41px;top:42px;font:700 36px/47px "NJ Sans";color:#e8e6e1;white-space:normal}
 #tokC .wa{opacity:0}
 #bars3 i{position:absolute;width:29px;height:44px;border:2px solid #5a6068;border-radius:6px}
-.v2day{position:absolute;width:65px;height:64px;border-radius:14px;background:linear-gradient(#2c3036,#272b30);border:1.5px solid #3e444b;font:900 26px/62px "Thmanyah Sans";color:#a9adb3;text-align:center}
+.v2day{position:absolute;width:65px;height:64px;border-radius:14px;background:linear-gradient(#2c3036,#272b30);border:1.5px solid #3e444b;font:900 26px/62px "NJ Sans";color:#a9adb3;text-align:center}
 .v2day .dchk{position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:#ecebe7;line-height:0}
 .v2day .dchk svg{display:block}
-.v2tag{position:absolute;top:18px;width:153px;height:41px;border-radius:21px;font:900 20px/38px "Thmanyah Sans";letter-spacing:.1em;text-align:center}
+.v2tag{position:absolute;top:18px;width:153px;height:41px;border-radius:21px;font:900 20px/38px "NJ Sans";letter-spacing:.1em;text-align:center}
 .e2{left:0;width:1920px;text-align:center;opacity:0;white-space:nowrap}
-.v2tg{height:54px;padding:0 22px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 27px/52px "Thmanyah Sans";letter-spacing:.04em;color:#e8e6e1}
+.v2tg{height:54px;padding:0 22px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 27px/52px "NJ Sans";letter-spacing:.04em;color:#e8e6e1}
 .v #rtl{transform:scale(1.3);transform-origin:100% 0}
 /* 9:16 labels on world objects read larger than the 0.8 world scale (measured on the shipped 9:16) */
 .v #card12 .id12{transform:scale(1.36);transform-origin:0 50%}
@@ -248,22 +244,22 @@ const CLX=MX(636), F5X=MX(1281);
 const FGV=V?`margin-left:${SG(64)}px;`:"";
 const clk=add(`<div class="abs" id="clk" style="${FGV}left:${CLX-60}px;top:${TLY-60}px;width:120px;height:120px;border-radius:18px;background:linear-gradient(#2c3036,#24282d);border:1px solid #3a3f46;box-shadow:0 12px 26px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0">${ico("burst","amb").replace("<svg ",'<svg style="width:72px;height:72px;stroke-width:2.4" ')}<i id="ringIn" style="position:absolute;left:3px;top:3px;width:112px;height:112px;border-radius:50%;border:2.5px solid #c99d45;opacity:0"></i></div>`);
 const ring=add(`<div class="abs" id="ring" style="${FGV}left:${CLX-62}px;top:${TLY-62}px;width:124px;height:124px;border-radius:50%;border:3px solid #a8853f;opacity:0"></div>`);
-const f500=add(`<div class="abs" id="f500" style="${FGV}left:${F5X-80}px;top:${TLY-59}px;width:160px;height:120px;border-radius:18px;border:2.5px solid #f2876d;background:#2a2b30;box-shadow:0 12px 26px rgba(0,0,0,.35);font:500 70px/114px 'Thmanyah Serif Text';color:#f48a70;text-align:center;opacity:0;direction:ltr">500</div>`);
+const f500=add(`<div class="abs" id="f500" style="${FGV}left:${F5X-80}px;top:${TLY-59}px;width:160px;height:120px;border-radius:18px;border:2.5px solid #f2876d;background:#2a2b30;box-shadow:0 12px 26px rgba(0,0,0,.35);font:500 70px/114px 'NJ Serif Text';color:#f48a70;text-align:center;opacity:0;direction:ltr">500</div>`);
 // the arc is drawn from the 500 back to the click, behind an amber spark that runs ahead of the stroke
 const ARC0=AR?`M${MX(1197)} 540 Q${MX(960)} 310 ${MX(722)} 540`:"M1197 540 Q960 310 722 540", ARC1=AR?`M${MX(1003)} 515 Q${MX(951)} 452 ${MX(895)} 515`:"M1003 515 Q951 452 895 515";
 const arc=add(`<svg class="abs" id="arc" style="${FGV}left:0;top:0;opacity:0;overflow:visible" width="1920" height="1080"><path id="arcp" d="${ARC0}" fill="none" stroke="#e8e6e1" stroke-width="3" stroke-linecap="round"/></svg>`);
 const spark=add(`<div class="abs" id="spark" style="${FGV}left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#f3be55;opacity:0;box-shadow:0 0 10px rgba(240,185,74,.6)"></div>`);
-const msP=add(`<div class="abs" id="msP" style="${FGV}left:${MX(960)-75}px;top:376px;width:150px;height:53px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 26px/51px 'Thmanyah Sans';color:#ecebe7;text-align:center;white-space:nowrap;opacity:0;direction:${AR?"rtl":"ltr"}"></div>`);
+const msP=add(`<div class="abs" id="msP" style="${FGV}left:${MX(960)-75}px;top:376px;width:150px;height:53px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 26px/51px 'NJ Sans';color:#ecebe7;text-align:center;white-space:nowrap;opacity:0;direction:${AR?"rtl":"ltr"}"></div>`);
 // the +N ms counter: one span per frame value (seek-safe), counting 0 -> 212 with power4.out from 14.93 s
 const MSV=[...Array(15)].map((_,k)=>Math.round(212*(1-Math.pow(1-Math.min(1,k/14),4))));
 msP.innerHTML=MSV.map(v=>`<span style="display:none">${AR?`<bdi dir="ltr">+${v}</bdi> مللي ثانية`:`+${v} ms`}</span>`).join("");
-const tlabel=add(`<div class="abs" id="tlabel" style="left:${MX(V?1471:1646)-69}px;top:473px;${V?"transform-origin:50% 50%;scale:1.25;":""}width:138px;height:54px;border-radius:27px;background:#292e32;border:1px solid #3a4047;font:700 28px/52px 'Thmanyah Sans';letter-spacing:.06em;color:#e9e7e2;text-align:center;opacity:0;direction:ltr"></div>`,tlg);
+const tlabel=add(`<div class="abs" id="tlabel" style="left:${MX(V?1471:1646)-69}px;top:473px;${V?"transform-origin:50% 50%;scale:1.25;":""}width:138px;height:54px;border-radius:27px;background:#292e32;border:1px solid #3a4047;font:700 28px/52px 'NJ Sans';letter-spacing:.06em;color:#e9e7e2;text-align:center;opacity:0;direction:ltr"></div>`,tlg);
 let kp;
 // 9:16 pills measured at 400 px, 64 px high, 34 px caps (12.5 s)
-const KPS=V?`opacity:0;height:64px;padding:0 25px;border-radius:32px;background:#272b30;border:1px solid #3a4047;font:700 33px/62px 'Thmanyah Sans';`:`opacity:0;height:54px;padding:0 25px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 25px/52px 'Thmanyah Sans';`;
+const KPS=V?`opacity:0;height:64px;padding:0 25px;border-radius:32px;background:#272b30;border:1px solid #3a4047;font:700 33px/62px 'NJ Sans';`:`opacity:0;height:54px;padding:0 25px;border-radius:27px;background:#272b30;border:1px solid #3a4047;font:700 25px/52px 'NJ Sans';`;
 const KPS2=`letter-spacing:.08em;color:#ecebe7;white-space:nowrap`;
 {const row=add(`<div style="position:absolute;top:${V?400:150}px;${AR?"right":"left"}:${V?72:MARG}px;display:flex;gap:16px;direction:${AR?"rtl":"ltr"}"></div>`,ui);kp=L.clicks.map(t=>add(`<div style="${KPS}${KPS2}">${t}</div>`,row))}
-const high=add(`<div class="abs" id="high" style="${FGV}left:${MX(1235)-58}px;top:538px;width:116px;height:50px;border-radius:25px;background:#7bd389;color:#10331a;font:900 22px/50px 'Thmanyah Sans';letter-spacing:.1em;text-align:center;opacity:0">${L.high}</div>`);
+const high=add(`<div class="abs" id="high" style="${FGV}left:${MX(1235)-58}px;top:538px;width:116px;height:50px;border-radius:25px;background:#7bd389;color:#10331a;font:900 22px/50px 'NJ Sans';letter-spacing:.1em;text-align:center;opacity:0">${L.high}</div>`);
 // ---------- scene 7/8: report + jira
 const barCard=add(`<div class="abs" id="repWrap" style="left:0;top:0;opacity:0"></div>`);
 // v1: FILE sits on the card's bottom inline-end corner (113 px, centre 1320,782 in EN), with a press ring
@@ -271,9 +267,9 @@ const fileBtn=add(`<div class="btn" id="fileBtn" style="left:${V?MX(1310)-87:MX(
 const fileRing=add(`<div class="abs" id="fileRing" style="left:${V?MX(1310)-101:MX(1321)-66}px;top:${V?680:717}px;width:131px;height:129px;border-radius:27px;border:3px solid #f0c55c;opacity:0"></div>`);
 // J chip 163 px (centre 1513,396 in EN), check badge 62 px at its top inline-end corner, attachment pill at its bottom inline-start
 const JX=mx(V?1310:1432,163), JY=V?326:315; // 9:16: J at screen (885,825) on the .8 world (19.5 s)
-const jira=add(`<div class="chip" id="jira" style="left:${JX}px;top:${JY}px;width:163px;height:163px;border-radius:26px;border:1px solid #3a3f46;opacity:0"><span style="font:700 92px 'Thmanyah Serif Display';color:#e9e5dd;direction:ltr">J</span></div>`);
+const jira=add(`<div class="chip" id="jira" style="left:${JX}px;top:${JY}px;width:163px;height:163px;border-radius:26px;border:1px solid #3a3f46;opacity:0"><span style="font:700 92px 'NJ Serif Display';color:#e9e5dd;direction:ltr">J</span></div>`);
 const jchk=add(`<div class="abs" id="jchk" style="left:${AR?JX-44:JX+125}px;top:${JY-24}px;width:62px;height:62px;opacity:0">${ico("check")}</div>`);
-const jatt=add(`<div class="abs" id="jatt" style="left:${AR?JX+163-56+30:JX-30}px;top:${JY+130}px;width:86px;height:57px;border-radius:29px;background:#272b30;border:1px solid #3a4047;font:700 26px/55px 'Thmanyah Sans';color:#ecebe7;text-align:center;opacity:0;direction:ltr"></div>`);
+const jatt=add(`<div class="abs" id="jatt" style="left:${AR?JX+163-56+30:JX-30}px;top:${JY+130}px;width:86px;height:57px;border-radius:29px;background:#272b30;border:1px solid #3a4047;font:700 26px/55px 'NJ Sans';color:#ecebe7;text-align:center;opacity:0;direction:ltr"></div>`);
 jatt.innerHTML='<svg viewBox="0 0 24 24" style="width:24px;height:24px;vertical-align:-4px" class="ic"><path d="M21 12l-9 9a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg> 3';
 // the arrival burst: eight sparks around the J chip
 const JCX=JX+81.5, JCY=JY+81.5;
@@ -289,7 +285,7 @@ const AT_RTL=`زر <bdi dir="ltr">Login</bdi> لا يستجيب بعد استد�
 const brk=(id,x0,x1)=>`<div id="${id}" class="v2br" style="left:${x0}px;width:${x1-x0}px;opacity:0"><i style="left:0;top:0;border-left-width:3px;border-top-width:3px"></i><i style="right:0;top:0;border-right-width:3px;border-top-width:3px"></i><i style="left:0;bottom:0;border-left-width:3px;border-bottom-width:3px"></i><i style="right:0;bottom:0;border-right-width:3px;border-bottom-width:3px"></i></div>`;
 const doc=add(`<div class="v2card" id="doc" style="left:403px;top:377px;width:1112px;height:365px;opacity:0;--a:0px;--c:54px;--e:-300px;--r:-300px">
 <div class="v2bar" style="left:62px;top:59px;width:281px;height:16px"></div>
-<div id="rtl" style="position:absolute;left:889px;top:37px;width:180px;height:55px;border-radius:28px;background:#f0b94a;color:#2a2008;font:900 22px/55px 'Thmanyah Sans';letter-spacing:.08em;text-align:center;direction:ltr;white-space:nowrap">RTL ı LTR</div>
+<div id="rtl" style="position:absolute;left:889px;top:37px;width:180px;height:55px;border-radius:28px;background:#f0b94a;color:#2a2008;font:900 22px/55px 'NJ Sans';letter-spacing:.08em;text-align:center;direction:ltr;white-space:nowrap">RTL ı LTR</div>
 <div class="v2txt" id="atL" style="padding-left:63px;direction:ltr;text-align:left;-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--e) - 30px),#000 calc(var(--e) + 30px),#000 calc(var(--a) - 220px),transparent var(--a));mask-image:linear-gradient(90deg,transparent calc(var(--e) - 30px),#000 calc(var(--e) + 30px),#000 calc(var(--a) - 220px),transparent var(--a))">${AT_LTR}</div>
 <div class="v2txt" id="atR" style="padding-right:55px;direction:rtl;text-align:right;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--r) - 80px),transparent var(--r));mask-image:linear-gradient(90deg,#000 calc(var(--r) - 80px),transparent var(--r))">${AT_RTL}</div>
 <div id="caret" style="position:absolute;left:calc(var(--c) - 1px);top:113px;width:3px;height:153px;background:#d6d6d4;opacity:0"></div>
@@ -303,7 +299,7 @@ const FX=mx(617,280)+VS10;
 const fields=[0,1,2].map(i=>add(`<div class="v2fld" style="left:${FX}px;top:${399+i*113}px;opacity:0">${[0,1,2].map(k=>`<i class="v2dot" style="${AR?"right":"left"}:${28+k*26}px"></i>`).join("")}${i==1?`<div class="v2slot" style="${AR?"left":"right"}:34px"></div>`:""}</div>`));
 const keyW=add(`<div class="abs" id="keyW" style="left:${(AR?MX(799)-56:783)+VS10}px;top:544px;width:72px;height:32px;opacity:0;transform-origin:${AR?56:16}px 16px"><svg viewBox="0 0 72 32" width="72" height="32" style="${AR?"transform:scaleX(-1)":""}"><g fill="none" stroke="#f0b94a" stroke-width="6" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M28 16H66M54 16v9M64 16v8"/></g></svg></div>`);
 const fchk=add(`<div class="abs" id="fchk" style="left:${mx(857,60)+VS10}px;top:375px;width:60px;height:60px;opacity:0">${ico("check")}</div>`);
-const f403=add(`<div class="abs" id="f403" style="left:${mx(1201,170)}px;top:497px;width:170px;height:126px;border-radius:18px;border:2px solid #f08068;background:#2a2d33;font:700 68px/122px 'Thmanyah Serif Display';color:#ff8a70;text-align:center;opacity:0;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.35)">403</div>`);
+const f403=add(`<div class="abs" id="f403" style="left:${mx(1201,170)}px;top:497px;width:170px;height:126px;border-radius:18px;border:2px solid #f08068;background:#2a2d33;font:700 68px/122px 'NJ Serif Display';color:#ff8a70;text-align:center;opacity:0;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.35)">403</div>`);
 const TOK_EN="The token works but is not allowed to do this.", TOK_AR="الرمز يعمل لكنه لا يملك صلاحية هذا الإجراء"; // ai: both films end on the shipped EN film's Arabic (Director rules on item h)
 const words=(s,c)=>s.split(" ").map(w=>`<span class="${c}">${w}</span>`).join(" ");
 const tokC=add(`<div class="v2card" id="tokC" style="left:${mx(961,650)+VTOK}px;top:451px;width:650px;height:218px;border-radius:18px;opacity:0"><div class="v2tok" style="direction:ltr;text-align:left">${words(TOK_EN,"we")}</div><div class="v2tok" style="direction:rtl;text-align:right">${words(TOK_AR,"wa")}</div></div>`);
@@ -313,30 +309,30 @@ const bars3=add(`<div class="abs" id="bars3" style="left:${mx(690,101)}px;top:53
 const DAYX=i=>MX(524.5+i*145.2);
 const dayEls=L.days.map((d,i)=>add(`<div class="v2day" style="left:${DAYX(i)-32.5}px;top:770px;opacity:0">${d}<div class="dchk" style="${AR?"left":"right"}:-7px;opacity:0"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 12.5l3.5 3.5L17 9" fill="none" stroke="#1d2024" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`));
 const arrowD=add(`<div class="abs" id="arrowD" style="left:${DAYX(0)-15}px;top:697px;width:30px;height:36px;opacity:0"><svg viewBox="0 0 30 36" width="30" height="36"><path d="M15 3v28M5 21l10 10 10-10" fill="none" stroke="#f0b94a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
-const newP=add(`<div class="abs" id="newP" style="left:${DAYX(6)-44.5}px;top:844px;width:89px;height:42px;border-radius:21px;background:#7bd389;color:#10331a;font:900 20px/42px 'Thmanyah Sans';letter-spacing:.1em;text-align:center;opacity:0">${L.newt}</div>`);
-const dlI=add(`<div class="abs" id="dlI" style="left:${mx(1553,120)+VDL}px;top:500px;width:120px;height:120px;border-radius:18px;background:linear-gradient(#2d3238,#23272c);border:1px solid #3a4047;box-shadow:0 14px 28px rgba(0,0,0,.4);opacity:0"><svg viewBox="0 0 120 120" width="120" height="120"><path d="M60 30v40M43 55l17 17 17-17M36 83h48" fill="none" stroke="#ecebe7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="dlBadge" style="position:absolute;${AR?"left":"right"}:-22px;top:-22px;width:50px;height:50px;border-radius:50%;background:#ecebe7;color:#1d2024;font:700 30px/50px 'Thmanyah Serif Display';text-align:center;direction:ltr;opacity:0">1<span style="font:400 18px 'Thmanyah Sans'">×</span></div></div>`);
+const newP=add(`<div class="abs" id="newP" style="left:${DAYX(6)-44.5}px;top:844px;width:89px;height:42px;border-radius:21px;background:#7bd389;color:#10331a;font:900 20px/42px 'NJ Sans';letter-spacing:.1em;text-align:center;opacity:0">${L.newt}</div>`);
+const dlI=add(`<div class="abs" id="dlI" style="left:${mx(1553,120)+VDL}px;top:500px;width:120px;height:120px;border-radius:18px;background:linear-gradient(#2d3238,#23272c);border:1px solid #3a4047;box-shadow:0 14px 28px rgba(0,0,0,.4);opacity:0"><svg viewBox="0 0 120 120" width="120" height="120"><path d="M60 30v40M43 55l17 17 17-17M36 83h48" fill="none" stroke="#ecebe7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="dlBadge" style="position:absolute;${AR?"left":"right"}:-22px;top:-22px;width:50px;height:50px;border-radius:50%;background:#ecebe7;color:#1d2024;font:700 30px/50px 'NJ Serif Display';text-align:center;direction:ltr;opacity:0">1<span style="font:400 18px 'NJ Sans'">×</span></div></div>`);
 const updO=add(`<div class="abs" id="updO" style="left:855px;top:705px;width:210px;height:210px;border-radius:42px;border:2px solid #9c7330;opacity:0"></div>`);
-const updB=add(`<div class="abs" id="updB" style="left:890px;top:742px;width:140px;height:120px;border-radius:22px;background:#f0be5c;box-shadow:0 10px 0 #b8862e,0 18px 30px rgba(0,0,0,.4);color:#2a2008;font:900 28px/120px 'Thmanyah Sans';letter-spacing:.04em;text-align:center;opacity:0">${L.update}</div>`);
+const updB=add(`<div class="abs" id="updB" style="left:890px;top:742px;width:140px;height:120px;border-radius:22px;background:#f0be5c;box-shadow:0 10px 0 #b8862e,0 18px 30px rgba(0,0,0,.4);color:#2a2008;font:900 28px/120px 'NJ Sans';letter-spacing:.04em;text-align:center;opacity:0">${L.update}</div>`);
 // ---------- s12: the BUG-1042 card returns OPEN with full evidence, FIXED slams (rhymes with s01)
 const cx=(x,w)=>AR?737-x-w:x;
 const ROWS=[["burst","#f0b94a"],["bars","#a9adb3"],["alert","#eceae6"]];
 const card12=add(`<div class="v2card" id="card12" style="left:${mx(592,737)}px;top:336px;width:737px;height:449px;border-radius:18px;opacity:0">
 <div style="position:absolute;left:0;right:0;top:76px;height:1px;background:#343a41"></div>
-<div class="id12" style="position:absolute;left:${cx(34,160)}px;top:24px;width:160px;font:700 26px/34px 'Thmanyah Sans';letter-spacing:.06em;color:#9aa0a6;direction:ltr;text-align:${AR?"right":"left"}">BUG-1042</div>
+<div class="id12" style="position:absolute;left:${cx(34,160)}px;top:24px;width:160px;font:700 26px/34px 'NJ Sans';letter-spacing:.06em;color:#9aa0a6;direction:ltr;text-align:${AR?"right":"left"}">BUG-1042</div>
 <div class="v2tag" id="tag12o" style="left:${cx(554,153)}px;border:1.5px solid #4b525a;color:#aeb3b8">${L.open}</div>
 <div class="v2tag" id="tag12f" style="left:${cx(554,153)}px;background:#7bd389;color:#10331a;opacity:0">${L.fixed}</div>
 <div style="position:absolute;left:${cx(33,430)}px;top:109px;width:430px;height:17px;border-radius:9px;background:#55595f"></div>
 <div id="badge12" style="position:absolute;left:${cx(642,59)}px;top:100px;width:59px;height:59px;border-radius:50%;background:#1d2024;border:3px solid #ecebe7;display:flex;align-items:center;justify-content:center;opacity:0">${ico("bug").replace("<svg ",'<svg style="width:34px;height:34px" ')}</div>
 ${ROWS.map(([k,c],i)=>`<div style="position:absolute;left:${cx(34,42)}px;top:${160+i*78}px;width:42px;height:42px">${ico(k).replace("<svg ",'<svg style="width:42px;height:42px;stroke:#9aa0a6" ').replace('d="M5 20V10M12 20V4M19 20v-7"','d="M5 20V12M12 20V6"/><path d="M19 20v-8" style="stroke:#ff7d63"')}</div><div style="position:absolute;left:${cx(108,595)}px;top:${168+i*78}px;width:595px;height:26px;border-radius:13px;background:#1d2125;padding:3px"><div style="width:100%;height:100%;border-radius:10px;background:${c}"></div></div>`).join("")}
-<div id="stamp12" style="position:absolute;left:368px;top:224px;padding:0 24px;border:5px solid #7bd389;border-radius:12px;background:rgba(37,41,46,.94);color:#7bd389;font:900 58px/66px 'Thmanyah Sans';letter-spacing:.04em;white-space:nowrap;direction:${AR?"rtl":"ltr"};opacity:0;z-index:2">${L.fixed}</div></div>`);
+<div id="stamp12" style="position:absolute;left:368px;top:224px;padding:0 24px;border:5px solid #7bd389;border-radius:12px;background:rgba(37,41,46,.94);color:#7bd389;font:900 58px/66px 'NJ Sans';letter-spacing:.04em;white-space:nowrap;direction:${AR?"rtl":"ltr"};opacity:0;z-index:2">${L.fixed}</div></div>`);
 // ---------- s13: end card (the card collapses into the mark; text blurs in)
 const lockM=add(`<div class="abs" id="lockM" style="left:678px;top:321px;width:115.2px;height:96px;opacity:0">${MARK2("")}</div>`);
-const lockT=add(`<div class="abs" id="lockT" style="left:818px;top:302px;font:700 93px/1 'Thmanyah Serif Display';color:#f1efea;white-space:nowrap;direction:ltr;clip-path:inset(0% 100% 0% 0%)">QA Wrap</div>`);
-const made=add(`<div class="abs e2" id="made" style="top:438px;font:500 30px/40px 'Thmanyah Sans';color:#a5abb0;${AR?"direction:rtl":""}">${iso(L.made)}</div>`);
+const lockT=add(`<div class="abs" id="lockT" style="left:818px;top:302px;font:700 93px/1 'NJ Serif Display';color:#f1efea;white-space:nowrap;direction:ltr;clip-path:inset(0% 100% 0% 0%)">QA Wrap</div>`);
+const made=add(`<div class="abs e2" id="made" style="top:438px;font:500 30px/40px 'NJ Sans';color:#a5abb0;${AR?"direction:rtl":""}">${iso(L.made)}</div>`);
 const tagRow=add(`<div class="abs e2" id="tagRow" style="top:493px;display:flex;justify-content:center;gap:13px;${AR?"direction:rtl":""}">${L.tags.map(t=>`<span class="v2tg">${t}</span>`).join("")}</div>`);
-const dlB=add(`<div class="abs" id="dlB" style="left:806px;top:577px;width:308px;height:65px;border-radius:33px;background:#7bd389;color:#10331a;font:700 30px/65px 'Thmanyah Sans';text-align:center;opacity:0">${L.dl}</div>`);
-const url=add(`<div class="abs e2" id="url" style="top:661px;font:400 35px/44px 'Thmanyah Sans';color:#e8e6e1;direction:ltr">https://nj-burrito.github.io/QA-Wrap/</div>`);
-const gh=add(`<div class="abs e2" id="gh" style="top:711px;font:400 26px/34px 'Thmanyah Sans';color:#9aa0a6;direction:ltr">github.com/NJ-Burrito/QA-Wrap</div>`);
+const dlB=add(`<div class="abs" id="dlB" style="left:806px;top:577px;width:308px;height:65px;border-radius:33px;background:#7bd389;color:#10331a;font:700 30px/65px 'NJ Sans';text-align:center;opacity:0">${L.dl}</div>`);
+const url=add(`<div class="abs e2" id="url" style="top:661px;font:400 35px/44px 'NJ Sans';color:#e8e6e1;direction:ltr">https://nj-burrito.github.io/QA-Wrap/</div>`);
+const gh=add(`<div class="abs e2" id="gh" style="top:711px;font:400 26px/34px 'NJ Sans';color:#9aa0a6;direction:ltr">github.com/NJ-Burrito/QA-Wrap</div>`);
 // ---------- report card for scenes 7 and 12 (reuses #card)
 // ---------- timeline
 const tl=gsap.timeline({paused:true});

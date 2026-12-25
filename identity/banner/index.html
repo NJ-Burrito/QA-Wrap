@@ -6,13 +6,11 @@
 <title>QA Wrap banner (animated, 7 s loop)</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400;font-display:block}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500;font-display:block}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700;font-display:block}
-@font-face{font-family:"Thmanyah Serif Display";src:url("./assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");font-weight:900;font-display:block}
+@font-face{font-family:"NJ Sans";src:url("../../site/assets/fonts/nj-sans.woff2") format("woff2");font-weight:200 900;font-display:block}
+@font-face{font-family:"NJ Serif Display";src:url("../../site/assets/fonts/nj-serif-display.woff2") format("woff2");font-weight:400 700;font-display:block}
 /* QA Wrap dark tokens (identity/tokens/tokens.css): basalt ground, limestone ink, corn highlight, pass/fail dark values. */
 :root{--ground:#1D2024;--ground2:#262B30;--raise:#2C3238;--ink:#F1EFE9;--muted:#B4B0A6;--corn:#E2AE38;--tortilla:#D8C6A4;--pass:#7ED08A;--fail:#FF9270;--line:rgba(241,239,233,.16);
- --sans:"Thmanyah Sans",sans-serif;--serif:"Thmanyah Serif Display",serif}
+ --sans:"NJ Sans",sans-serif;--serif:"NJ Serif Display",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1280px;height:640px;overflow:hidden;background:var(--ground)}
 #stage{position:relative;width:1280px;height:640px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans)}
@@ -22,7 +20,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .strata{position:absolute;border-radius:60px;background:linear-gradient(135deg,rgba(216,198,164,.075),rgba(216,198,164,.015))}
 #glow{left:600px;top:130px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,174,56,.30),rgba(226,174,56,.08) 60%,transparent);opacity:.55}
 #lockup{left:64px;top:44px;width:208px}
-h1{position:absolute;left:64px;top:120px;font-family:var(--serif);font-weight:900;font-size:66px;line-height:1.1;letter-spacing:-.5px;white-space:nowrap}
+h1{position:absolute;left:64px;top:120px;font-family:var(--serif);font-weight:700;font-size:66px;line-height:1.1;letter-spacing:-.5px;white-space:nowrap}
 h1 em{font-style:normal;color:var(--corn);position:relative}
 #ul{position:absolute;left:0;bottom:-6px;width:100%;height:6px;border-radius:3px;background:var(--corn);transform-origin:0 50%}
 #pills{position:absolute;left:64px;top:300px;display:flex;gap:10px;align-items:center}

@@ -13,7 +13,7 @@
  * table, sensible column widths, and the product named as the creator in the
  * document properties — the same provenance every other artefact carries.
  *
- * The face is named, not carried: `styles.xml` points at Thmanyah Sans
+ * The face is named, not carried: `styles.xml` points at NJ Sans
  * (research/56:194, the round-2 decision that supersedes decision 135 for
  * every other export). A `.xlsx`'s styles reference a font by name only —
  * there is no slot in the OOXML style part for embedded bytes the way a
@@ -144,7 +144,7 @@ function sheetXml({ rows, widths }, rtl = false) {
 const STYLES =
   `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
   `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
-  `<fonts count="2"><font><sz val="11"/><name val="Thmanyah Sans"/></font><font><b/><sz val="11"/><name val="Thmanyah Sans"/></font></fonts>` +
+  `<fonts count="2"><font><sz val="11"/><name val="NJ Sans"/></font><font><b/><sz val="11"/><name val="NJ Sans"/></font></fonts>` +
   `<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>` +
   `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>` +
   `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +

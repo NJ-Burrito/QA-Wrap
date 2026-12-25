@@ -5,7 +5,7 @@
  *   the length pill, a clear «بالعربية» language tag, the film's Arabic title (from lessons.json) and an amber play disc.
  * The frame sits 72 px low so the lockup and the length pill own a clear band of ground at the top.
  * Bible values only (docs/film/commercial-bible.md): ground #171a1d, ink #ecebe7, pills #272b30/#3a4047,
- * amber #f0b94a = the user's action, green #7bd389 = proof. Thmanyah only (videos-tut/kit/fonts). No tashkeel.
+ * amber #f0b94a = the user's action, green #7bd389 = proof. NJ-Font only (videos-tut/kit/fonts). No tashkeel.
  *   node videos-tut/posters-ar.mjs        -> site/media/tutorials/<id>-ar.jpg (1280x720),
  *                                            site/media/qa-wrap-commercial-40s-ar.jpg (1920x1080) and -ar-1280.jpg,
  *                                            extension/tutorials/qa-wrap-film-ar.webp (640x360, the in-tool card)
@@ -37,13 +37,13 @@ const FRAME = {
   'export-and-seal': 30, 'profile-and-fine-print': 14, 'kpi-dashboard': 30,
 };
 
-const font = (fam, file) => `@font-face{font-family:${fam};src:url("${pathToFileURL(path.join(KIT, 'fonts', file))}")}`;
+const font = (fam, file) => `@font-face{font-family:${fam};font-weight:200 900;src:url("${pathToFileURL(path.join(KIT, 'fonts', file))}")}`;
 const lockup = fs.readFileSync(path.join(KIT, 'qa-wrap-lockup-dark.svg'), 'utf8').replace(/<!--[\s\S]*?-->/, '');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /** One poster card, laid out at 1280x720 CSS px (the commercial renders the same card at 1.5x for 1920x1080). */
 const card = ({ frame, title, secs, big, banner }) => `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
-${font('S', 'thmanyah-sans-700.woff2')}${font('D', 'thmanyah-serif-display-700.woff2')}
+${font('S', 'nj-sans.woff2')}${font('D', 'nj-serif-display.woff2')}
 *{margin:0;box-sizing:border-box}
 body{width:1280px;height:720px;position:relative;overflow:hidden;background:#171a1d;color:#ecebe7;font-family:S}
 .f{position:absolute;left:0;right:0;top:72px;bottom:-72px;background:url("${pathToFileURL(frame)}") center/cover;filter:brightness(.82) saturate(.95)}
@@ -105,7 +105,7 @@ try {
       await page.goto(pathToFileURL(src).href);
       await page.evaluate(() => document.fonts.ready);
       const missing = await page.evaluate(() => [...document.fonts].filter((f) => f.status !== 'loaded').length);
-      if (missing) throw new Error(`a Thmanyah face did not load for ${out}`);
+      if (missing) throw new Error(`a NJ-Font face did not load for ${out}`);
       const over = await page.evaluate(() => { const t = document.querySelector('.t'); return t.scrollWidth > t.clientWidth + 1; });
       if (over) throw new Error(`the title overflows its line in ${out}`);
       await page.screenshot(out.endsWith('.png') ? { path: out, type: 'png' } : { path: out, type: 'jpeg', quality: 86 });

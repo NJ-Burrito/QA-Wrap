@@ -59,7 +59,7 @@ const board = ({ title, caption, image, width }) => `<!doctype html><html lang="
   html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:var(--surface-sunken);color:var(--text);font:15px/1.5 var(--font)}
   .top{display:flex;align-items:center;gap:14px;padding:34px 56px 0}
   .top img{height:36px}
-  h1{margin:22px 56px 6px;font:800 30px/1.15 var(--display);letter-spacing:${AR ? 0 : -0.3}px;max-width:900px}
+  h1{margin:22px 56px 6px;font:700 30px/1.15 var(--display);letter-spacing:${AR ? 0 : -0.3}px;max-width:900px}
   p{margin:0 56px;color:var(--text-muted);max-width:760px;font-size:15.5px}
   .stage{position:absolute;left:0;right:0;bottom:0;top:196px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
   .shot{width:${width}px;border-radius:10px;box-shadow:0 18px 48px rgba(20,35,42,.22), 0 0 0 1px var(--border);overflow:hidden;background:var(--surface)}

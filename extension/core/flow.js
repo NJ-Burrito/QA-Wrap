@@ -31,10 +31,10 @@ export const A4 = { w: 1123, h: 794 };
 export const MM = A4.w / 297;
 
 /*
- * Every label below names 'Thmanyah Sans' first, literally, not through a
+ * Every label below names 'NJ Sans' first, literally, not through a
  * shared constant: `tools/test-styles.mjs` reads this file's own source text
  * to check the first font-family in every declaration, so a `${}` in its
- * place would read as the family name instead of resolving to one. Thmanyah
+ * place would read as the family name instead of resolving to one. NJ-Font
  * first (research/56:167-168,194, supersedes decision 135: exports embed the
  * face), the system stack after it for the instant before the embedded
  * `@font-face` in `flowToSvg()`'s `<style>` resolves, and for a caller —
@@ -441,12 +441,12 @@ function nodeText(node, spec) {
   const lh = 15 * k;
   const total = ar.length * lh + en.length * 11 * k;
   let y = node.y + node.h / 2 - total / 2 + 12 * k;
-  let out = `<text x="${cx}" y="${y}" text-anchor="middle" direction="rtl" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${(12.5 * k).toFixed(1)}" font-weight="700" fill="${esc(node.ink || spec.ink)}">`;
+  let out = `<text x="${cx}" y="${y}" text-anchor="middle" direction="rtl" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${(12.5 * k).toFixed(1)}" font-weight="700" fill="${esc(node.ink || spec.ink)}">`;
   ar.forEach((line, i) => { out += `<tspan x="${cx}" dy="${i ? lh : 0}">${esc(iso(line))}</tspan>`; });
   out += '</text>';
   if (en.length) {
     y += ar.length * lh - 2;
-    out += `<text x="${cx}" y="${y}" text-anchor="middle" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${(9.5 * k).toFixed(1)}" fill="${esc(node.ink || spec.ink)}" opacity=".78">${esc(en[0])}</text>`;
+    out += `<text x="${cx}" y="${y}" text-anchor="middle" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${(9.5 * k).toFixed(1)}" fill="${esc(node.ink || spec.ink)}" opacity=".78">${esc(en[0])}</text>`;
   }
   return out;
 }
@@ -487,7 +487,7 @@ function edgePath(e, from, to) {
     d = `M${a.x} ${a.y} C ${midX} ${a.y}, ${midX} ${b.y}, ${b.x} ${b.y}`;
   }
   const marker = `url(#arrow-${esc(e.kind)})`;
-  const label = e.label ? `<text x="${(a.x + b.x) / 2}" y="${spec.ring ? Math.min(from.y, to.y) - 22 : (a.y + b.y) / 2 - 6}" text-anchor="middle" direction="rtl" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10.5" font-weight="600" fill="${spec.stroke}" paint-order="stroke" stroke="${PALETTE.paper}" stroke-width="3">${esc(iso(e.label))}</text>` : '';
+  const label = e.label ? `<text x="${(a.x + b.x) / 2}" y="${spec.ring ? Math.min(from.y, to.y) - 22 : (a.y + b.y) / 2 - 6}" text-anchor="middle" direction="rtl" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10.5" font-weight="600" fill="${spec.stroke}" paint-order="stroke" stroke="${PALETTE.paper}" stroke-width="3">${esc(iso(e.label))}</text>` : '';
   return `<g data-edge="${esc(e.id)}"><path d="${d}" fill="none" stroke="${spec.stroke}" stroke-width="2" ${spec.dash ? `stroke-dasharray="${spec.dash}"` : ''} marker-end="${marker}"/>${label}</g>`;
 }
 
@@ -511,7 +511,7 @@ function storyBlock(story, r) {
   const x = r.x + r.w - 10; // RTL: logical start is the right edge, so text-anchor="start" here
   const bottom = r.y + r.h - 10;
   let y = r.y + 22;
-  const text = (t, size, weight, fill, dir = 'rtl', anchor = 'start', xx = x) => { L.push(`<text x="${xx}" y="${y}" direction="${dir}" text-anchor="${anchor}" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(dir === 'rtl' ? iso(t) : t)}</text>`); };
+  const text = (t, size, weight, fill, dir = 'rtl', anchor = 'start', xx = x) => { L.push(`<text x="${xx}" y="${y}" direction="${dir}" text-anchor="${anchor}" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${esc(dir === 'rtl' ? iso(t) : t)}</text>`); };
   const para = (t, size, weight, fill, max, dir = 'rtl', anchor = 'start', xx = x) => { for (const line of wrap(t, max)) { text(line, size, weight, fill, dir, anchor, xx); y += size * 1.55; } };
   /** What a paragraph will cost in height, before any of it is drawn. */
   const costOf = (t, size, max) => wrap(t, max).length * size * 1.55;
@@ -560,8 +560,8 @@ function legendBlock(flow, r) {
   const cols = 3;
   const colW = (r.w - 24) / cols;
   const L = [`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="10" fill="${PALETTE.band}" stroke="${PALETTE.line}"/>`];
-  L.push(`<text x="${r.x + r.w - 12}" y="${r.y + 18}" direction="rtl" text-anchor="start" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="11.5" font-weight="800" fill="${PALETTE.basalt}">دليل الرسم: كيف تقرأ هذا المخطط</text>`);
-  L.push(`<text x="${r.x + 12}" y="${r.y + 18}" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="${PALETTE.slate}">Legend · read left to right; the text inside is Arabic</text>`);
+  L.push(`<text x="${r.x + r.w - 12}" y="${r.y + 18}" direction="rtl" text-anchor="start" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="11.5" font-weight="800" fill="${PALETTE.basalt}">دليل الرسم: كيف تقرأ هذا المخطط</text>`);
+  L.push(`<text x="${r.x + 12}" y="${r.y + 18}" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10" font-weight="600" fill="${PALETTE.slate}">Legend · read left to right; the text inside is Arabic</text>`);
   items.forEach((it, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
@@ -573,8 +573,8 @@ function legendBlock(flow, r) {
     } else {
       L.push(`<path d="M${cx} ${cy}${it.ring ? ` C ${cx + 10} ${cy - 16}, ${cx + 24} ${cy - 16}, ${cx + 34} ${cy}` : ` H${cx + 34}`}" fill="none" stroke="${it.stroke}" stroke-width="2" ${it.dash ? `stroke-dasharray="${it.dash}"` : ''} marker-end="url(#arrow-${it.kind})"/>`);
     }
-    L.push(`<text x="${cx + 44}" y="${cy + 4}" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10.5" font-weight="700" fill="${PALETTE.basalt}">${esc(it.ar)}</text>`);
-    L.push(`<text x="${cx + 44}" y="${cy + 15}" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="8.5" fill="${PALETTE.slate}">${esc(it.en)}</text>`);
+    L.push(`<text x="${cx + 44}" y="${cy + 4}" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="10.5" font-weight="700" fill="${PALETTE.basalt}">${esc(it.ar)}</text>`);
+    L.push(`<text x="${cx + 44}" y="${cy + 15}" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="8.5" fill="${PALETTE.slate}">${esc(it.en)}</text>`);
   });
   return L.join('\n');
 }
@@ -583,7 +583,7 @@ function legendBlock(flow, r) {
  * The whole page as SVG. `lockup` is the brand SVG text when the caller has
  * it; `fonts` is the `@font-face` CSS `core/docshell.js`'s `loadDocFonts()`
  * returns, embedded in the same `data:` form the HTML exports use, so the
- * diagram renders in Thmanyah with no font request of its own. Both are
+ * diagram renders in NJ-Font with no font request of its own. Both are
  * optional: `diagram/diagram.js`'s live editor page draws this SVG inline,
  * where the page's own stylesheet already supplies the face.
  */
@@ -612,9 +612,9 @@ export function flowToSvg(flow, { lockup = '', interactive = false, fonts = '' }
     .join('\n');
   const lockupG = lockup
     ? `<g transform="translate(${r.title.x + 12} ${r.title.y + 10}) scale(0.46)">${lockup.replace(/<\/?svg[^>]*>/g, '')}</g>`
-    : `<text x="${r.title.x + 12}" y="${r.title.y + 30}" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="16" font-weight="800" fill="${PALETTE.basalt}">${esc(MAKER.product)}</text>`;
+    : `<text x="${r.title.x + 12}" y="${r.title.y + 30}" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" font-size="16" font-weight="800" fill="${PALETTE.basalt}">${esc(MAKER.product)}</text>`;
   const date = flow.meta?.date || '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4.w} ${A4.h}" width="297mm" height="210mm" font-family="'Thmanyah Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" data-flow-version="${esc(flow.version || 1)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4.w} ${A4.h}" width="297mm" height="210mm" font-family="'NJ Sans', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif" data-flow-version="${esc(flow.version || 1)}">
 <title>${esc(flow.title?.ar || '')}: ${esc(flow.title?.en || '')}</title>
 <desc>Workflow diagram from a QA Wrap session ${esc(flow.meta?.session || '')}. A4 landscape, flow left to right, labels in Arabic. Generated by ${esc(MAKER.full)}.</desc>
 <defs>${markers}${clips}

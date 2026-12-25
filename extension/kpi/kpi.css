@@ -1,4 +1,4 @@
-/* QA Wrap — the KPI dashboard (R4). Thmanyah via the shared tokens; charts are SVG, colours below, light and dark. */
+/* QA Wrap — the KPI dashboard (R4). NJ-Font via the shared tokens; charts are SVG, colours below, light and dark. */
 :root {
   /* dataviz reference palette: slots 1 blue, 2 orange, 3 aqua; light and dark steps */
   --viz-1: #2a78d6; --viz-2: #eb6834; --viz-3: #1baf7a; /* literal: dataviz reference palette slots, validated as a set (not brand colours) */

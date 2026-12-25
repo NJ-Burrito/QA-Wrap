@@ -8,7 +8,7 @@
  * 1440x900 in English and Arabic, light and dark: every one of the ten panels, the File menu, the
  * Jira dialog, and the "no integration" state. Per state: horizontal overflow, overlapping
  * interactive rectangles, text under 12 px, contrast of every text pair (4.5:1, 3:1 large), a
- * non-Thmanyah face, tracking on Arabic or monospace text. Fold facts (verdict, steps, File bottom
+ * non-NJ-Font face, tracking on Arabic or monospace text. Fold facts (verdict, steps, File bottom
  * edge under the viewport) are read at both widths. Screens go to outDir.
  */
 import fs from 'node:fs';
@@ -51,7 +51,7 @@ function measure() {
     // Text in an SVG is measured as drawn: its font size times the viewBox scale.
     const st = p.closest('text'); const size = parseFloat(cs.fontSize) * (st && st.getScreenCTM ? Math.abs(st.getScreenCTM().a) : 1);
     const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-    if (!/^Thmanyah/.test(fam)) out.nonFont.push(fam + ': ' + t.slice(0, 30));
+    if (!/^NJ /.test(fam)) out.nonFont.push(fam + ': ' + t.slice(0, 30));
     if (size < 12) out.small.push(size + 'px: ' + t.slice(0, 40));
     if (cs.letterSpacing !== 'normal' && parseFloat(cs.letterSpacing) !== 0 && (/[؀-ۿ]/.test(t) || /mono|monospace/i.test(cs.fontFamily) || p.closest('pre,code,.mono,.code,.scope,input[type=password]'))) out.spacing.push(cs.letterSpacing + ' ' + p.className + ' ' + t.slice(0, 30));
     if (p.closest('[disabled],[aria-disabled="true"]')) continue;

@@ -1,5 +1,5 @@
 /* QA Wrap site stylesheet.
-   One file, no build step. Every page loads this and thmanyah.css, nothing else.
+   One file, no build step. Every page loads this and nj-font.css, nothing else.
 
    The look: "Salsa & Slate, Amman edition" (identity/BRAND.md). Basalt bands
    carry the product (the hero, the trust statement, the footer), limestone
@@ -50,8 +50,8 @@
 
   --shadow-2: 0 18px 40px -12px rgba(21, 24, 27, 0.45), 0 2px 6px rgba(21, 24, 27, 0.25);
 
-  --font: "Thmanyah Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --display: "Thmanyah Serif Display", "Thmanyah Sans", Georgia, serif;
+  --font: "NJ Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --display: "NJ Serif Display", "NJ Sans", Georgia, serif;
   --r-sm: 4px;
   --r-md: 7px;
   --r-lg: 10px;

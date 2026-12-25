@@ -2,7 +2,7 @@
 /* Gates for a built brand film, all four variants (the commercial40/gate_text.mjs logic on the brand strings):
    - page errors: 0
    - fonts: the platform fonts Chrome actually used for every text-bearing element (CDP CSS.getPlatformFontsForNode),
-     seeked to every beat's key time so time-toggled text is laid out; anything that is not Thmanyah fails; Cairo fails
+     seeked to every beat's key time so time-toggled text is laid out; anything that is not NJ-Font fails; Cairo fails
    - Arabic on screen (AR variants): 0 tashkeel, 0 tatweel, 0 Persian letters, 0 Latin , ; ? next to Arabic, 0 Arabic-Indic digits
    node check.mjs --film <slug>     (build first: node build.mjs --film <slug> --all) */
 import { createRequire } from "node:module";
@@ -46,11 +46,11 @@ for (const v of ["en-16x9", "ar-16x9", "en-9x16", "ar-9x16"]) {
   const ar = [...texts].filter((s) => /[؀-ۿ]/.test(s));
   const hits = Object.fromEntries(Object.entries(BAD).map(([k, re]) => [k, ar.filter((s) => re.test(s))]));
   const nHits = Object.values(hits).reduce((a, b) => a + b.length, 0);
-  const fam = [...fonts.keys()], foreign = fam.filter((f) => !/^Thmanyah/i.test(f));
-  const looked = fam.some((f) => /^Thmanyah/i.test(f)) && (!v.startsWith("ar") || ar.length > 10);
+  const fam = [...fonts.keys()], foreign = fam.filter((f) => !/^NJ /i.test(f));
+  const looked = fam.some((f) => /^NJ /i.test(f)) && (!v.startsWith("ar") || ar.length > 10);
   const ok = !errs.length && !foreign.length && !nHits && looked;
   if (!ok) fail++;
-  console.log(`${v}: ${ok ? "PASS" : "FAIL"} page errors ${errs.length}; text strings ${texts.size}, Arabic ${ar.length}; tashkeel ${hits.tashkeel.length}, tatweel ${hits.tatweel.length}, Persian ${hits.persian.length}, Latin punct ${hits.latinPunct.length}, Arabic-Indic digits ${hits.arabicIndicDigits.length}; glyphs ${JSON.stringify(Object.fromEntries(fonts))}; non-Thmanyah ${foreign.length}`);
+  console.log(`${v}: ${ok ? "PASS" : "FAIL"} page errors ${errs.length}; text strings ${texts.size}, Arabic ${ar.length}; tashkeel ${hits.tashkeel.length}, tatweel ${hits.tatweel.length}, Persian ${hits.persian.length}, Latin punct ${hits.latinPunct.length}, Arabic-Indic digits ${hits.arabicIndicDigits.length}; glyphs ${JSON.stringify(Object.fromEntries(fonts))}; non-NJ-Font ${foreign.length}`);
   if (nHits) console.log("  hits:", JSON.stringify(hits));
   if (errs.length) console.log("  errors:", errs.slice(0, 3).join(" | "));
 }

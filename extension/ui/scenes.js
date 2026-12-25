@@ -36,7 +36,7 @@
   /** Top-rounded band: a page's or window's header strip. */
   const band = (x, y, w, h, rx, cls) =>
     p(`M${x} ${y + h}V${y + rx}a${rx} ${rx} 0 0 1 ${rx}-${rx}h${w - 2 * rx}a${rx} ${rx} 0 0 1 ${rx} ${rx}V${y + h}Z`, cls);
-  /** The nuqta: Thmanyah's diamond dot, softened by a round join. */
+  /** The nuqta: the Arabic diamond dot, softened by a round join. */
   const nuqta = (cx, cy, s, cls) =>
     p(`M${cx} ${cy - s}L${cx + s} ${cy}L${cx} ${cy + s}L${cx - s} ${cy}Z`, `${cls} x-nuqta`, 1);
   const tickD = (cx, cy, s) => `M${cx - s} ${cy + 0.1 * s}L${cx - 0.3 * s} ${cy + 0.75 * s}L${cx + s} ${cy - 0.75 * s}`;

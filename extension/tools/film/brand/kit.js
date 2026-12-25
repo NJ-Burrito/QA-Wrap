@@ -163,11 +163,11 @@ window.QAK = function () {
     fr("#ecR", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" }, t0 + 0.4);
     fr("#ecK", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, t0 + 0.6);
     to(m, { x: 678 - (960 - 57.6), y: 321 - (540 - 48), scale: 1, duration: 0.5, ease: "back.out(1.4)" }, t0 + 1.2);
-    const word = add(`<div class="abs" style="left:818px;top:302px;font:700 93px/1 'Thmanyah Serif Display';color:#f1efea;white-space:nowrap;direction:ltr;opacity:0">${E[0]}</div>`, fg);
+    const word = add(`<div class="abs" style="left:818px;top:302px;font:700 93px/1 'NJ Serif Display';color:#f1efea;white-space:nowrap;direction:ltr;opacity:0">${E[0]}</div>`, fg);
     fr(word, { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "none" }, t0 + 1.35);
-    const made = add(`<div class="abs e2" style="top:438px;font:500 30px/40px 'Thmanyah Sans';color:#a5abb0;opacity:0;${AR ? "direction:rtl" : ""}">${iso(E[1])}</div>`, fg);
+    const made = add(`<div class="abs e2" style="top:438px;font:500 30px/40px 'NJ Sans';color:#a5abb0;opacity:0;${AR ? "direction:rtl" : ""}">${iso(E[1])}</div>`, fg);
     const row = add(`<div class="abs e2" style="top:493px;display:flex;justify-content:center;gap:13px;${AR ? "direction:rtl" : ""}">${E.slice(2, 5).map((t) => `<span class="v2tg" style="opacity:0">${iso(t)}</span>`).join("")}</div>`, fg);
-    const dl = add(`<div class="abs" style="left:${960 - 160}px;top:577px;width:320px;height:65px;border-radius:33px;background:#7bd389;color:#10331a;font:700 30px/65px 'Thmanyah Sans';text-align:center;opacity:0">${iso(E[5])}</div>`, fg);
+    const dl = add(`<div class="abs" style="left:${960 - 160}px;top:577px;width:320px;height:65px;border-radius:33px;background:#7bd389;color:#10331a;font:700 30px/65px 'NJ Sans';text-align:center;opacity:0">${iso(E[5])}</div>`, fg);
     fr(made, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, t0 + 1.7);
     [...row.children].forEach((p, i) => pop(p, t0 + 1.9 + i * 0.08, 0.3, 2, 0.5));
     pop(dl, t0 + 2.3, 0.35, 2, 0.4);
@@ -175,8 +175,8 @@ window.QAK = function () {
     // spacing as the commercial (Download free, +0.25 s URL, +0.55 s GitHub; blur-in 0.25 s). Latin in both languages.
     let url = null, gh = null;
     if (opts.links) {
-      url = add(`<div class="abs e2" style="top:661px;font:400 35px/44px 'Thmanyah Sans';color:#e8e6e1;direction:ltr;opacity:0">${opts.url || "https://nj-burrito.github.io/QA-Wrap/"}</div>`, fg);
-      gh = add(`<div class="abs e2" style="top:711px;font:400 26px/34px 'Thmanyah Sans';color:#9aa0a6;direction:ltr;opacity:0">${opts.github || "github.com/NJ-Burrito/QA-Wrap"}</div>`, fg);
+      url = add(`<div class="abs e2" style="top:661px;font:400 35px/44px 'NJ Sans';color:#e8e6e1;direction:ltr;opacity:0">${opts.url || "https://nj-burrito.github.io/QA-Wrap/"}</div>`, fg);
+      gh = add(`<div class="abs e2" style="top:711px;font:400 26px/34px 'NJ Sans';color:#9aa0a6;direction:ltr;opacity:0">${opts.github || "github.com/NJ-Burrito/QA-Wrap"}</div>`, fg);
       fr(url, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, t0 + 2.55);
       fr(gh, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, t0 + 2.85);
     }

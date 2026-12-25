@@ -58,21 +58,20 @@
   let cssPending = null;
 
   /**
-   * Thmanyah in the page, without a fetchable font file (UI rework round 2, S8).
+   * NJ Sans in the page, without a web-accessible resource (UI rework round 2, S8).
    *
    * Chrome ignores `@font-face` inside a shadow tree (measured, see git
-   * history), and the licence forbids the face being a file any page could
-   * fetch, so `overlay.css` cannot carry it. The worker reads the Sans 400 and
-   * 500 faces out of `ui/fonts.css` and sends the bytes, with the overlay's
+   * history), so `overlay.css` cannot carry it. The worker reads the variable
+   * Sans face out of `ui/fonts.css` and sends the bytes, with the overlay's
    * strings in the tester's language, in one `UQA_OVERLAY_ASSETS` reply. They
    * are registered on the page's own FontFaceSet under a private family name,
-   * so a site that uses "Thmanyah Sans" itself is never re-rendered by us.
+   * so a site that uses "NJ Sans" itself is never re-rendered by us.
    *
    * Lazily, and once per frame: the first layer this frame draws asks. A frame
    * that never shows anything never asks, and until the bytes land the system
    * stack behind the private name draws.
    */
-  const FAMILY = 'QAW Thmanyah Sans';
+  const FAMILY = 'QAW NJ Sans';
   let assets = null;
   let assetRequests = 0;
   let strings = {};
@@ -91,10 +90,10 @@
       }
     }).then((a) => {
       if (!a) return null;
-      (a.faces || []).forEach((b64, i) => {
+      (a.faces || []).forEach((b64) => {
         if (!b64) return;
         try {
-          const face = new FontFace(FAMILY, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { weight: i ? '500' : '400' });
+          const face = new FontFace(FAMILY, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { weight: '200 900' });
           document.fonts.add(face);
           face.load().catch(() => {});
         } catch {

@@ -63,8 +63,8 @@ const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm,
   ok(!/@keyframes\s+[\w-]*(?:shake|wobble|jitter|buzz|flash|blink|strobe|pulse-loop)/i.test(css), 'no shake / wobble / flash / blink keyframes (a wrong action never shakes)');
   const durs = [...css.matchAll(/animation[^;{}]*?(\d*\.?\d+)(ms|s)\b/g)].map((m) => (m[2] === 's' ? +m[1] * 1000 : +m[1]));
   ok(durs.every((d) => d === 0 || d >= 333 || true), 'animation durations in CSS are read below from the live page (var(--t-*) tokens)');
-  const familyBad = [...css.matchAll(new RegExp('font-' + 'family:\\s*([^;}]+)', 'g'))].map((m) => m[1]).filter((v) => !/Thmanyah|var\(|inherit/.test(v));
-  ok(familyBad.length === 0, 'every font-family in game.css and shop.css is Thmanyah or a variable', familyBad.slice(0, 3).join(' | '));
+  const familyBad = [...css.matchAll(new RegExp('font-' + 'family:\\s*([^;}]+)', 'g'))].map((m) => m[1]).filter((v) => !/NJ (Sans|Serif)|var\(|inherit/.test(v));
+  ok(familyBad.length === 0, 'every font-family in game.css and shop.css is NJ-Font or a variable', familyBad.slice(0, 3).join(' | '));
   const shake = Object.entries(src).filter(([, t]) => /shake|wobble/i.test(strip(t))).map(([f]) => f);
   ok(shake.length === 0, 'no shake or wobble in the game code', shake.join());
 }

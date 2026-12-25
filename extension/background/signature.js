@@ -7,7 +7,7 @@ import { MAKER, copyright, token } from '../core/provenance.js';
 const plural = (n, one, many = `${one}s`) => `${n} ${Number(n) === 1 ? one : many}`;
 
 const C = { basalt: '#1D2024', lift: '#2A2E33', limestone: '#F1EFE9', petra: '#B5432B', foil: '#D8C6A4', coral: '#FF8A6E', ring: '#ECEAE3', mist: '#9AA0A6', gloss: '#C9CDD2' };
-const SANS = "'Thmanyah Sans',ui-sans-serif,system-ui,sans-serif";
+const SANS = "'NJ Sans',ui-sans-serif,system-ui,sans-serif";
 
 const MARK = (ring, check) =>
   `<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 1)">` +

@@ -20,7 +20,7 @@ What the film director checks on each animatic (stills or snapshot strip on the 
 ## B. Render (16:9 and 9:16 where both exist)
 
 1. ffprobe: resolution, 30 fps, duration (commercial 40.000 s; tutorials 40-60 s), video and audio streams present.
-2. Fonts: rendered glyphs come from Thmanyah only; no Cairo, no fallback face (font list from the render log or the page's loaded fonts).
+2. Fonts: rendered glyphs come from NJ-Font only; no Cairo, no fallback face (font list from the render log or the page's loaded fonts).
 3. Arabic on-screen text, every string: 0 tashkeel (U+064B-U+0652, U+0670), 0 tatweel (U+0640), 0 Persian letters (U+06A9 U+06CC U+06AF U+067E U+0686 U+0698), 0 Latin , ; ? next to Arabic, 0 Arabic-Indic digits. Run the gate script in `work/sdlc/direct/` on the source strings.
 4. Latin runs inside Arabic lines render in the right order (QA Wrap, Jira, 500, +212 ms, file names, dates, versions): check a still of each such line.
 5. Caption windows: on-set times measured from the render (ink detector) match the treatment within 2 frames.

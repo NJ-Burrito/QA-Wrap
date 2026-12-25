@@ -16,7 +16,7 @@ Hook 0-2.5 (the stamp) · problem 2.5-9.4 (proof gone, evidence scatters) · tur
 - Mirror direction: the timeline draws right to left, dots land right to left, the click sits right of the 500 and the arc travels leftward, the card flies left to the Jira chip, the day row runs right to left (already does). The RTL demonstration (s09) keeps its own logic: Arabic right to left, English runs in their order.
 - Titles and captions at the inline start (right). Latin runs isolated (QA Wrap, Jira, Data Center, 500, 403, +212, 2008, MIT, URLs).
 - Fix the ghosting at the two split captions (15.47 and 31.5 s): out 0.1 s before in.
-- Fonts: Thmanyah Sans / Serif Display / Serif Text only; the builder proves glyphs come from Thmanyah (no fallback face).
+- Fonts: NJ Sans / Serif Display / Serif Text only; the builder proves glyphs come from NJ-Font (no fallback face).
 
 ## Shots
 

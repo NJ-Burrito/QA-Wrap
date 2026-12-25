@@ -1,5 +1,5 @@
 /* Bug Hunt shell: tokens, HUD, screens, dialogs, motion.
-   Design: work/sdlc/design/DESIGN-bug-hunt.md section 3. Thmanyah only (Sans, Serif Display); no other family.
+   Design: work/sdlc/design/DESIGN-bug-hunt.md section 3. NJ-Font only (Sans, Serif Display); no other family.
    Logical properties only. Only transform and opacity animate. No infinite animation, none under 333 ms (keyframes).
    Transitions are used for the micro states. */
 
@@ -21,9 +21,9 @@
   --shadow: 0 24px 60px -24px rgb(0 0 0 / .6);
   --scrim: rgb(10 12 14 / .62);
 
-  --font-display: "Thmanyah Serif Display";
-  --font-text: "Thmanyah Serif Display";
-  --font-ui: "Thmanyah Sans";
+  --font-display: "NJ Serif Display";
+  --font-text: "NJ Serif Display";
+  --font-ui: "NJ Sans";
 
   --fs-display: clamp(48px, 5vw, 80px);
   --fs-h2: 40px;

@@ -1,7 +1,7 @@
 /* QA Wrap — local-first QA toolkit in the ISTQB shape. */
 /**
  * Bug Hunt contrast and fonts (DESIGN-bug-hunt sections 3, 12): WCAG contrast of every token pair and of the text actually
- * drawn on every screen, in both themes and both languages, and Thmanyah-only type (Cairo banned, no fallback family).
+ * drawn on every screen, in both themes and both languages, and NJ-Font only type (Cairo banned, no fallback family).
  *
  *   node tools/test-game-contrast-fonts.mjs        (from extension/, PYTHONUTF8=1)
  *
@@ -135,15 +135,15 @@ try {
     }
   }
 
-  /* ---- fonts: Thmanyah only ------------------------------------------------------------------------------------------ */
+  /* ---- fonts: NJ-Font only ------------------------------------------------------------------------------------------ */
   nonEmpty(allFonts, 'text runs with a font-family');
   const GENERIC = new Set(['sans-serif', 'serif', 'monospace', 'system-ui', 'ui-sans-serif', 'ui-serif', 'inherit']);
   const families = (f) => f.split(',').map((x) => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-  const bad = allFonts.filter((f) => { const fam = families(f.family); return !/^Thmanyah/.test(fam[0]) || fam.some((x) => !/^Thmanyah/.test(x) && !GENERIC.has(x.toLowerCase())); });
-  ok(bad.length === 0, `every text run's font-family starts with Thmanyah and names no other typeface (${allFonts.length} runs, 4 language/theme combinations)`, [...new Set(bad.map((f) => f.family))].slice(0, 3).join(' | '));
-  const used = new Set(allFonts.flatMap((f) => families(f.family)).filter((x) => /^Thmanyah/.test(x)));
-  console.log(`  --  Thmanyah families in use: ${[...used].join(', ')}`);
-  proveTeeth('the font-family check', (f) => (/^Thmanyah/.test(families(f)[0]) && !families(f).some((x) => /cairo/i.test(x)) ? [] : ['not Thmanyah']), 'Cairo, sans-serif');
+  const bad = allFonts.filter((f) => { const fam = families(f.family); return !/^NJ /.test(fam[0]) || fam.some((x) => !/^NJ /.test(x) && !GENERIC.has(x.toLowerCase())); });
+  ok(bad.length === 0, `every text run's font-family starts with NJ-Font and names no other typeface (${allFonts.length} runs, 4 language/theme combinations)`, [...new Set(bad.map((f) => f.family))].slice(0, 3).join(' | '));
+  const used = new Set(allFonts.flatMap((f) => families(f.family)).filter((x) => /^NJ /.test(x)));
+  console.log(`  --  NJ-Font families in use: ${[...used].join(', ')}`);
+  proveTeeth('the font-family check', (f) => (/^NJ /.test(families(f)[0]) && !families(f).some((x) => /cairo/i.test(x)) ? [] : ['not NJ-Font']), 'Cairo, sans-serif');
 
   /* the Arabic heading really renders in the embedded face (fonts.css subsets: glyph coverage was [U] in the design) */
   const o = await openGame(browser, g, { lang: 'ar' });
@@ -151,7 +151,7 @@ try {
     const head = document.getElementById('titleName');
     const text = head ? head.textContent : 'صيد الأخطاء';
     const out = {};
-    for (const face of ['Thmanyah Serif Display', 'Thmanyah Sans']) {
+    for (const face of ['NJ Serif Display', 'NJ Sans']) {
       for (const w of [400, 700]) {
         try { await document.fonts.load(`${w} 40px "${face}"`, text); } catch { /* reported below */ }
         out[`${face} ${w}`] = document.fonts.check(`${w} 40px "${face}"`, text);
@@ -165,13 +165,13 @@ try {
     return out;
   });
   ok(/[؀-ۿ]/.test(fontsReport.text), 'the title heading in Arabic is Arabic script', fontsReport.text);
-  ok(fontsReport['Thmanyah Serif Display 700'] === true && fontsReport['Thmanyah Serif Display 400'] === true, 'document.fonts.check: Thmanyah Serif Display (400, 700) covers the Arabic heading', JSON.stringify(fontsReport));
-  ok(fontsReport['Thmanyah Sans 400'] === true && fontsReport['Thmanyah Sans 700'] === true, 'document.fonts.check: Thmanyah Sans (400, 700) covers the Arabic heading');
-  ok(fontsReport.differsFromFallback, 'the Arabic heading is measurably set in Thmanyah, not in a fallback face');
+  ok(fontsReport['NJ Serif Display 700'] === true && fontsReport['NJ Serif Display 400'] === true, 'document.fonts.check: NJ Serif Display (400, 700) covers the Arabic heading', JSON.stringify(fontsReport));
+  ok(fontsReport['NJ Sans 400'] === true && fontsReport['NJ Sans 700'] === true, 'document.fonts.check: NJ Sans (400, 700) covers the Arabic heading');
+  ok(fontsReport.differsFromFallback, 'the Arabic heading is measurably set in NJ-Font, not in a fallback face');
   await o.close();
-  const bundled = ['Thmanyah Sans', 'Thmanyah Serif Display'];
+  const bundled = ['NJ Sans', 'NJ Serif Display'];
   const fontsCss = fs.readFileSync(path.join(GAME, '..', 'ui', 'fonts.css'), 'utf8');
-  ok(bundled.every((f) => fontsCss.includes(f)), 'ui/fonts.css (served at /ui/fonts.css) carries Thmanyah Sans and Thmanyah Serif Display');
+  ok(bundled.every((f) => fontsCss.includes(f)), 'ui/fonts.css (served at /ui/fonts.css) carries NJ Sans and NJ Serif Display');
 } catch (err) {
   ok(false, `run aborted: ${err.message}`, String(err.stack).split('\n').slice(1, 3).join(' | '));
   code = 1;

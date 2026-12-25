@@ -4,6 +4,10 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 ## Unreleased
 
+### Changed
+
+- The interface, the site and every exported document are set in NJ-Font, the open typeface (SIL OFL 1.1), bundled with the extension.
+
 ## 3.10.6, 2026-12-23
 
 ### Fixed

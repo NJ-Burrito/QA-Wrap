@@ -29,11 +29,11 @@ Tutorial drift to fix: `build-tut/PREPRO.md` uses basalt #1D2024, corn #E2AE38, 
 
 ## 3. Type
 
-- Thmanyah only (Sans, Serif Display, Serif Text). **Cairo is banned**; no fallback face may render (a builder checks the rendered glyphs, not the CSS).
-- Beat titles: Thmanyah Serif Display 700, 70 px on 1080, caps in English, top inline-start (left EN, right AR), ink #d8d6d1 with one coloured word (TRACED, FILED in green; 2008 on a coral block).
-- Captions: Thmanyah Sans 500, 40 px on 1080, bottom inline-start, one line, ink #eeede9.
-- UI labels: Thmanyah Sans 700 to 900, caps, tracked .04-.08em. Status numbers (500, 403): Thmanyah Serif Text 500.
-- [A, not verified] The film lane noted the shipped EN captions look like IBM Plex, not Thmanyah. If true, the shipped EN cut breaks the font rule; the rebuild already uses Thmanyah Sans.
+- NJ-Font only (Sans, Serif Display, Serif Text). **Cairo is banned**; no fallback face may render (a builder checks the rendered glyphs, not the CSS).
+- Beat titles: NJ Serif Display 700, 70 px on 1080, caps in English, top inline-start (left EN, right AR), ink #d8d6d1 with one coloured word (TRACED, FILED in green; 2008 on a coral block).
+- Captions: NJ Sans 500, 40 px on 1080, bottom inline-start, one line, ink #eeede9.
+- UI labels: NJ Sans 700 to 900, caps, tracked .04-.08em. Status numbers (500, 403): NJ Serif Text 500.
+- [A, not verified] The film lane noted the shipped EN captions look like IBM Plex, not NJ-Font. If true, the shipped EN cut breaks the font rule; the rebuild already uses NJ Sans.
 
 ## 4. Motion grammar
 

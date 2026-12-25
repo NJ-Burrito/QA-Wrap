@@ -17,7 +17,7 @@
 
    Two theme states, both first-class: LIGHT (limestone) and DARK (basalt
    night). Midnight retired (Nader, 27 Sept 2026, UI rework round 2): a third
-   near-black mode was one mode too many for the value it added. Thmanyah is
+   near-black mode was one mode too many for the value it added. NJ-Font is
    the only family (owner, 18 and 27 Sept 2026): Serif Display for display
    moments, Sans everywhere else.
 
@@ -133,11 +133,11 @@ export const semantic = {
 };
 
 /* ------------------------------------------------------------------- type */
-/* Thmanyah, and only Thmanyah (D-1010-121). Bundled inside the extension; --mono has no Thmanyah monospace, so code text uses Thmanyah Sans (T-024). */
+/* NJ-Font, and only NJ-Font (D-1010-121). Bundled inside the extension; --mono has no NJ-Font monospace, so code text uses NJ Sans (T-024). */
 export const type = {
-  display: '"Thmanyah Serif Display", "Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif',
-  font:    '"Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif',
-  mono:    '"Thmanyah Sans", system-ui, sans-serif',
+  display: '"NJ Serif Display", "NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif',
+  font:    '"NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif',
+  mono:    '"NJ Sans", system-ui, sans-serif',
 };
 
 export const weights = { thin: 200, light: 300, body: 400, medium: 500, emphasis: 600, heading: 700, name: 800, critical: 900 };
@@ -194,7 +194,7 @@ export const motion = {
 };
 
 /* ------------------------------------------------------------------- type scale */
-/* Thmanyah, 200–900. One weight/tracking/leading triple per step (F23, F24).
+/* NJ-Font, 200–900. One weight/tracking/leading triple per step (F23, F24).
  * Tracking never goes positive above 13px and never negative below 12px;
  * sizes are rem so the layout scales with the user's text-size setting
  * (F25, shared with `spacing` below). */

@@ -16,7 +16,7 @@ const EXT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(EXT, f), 'utf8');
 const OVERLAY_KEYS = /^(overlay\.|popup\.pick\.(head|any|step|element|sensitive)$|popup\.live\.(stop|noLocator|copyAgain)$|options\.sound\.ui\.copy$|options\.actions\.shot\.label$|popup\.note\.add$)/;
 const fontsCss = read('ui/fonts.css');
-const faces = [400, 500].map((w) => fontsCss.match(new RegExp(`'Thmanyah Sans';[^}]*?weight: ${w};[^}]*?base64,([^')]+)`))?.[1] || null);
+const faces = [fontsCss.match(/'NJ Sans';[^}]*?base64,([^')]+)/)?.[1] || null];
 const css = read('content/overlay.css');
 // TOP_LAYER_HOST=<file>: run the same cases against another ui-host.js (the red run on the pre-fix tree).
 const SCRIPTS = ['ui/icons.js', 'ui/tone.js', 'content/ui-host.js', 'content/bar.js'].map((f) => (f === 'content/ui-host.js' && process.env.TOP_LAYER_HOST ? fs.readFileSync(process.env.TOP_LAYER_HOST, 'utf8') : read(f)));

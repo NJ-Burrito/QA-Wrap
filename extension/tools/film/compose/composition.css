@@ -1,6 +1,6 @@
 /* QA Wrap — film composition, the visual system of bible §2 as tokens.
  *
- * Nothing here loads from the network. Thmanyah Sans comes from the product's own
+ * Nothing here loads from the network. NJ Sans comes from the product's own
  * ui/fonts.css (base64, no loose file), which is why an offline render succeeds.
  * Nothing here animates: every value that changes over time is written by
  * timeline.mjs into an inline style or a custom property, once per frame.
@@ -33,7 +33,7 @@
   --W: 1920px; --H: 1080px; --S: 1080px;
 
   --t-display: calc(var(--S) * 0.089);
-  /* The poster band's two sizes, from research/63 §2: the Thmanyah display weight at 56 px and
+  /* The poster band's two sizes, from research/63 §2: the NJ-Font display weight at 56 px and
      the chip at 22 px. Those are the numbers AT THE POSTER'S OWN SIZE — the
      .webp ships 1280x720 (record/manifest.mjs POSTER_W/H) — so they are set
      against the short side and land at 56 and 22 on the thumbnail a viewer
@@ -62,7 +62,7 @@ html, body {
 }
 
 body {
-  font-family: 'Thmanyah Sans', sans-serif;
+  font-family: 'NJ Sans', sans-serif;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;

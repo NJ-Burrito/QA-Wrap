@@ -294,7 +294,7 @@ try {
   // T-037: the bar's real scripts from the zip, a modal dialog / transformed modal / popover / fullscreen, a real click on Stop.
   const OVERLAY_KEYS = /^(overlay\.|popup\.pick\.(head|any|step|element|sensitive)$|popup\.live\.(stop|noLocator|copyAgain)$|options\.sound\.ui\.copy$|options\.actions\.shot\.label$|popup\.note\.add$)/;
   const fontsCss = zread('ui/fonts.css');
-  const faces = [400, 500].map((w) => fontsCss.match(new RegExp(`'Thmanyah Sans';[^}]*?weight: ${w};[^}]*?base64,([^')]+)`))?.[1]).filter(Boolean);
+  const faces = [fontsCss.match(/'NJ Sans';[^}]*?base64,([^')]+)/)?.[1] || null].filter(Boolean);
   const enStrings = JSON.parse(zread('platform/i18n/en.json'));
   const strings = Object.fromEntries(Object.keys(enStrings).filter((k) => OVERLAY_KEYS.test(k)).map((k) => [k, enStrings[k]]));
   const assets = { faces, css: zread('content/overlay.css'), strings, lang: 'en', dir: 'ltr', theme: null };

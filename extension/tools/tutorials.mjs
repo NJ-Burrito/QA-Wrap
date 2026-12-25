@@ -202,7 +202,7 @@ const OVERLAY = String.raw`(() => {
   if (!root) {
     root = document.createElement('div');
     root.id = ID;
-    root.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:Thmanyah Sans,system-ui,sans-serif';
+    root.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:NJ Sans,system-ui,sans-serif';
     root.innerHTML =
       // The plate under the caption reaches all the way over the words.
       //
@@ -797,7 +797,7 @@ async function card(inner, file, extraCss = '') {
   const p = await b.newPage({ viewport: SIZE });
   await p.setContent(`<style>${brandFonts}
     *{box-sizing:border-box}
-    body{margin:0;width:1280px;height:800px;background:#F1EFE9;color:#1D2024;font-family:Thmanyah Sans,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 90px 132px}
+    body{margin:0;width:1280px;height:800px;background:#F1EFE9;color:#1D2024;font-family:NJ Sans,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 90px 132px}
     body::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#B5432B 0 22px,#F1EFE9 22px 30px,#1D2024 30px 52px,#F1EFE9 52px 60px)}
     .mark{width:88px;height:88px;margin:0 0 24px}
     .kind{font-size:13px;letter-spacing:.28em;font-weight:700;color:#8B9097;margin:0 0 12px}

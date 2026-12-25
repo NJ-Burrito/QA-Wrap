@@ -105,7 +105,7 @@ for (const k of used) {
 }
 for (const k of Object.keys(TABLES.en)) if (k.startsWith('kpi.')) assert.ok(used.has(k) || /^kpi\.(chart|tile|col|basis|unit|desc|sev|view|range)\./.test(k), `${k} is used`);
 assert.ok(!/cairo/i.test(read('kpi/kpi.css')), 'Cairo is banned');
-assert.ok(/var\(--font\)/.test(read('kpi/kpi.css')), 'the page type is Thmanyah through the shared token');
+assert.ok(/var\(--font\)/.test(read('kpi/kpi.css')), 'the page type is NJ-Font through the shared token');
 assert.ok(!/(<script(?![^>]*src)[^>]*>)|\son[a-z]+=/.test(read('kpi/kpi.html')), 'no inline script or handler (extension CSP)');
 console.log('test-kpi-page A (markup): ok');
 

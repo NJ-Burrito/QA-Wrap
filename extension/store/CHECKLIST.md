@@ -11,7 +11,7 @@ The order a publisher works in. Every "must" is a rule the reviewer applies;
 - [ ] `node tools/release-check.mjs` — 0 problems (manifest, permissions, contents, code, listing assets)
 - [ ] Version bumped in `manifest.json` **and** `package.json`; a `CHANGELOG.md` entry dated
 - [ ] The zip loads unpacked *after unzipping to a fresh folder* and the ID reads `dbdhilacpjeojfnmdbnpcbmohkhgaihn` in Settings → About
-- [ ] **Publish the site by hand (never automated, never by a script or a worker):** upload `site/` (index, privacy, support, terms, `assets/thmanyah.css`) to the company web host, then confirm the privacy, support and product URLs each return 200 before pressing submit. The store fetches the privacy URL at review; PRIVACY.md is a file, the store requires a URL
+- [ ] **Publish the site by hand (never automated, never by a script or a worker):** upload `site/` (index, privacy, support, terms, `assets/nj-font.css`) to the company web host, then confirm the privacy, support and product URLs each return 200 before pressing submit. The store fetches the privacy URL at review; PRIVACY.md is a file, the store requires a URL
 
 ## Store listing tab
 

@@ -161,7 +161,7 @@ the file did, which told Google's font service the reader's IP address, their
 browser, and the moment they opened a QA Wrap document.
 
 **That line has been removed.** The document carries the typeface instead: the
-Thmanyah faces out of the extension's own `ui/fonts.css`, written into the file as
+NJ-Font faces out of the extension's own `ui/fonts.css`, written into the file as
 base64 `data:` URIs, which asks nobody for anything. An
 exported document now makes **no network request at all**, so nothing about who
 reads one of these files, or when, reaches anybody. `tools/test-exporters.mjs`

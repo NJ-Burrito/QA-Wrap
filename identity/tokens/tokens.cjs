@@ -95,9 +95,9 @@ module.exports = {
   meta: {"name":"QA Wrap","owner":"Nader Alzghoul","byline":"by Nader Alzghoul","publisher":"Nader Alzghoul","version":"3.1.0"},
   light, dark,
   type: {
-  "display": "\"Thmanyah Serif Display\", \"Thmanyah Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
-  "font": "\"Thmanyah Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
-  "mono": "\"Thmanyah Sans\", system-ui, sans-serif"
+  "display": "\"NJ Serif Display\", \"NJ Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
+  "font": "\"NJ Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
+  "mono": "\"NJ Sans\", system-ui, sans-serif"
 },
   radius: {
   "sm": "4px",

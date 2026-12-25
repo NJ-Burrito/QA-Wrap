@@ -15,7 +15,7 @@ const IC = { mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3
 // a box in a 1920-wide layer (world / fg): x is the EN inline-start edge, AR mirrors. ltr: keeps direction ltr (page data, do not flip)
 const B = (o) => add(`<div class="${o.cls || "abs"}" style="left:${mx(o.x, o.w)}px;top:${o.y}px;width:${o.w}px;${o.h ? `height:${o.h}px;` : ""}${o.ltr ? "direction:ltr;" : AR ? "direction:rtl;" : ""}${o.show ? "" : "opacity:0;"}${o.st || ""}">${o.html || ""}</div>`, o.p || w);
 // text inside a box: x = inline-start offset (or physical left with ltr boxes: l)
-const tx = (s, fs, o = {}) => `<div class="abs ${o.cls || ""}" style="${o.l != null ? `left:${o.l}px;` : `inset-inline-start:${o.x ?? 0}px;`}top:${o.y ?? 0}px;font:${o.wt || 700} ${fs}px/1.25 '${o.fam || "Thmanyah Sans"}';color:${o.c || "#ecebe7"};${o.wrap ? `white-space:normal;width:${o.wrap}px;` : "white-space:nowrap;"}${o.st || ""}">${o.raw ? s : iso(s)}</div>`;
+const tx = (s, fs, o = {}) => `<div class="abs ${o.cls || ""}" style="${o.l != null ? `left:${o.l}px;` : `inset-inline-start:${o.x ?? 0}px;`}top:${o.y ?? 0}px;font:${o.wt || 700} ${fs}px/1.25 '${o.fam || "NJ Sans"}';color:${o.c || "#ecebe7"};${o.wrap ? `white-space:normal;width:${o.wrap}px;` : "white-space:nowrap;"}${o.st || ""}">${o.raw ? s : iso(s)}</div>`;
 const bar = (x, y, bw, h = 16, c = "#3a4047", o = "") => `<div class="bar ${o}" style="inset-inline-start:${x}px;top:${y}px;width:${bw}px;height:${h}px;background:${c}"></div>`;
 const dots = (n, d, gap, c = "#ecebe7") => `<span style="display:inline-flex;gap:${gap}px;vertical-align:middle">${Array.from({ length: n }, () => `<i style="display:block;width:${d}px;height:${d}px;border-radius:50%;background:${c}"></i>`).join("")}</span>`;
 const solid = (st) => `<div class="abs" style="${st}border-radius:8px;background:#0c0e10;border:2px solid #3a4047;opacity:0"></div>`;
@@ -36,12 +36,12 @@ card.innerHTML = `<div class="abs" style="left:0;right:0;top:0;height:70px;borde
  <div class="abs" style="left:30px;top:100px">${svg(IC.mail, 36, "stroke:#9aa0a6")}</div>
  ${tx(S1[0], 34, { l: 90, y: 94, c: "#d9d7d2", cls: "tx" })}${bar(90, 106, 330, 18, "#53575d", "bx")}
  <div class="abs" style="left:30px;top:178px">${svg(IC.card, 36, "stroke:#9aa0a6")}</div>
- <div class="abs tx cn" style="left:90px;top:160px;font:500 54px/1.2 'Thmanyah Serif Text';color:#ffffff;white-space:nowrap;padding-bottom:4px;border-bottom:4px solid #ff7d63">${S1[1]}</div>${bar(90, 180, 540, 28, "#5d6168", "bx")}
+ <div class="abs tx cn" style="left:90px;top:160px;font:500 54px/1.2 'NJ Serif Text';color:#ffffff;white-space:nowrap;padding-bottom:4px;border-bottom:4px solid #ff7d63">${S1[1]}</div>${bar(90, 180, 540, 28, "#5d6168", "bx")}
  <div class="abs" style="left:30px;top:270px">${svg(IC.key, 36, "stroke:#9aa0a6")}</div>
  ${tx(`${pwLab}: <span class="pv">${pwVal}</span><span class="pb" style="display:none">${dots(8, 16, 9)}</span>`, 34, { l: 90, y: 264, c: "#d9d7d2", cls: "tx", raw: true })}${bar(90, 276, 360, 18, "#53575d", "bx")}
  ${solid("left:84px;top:88px;width:350px;height:56px;")}${solid("left:84px;top:156px;width:560px;height:84px;")}
  <div class="abs ft" style="left:30px;right:30px;top:340px;border-top:1px solid #343a41;opacity:0"></div>
- <div class="abs ft" style="${AR ? "right" : "left"}:30px;top:352px;font:700 28px/1.25 'Thmanyah Sans';color:#cfcdc8;white-space:nowrap;direction:${AR ? "rtl" : "ltr"};opacity:0">${iso(S("b5").slice(AR ? 2 : 3).join(" · "))}</div>
+ <div class="abs ft" style="${AR ? "right" : "left"}:30px;top:352px;font:700 28px/1.25 'NJ Sans';color:#cfcdc8;white-space:nowrap;direction:${AR ? "rtl" : "ltr"};opacity:0">${iso(S("b5").slice(AR ? 2 : 3).join(" · "))}</div>
  <div class="abs ft sb" style="left:30px;right:30px;top:400px;height:50px;border-radius:10px;background:#1d2125;border:1.5px solid #3f6d49;opacity:0;display:flex;align-items:center;gap:14px;padding:0 16px">${svg(IC.seal, 32, "stroke:#7bd389")}<i style="display:block;height:12px;width:420px;border-radius:6px;background:repeating-linear-gradient(90deg,#4f6b55 0 26px,transparent 26px 34px)"></i></div>`;
 const q1 = (s) => card.querySelectorAll(s);
 gsap.set(q1(".bx"), { opacity: 0 });
@@ -78,9 +78,9 @@ if (V) { to(q1(".tx"), { opacity: 0, duration: 0.3 }, 6.3); to(q1(".bx"), { opac
 // window 2: the form page (drawn, page text Latin in both cuts)
 const FM = N.form;
 const formRows = (bare, lx, vx, vw, y0, dy, fs) => FM.labels.map((lab, i) => `
-  ${bare ? `<div class="bar" style="left:${lx}px;top:${y0 + i * dy + 26}px;width:${lab.length * fs * 0.5}px;height:${fs * 0.45}px;background:#53575d"></div>` : `<div class="abs" style="left:${lx}px;top:${y0 + i * dy + 18}px;font:700 ${fs}px/1.25 'Thmanyah Sans';color:#a5abb0;white-space:nowrap">${lab}</div>`}
+  ${bare ? `<div class="bar" style="left:${lx}px;top:${y0 + i * dy + 26}px;width:${lab.length * fs * 0.5}px;height:${fs * 0.45}px;background:#53575d"></div>` : `<div class="abs" style="left:${lx}px;top:${y0 + i * dy + 18}px;font:700 ${fs}px/1.25 'NJ Sans';color:#a5abb0;white-space:nowrap">${lab}</div>`}
   <div class="abs fb" style="left:${vx}px;top:${y0 + i * dy}px;width:${vw}px;height:76px;border-radius:10px;border:1.5px solid #4a5057;background:#22262b"></div>
-  ${bare ? `<div class="bar" style="left:${vx + 22}px;top:${y0 + i * dy + 29}px;width:${FM.values[i].length * fs * 0.52}px;height:${fs * 0.45}px;background:#6a6f76"></div>` : `<div class="abs fv" style="left:${vx + 22}px;top:${y0 + i * dy + 15}px;width:${vw - 44}px;font:500 ${fs + 2}px/1.25 'Thmanyah Sans';color:#ecebe7;white-space:nowrap">${FM.values[i]}</div>`}`).join("");
+  ${bare ? `<div class="bar" style="left:${vx + 22}px;top:${y0 + i * dy + 29}px;width:${FM.values[i].length * fs * 0.52}px;height:${fs * 0.45}px;background:#6a6f76"></div>` : `<div class="abs fv" style="left:${vx + 22}px;top:${y0 + i * dy + 15}px;width:${vw - 44}px;font:500 ${fs + 2}px/1.25 'NJ Sans';color:#ecebe7;white-space:nowrap">${FM.values[i]}</div>`}`).join("");
 const win2 = B({ x: LB2.w2.x, y: LB2.w2.y, w: WN.w, h: WN.h, st: `transform-origin:${AR ? "100%" : "0"} 0;`, html: `
   <div class="abs" style="inset:0;border-radius:18px;background:#1c2024;border:3px solid #5a6068"></div>${topBar(WN.w).replace("opacity:0", "")}
   <div class="abs" style="left:60px;top:96px;width:780px;height:510px;direction:ltr;border-radius:14px;background:#24282c;border:1px solid #343a41">
@@ -116,7 +116,7 @@ const MBp = L({ x: 1300, y: 300, w: 480 }, { x: 490, y: 700, w: 560 });
 const maskB = K.btn({ x: MBp.x, y: MBp.y, w: MBp.w, h: 100, text: S3[1], p: f, style: "font-size:32px" });
 const CT = L({ x: 1300, y: 460, w: 480, h: 150 }, { x: 490, y: 840, w: 940, h: 120 });
 const ctr = B({ cls: "card", p: f, x: CT.x, y: CT.y, w: CT.w, h: CT.h, html: `${tx(S3[2], 30, { x: 30, y: V ? 40 : 28, c: "#cfcdc8" })}
-  <div class="abs" style="${V ? "inset-inline-end:40px;top:18px" : "inset-inline-start:30px;top:70px"};font:500 64px/1.1 'Thmanyah Serif Text';color:#f1efea">${[0, 1, 2].map((n) => `<span class="cn${n}" style="${n ? "display:none" : ""}">${n}</span>`).join("")}</div>` });
+  <div class="abs" style="${V ? "inset-inline-end:40px;top:18px" : "inset-inline-start:30px;top:70px"};font:500 64px/1.1 'NJ Serif Text';color:#f1efea">${[0, 1, 2].map((n) => `<span class="cn${n}" style="${n ? "display:none" : ""}">${n}</span>`).join("")}</div>` });
 pop(maskB, 10.9, 0.4, 2, 0.4); pop(ctr, 11.1, 0.35, 1.7, 0.5);
 const mC = [MBp.x + MBp.w / 2, MBp.y + 50];
 cur.at(11.5, L(1700, 1300), L(760, 980)).to(11.6, mC[0], mC[1], 0.5); K.press(maskB, 12.2); cur.press(12.2, mC[0], mC[1]); cur.hide(12.7);
@@ -163,8 +163,8 @@ const eg = B({ cls: "card", x: EG.x, y: EG.y, w: EG.w, h: EG.h, html: `${tx(S4[2
   <div class="abs" style="left:30px;right:30px;top:80px;border-top:1px solid #343a41"></div>
   ${tx(K.T(N.egressEmpty), 28, { x: 30, y: 100, c: "#a5abb0", wt: 500, wrap: EG.w - 60, cls: "em" })}
   <div class="abs row1" style="inset-inline-start:30px;top:100px;width:${EG.w - 60}px;opacity:0">
-   <div style="font:500 28px/1.3 'Thmanyah Serif Text';color:#f1efea;direction:ltr;text-align:${AR ? "right" : "left"}">${ER.when}</div>
-   <div style="font:500 28px/1.3 'Thmanyah Sans';color:#d9d7d2;margin-top:6px">${iso(K.T(ER))}</div></div>` });
+   <div style="font:500 28px/1.3 'NJ Serif Text';color:#f1efea;direction:ltr;text-align:${AR ? "right" : "left"}">${ER.when}</div>
+   <div style="font:500 28px/1.3 'NJ Sans';color:#d9d7d2;margin-top:6px">${iso(K.T(ER))}</div></div>` });
 fadeIn(eg, 16.1, 0.35, 16);
 // the press, and the one arrow that passes (amber), out through the edge to the ledger
 const jC = [BR.x + JB.x + JB.w / 2, BR.y + JB.y + 48];
@@ -184,15 +184,15 @@ const TB = L({ x: 160, y: 150, w: 1600, h: 96, chip: 1180 }, { x: 470, y: 100, w
 const avatar = (px) => `<div style="width:${px}px;height:${px}px;border-radius:50%;background:linear-gradient(#3b4d5c,#2b3742);border:2px solid #6a7f8f;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex:none">${svg('<circle cx="12" cy="9" r="4.2"/><path d="M3.5 24a8.5 8.5 0 0117 0"/>', px * 0.86, "stroke:#c9d3da;fill:#c9d3da")}</div>`;
 const tbar = B({ cls: "card", x: TB.x, y: TB.y, w: TB.w, h: TB.h, html: `
   <div class="abs" style="inset-inline-start:26px;top:22px;width:62px;height:52px">${K.MARK()}</div>
-  <div class="abs" style="${AR ? "right" : "left"}:104px;top:24px;font:700 36px/1.2 'Thmanyah Serif Display';color:#f1efea;direction:ltr">QA Wrap</div>
-  <div class="abs pchip" style="inset-inline-start:${TB.chip}px;top:14px;height:68px;padding:0 26px 0 8px;padding-inline:8px 26px;border-radius:34px;background:#2d3238;border:1.5px solid #4a5057;display:flex;align-items:center;gap:14px">${avatar(52)}<span style="font:700 30px/1 'Thmanyah Sans';color:#ecebe7;white-space:nowrap">${iso(S5[1])}</span></div>` });
+  <div class="abs" style="${AR ? "right" : "left"}:104px;top:24px;font:700 36px/1.2 'NJ Serif Display';color:#f1efea;direction:ltr">QA Wrap</div>
+  <div class="abs pchip" style="inset-inline-start:${TB.chip}px;top:14px;height:68px;padding:0 26px 0 8px;padding-inline:8px 26px;border-radius:34px;background:#2d3238;border:1.5px solid #4a5057;display:flex;align-items:center;gap:14px">${avatar(52)}<span style="font:700 30px/1 'NJ Sans';color:#ecebe7;white-space:nowrap">${iso(S5[1])}</span></div>` });
 fr(tbar, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 20.6);
 const HC = L({ x: 1240, y: 270, w: 520, h: 300 }, { x: 930, y: 216, w: 520, h: 300 });
 const hov = B({ cls: "card", x: HC.x, y: HC.y, w: HC.w, h: HC.h, st: "border-color:#4a5057;box-shadow:0 40px 80px rgba(0,0,0,.55)", html: `
   ${tx(S5[0], 28, { x: 30, y: 24, c: "#a5abb0", st: "letter-spacing:.06em" })}
   <div class="abs" style="inset-inline-start:30px;top:80px">${avatar(84)}</div>
-  <div class="abs" style="${AR ? "right" : "left"}:136px;top:76px;font:700 34px/1.3 'Thmanyah Sans';color:#f1efea;direction:ltr;text-align:${AR ? "right" : "left"};width:${HC.w - 166}px">${NM.en}</div>
-  <div class="abs" dir="rtl" lang="ar" style="${AR ? "right" : "left"}:136px;top:124px;font:700 34px/1.3 'Thmanyah Sans';color:#f1efea;direction:rtl;text-align:${AR ? "right" : "left"};width:${HC.w - 166}px">${NM.ar}</div>
+  <div class="abs" style="${AR ? "right" : "left"}:136px;top:76px;font:700 34px/1.3 'NJ Sans';color:#f1efea;direction:ltr;text-align:${AR ? "right" : "left"};width:${HC.w - 166}px">${NM.en}</div>
+  <div class="abs" dir="rtl" lang="ar" style="${AR ? "right" : "left"}:136px;top:124px;font:700 34px/1.3 'NJ Sans';color:#f1efea;direction:rtl;text-align:${AR ? "right" : "left"};width:${HC.w - 166}px">${NM.ar}</div>
   <div class="pill" style="position:absolute;inset-inline-start:30px;top:206px;${P30}">${iso(K.T(N.editProfile))}</div>` });
 const chipEl = tbar.querySelector(".pchip");
 cur.at(20.9, L(1700, 1300), L(700, 520)).to(21.0, TB.x + TB.chip + 190, TB.y + 48, 0.4);
@@ -206,11 +206,11 @@ const efile = B({ cls: "card", x: EF.x, y: EF.y, w: EF.w, h: EF.h, html: `
   <div class="abs" style="inset-inline-start:30px;top:18px">${K.ico("doc", "dim", 40)}</div>
   ${bar(90, 30, 240, 16, "#4b4f55", "hb")}${tx(S("b6")[0], 32, { x: 90, y: 18, cls: "ht", st: "opacity:0" })}
   ${[0, 1, 2].map((i) => bar(30, 112 + i * 56, [620, 520, 580][i], 16, "#3a4047", "lb")).join("")}
-  ${[0, 1, 2].map((i) => `<div class="abs lt" style="inset-inline-start:30px;top:${96 + i * 56}px;font:500 30px/1.3 'Thmanyah Sans';color:#e3e1dc;white-space:nowrap;opacity:0"><span style="font-family:'Thmanyah Serif Text';color:#a5abb0;${AR ? "margin-left" : "margin-right"}:22px;direction:ltr;unicode-bidi:isolate">${lines.times[i]}</span>${i === lines.flip.line ? flipLine(i) : iso(K.T(lines)[i])}</div>`).join("")}
+  ${[0, 1, 2].map((i) => `<div class="abs lt" style="inset-inline-start:30px;top:${96 + i * 56}px;font:500 30px/1.3 'NJ Sans';color:#e3e1dc;white-space:nowrap;opacity:0"><span style="font-family:'NJ Serif Text';color:#a5abb0;${AR ? "margin-left" : "margin-right"}:22px;direction:ltr;unicode-bidi:isolate">${lines.times[i]}</span>${i === lines.flip.line ? flipLine(i) : iso(K.T(lines)[i])}</div>`).join("")}
   <div class="abs" style="left:30px;right:30px;top:290px;border-top:1px solid #343a41"></div>
-  <div class="abs trace" style="inset-inline-start:30px;top:306px;font:700 30px/1.25 'Thmanyah Sans';color:#ecebe7;white-space:nowrap;opacity:0">${iso((AR ? S5.slice(2) : S5.slice(3)).join(" · "))}</div>
+  <div class="abs trace" style="inset-inline-start:30px;top:306px;font:700 30px/1.25 'NJ Sans';color:#ecebe7;white-space:nowrap;opacity:0">${iso((AR ? S5.slice(2) : S5.slice(3)).join(" · "))}</div>
   <div class="abs seal" style="left:30px;right:30px;top:362px;height:60px;border-radius:10px;background:#1d2125;border:1.5px solid #3f6d49;display:flex;align-items:center;gap:16px;padding:0 18px;opacity:0">${svg(IC.seal, 36, "stroke:#7bd389")}<i style="display:block;height:14px;flex:1;border-radius:7px;background:repeating-linear-gradient(90deg,#4f6b55 0 30px,transparent 30px 40px)"></i></div>
-  <div class="abs fp" style="inset-inline-start:30px;top:436px;font:500 30px/1.25 'Thmanyah Sans';color:#cfcdc8;white-space:nowrap;opacity:0">${iso(S("b7")[0])}</div>` });
+  <div class="abs fp" style="inset-inline-start:30px;top:436px;font:500 30px/1.25 'NJ Sans';color:#cfcdc8;white-space:nowrap;opacity:0">${iso(S("b7")[0])}</div>` });
 function flipLine(i) { // the line whose one letter changes in b6: the word is Latin in both cuts
   const s = K.T(lines)[i], wd = lines.flip.word, at = lines.flip.at, j = s.indexOf(wd);
   const word = `<bdi dir="ltr">${wd.slice(0, at)}<span class="fl" style="position:relative;display:inline-block"><span class="fa">${wd[at]}</span><span class="fb" style="position:absolute;left:0;top:0;opacity:0;border-radius:4px">${lines.flip.to}</span></span>${wd.slice(at + 1)}</bdi>`;
@@ -218,7 +218,7 @@ function flipLine(i) { // the line whose one letter changes in b6: the word is L
 }
 fr(efile, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 21.6);
 // lead move: the chip's name drops down onto the export's foot (an arc), then the trace line types out (linear)
-const nameTok = B({ x: TB.x + TB.chip + 74, y: TB.y + 30, w: 200, st: `font:700 30px/1.2 'Thmanyah Sans';color:#f1efea;white-space:nowrap`, html: iso(S5[1]) });
+const nameTok = B({ x: TB.x + TB.chip + 74, y: TB.y + 30, w: 200, st: `font:700 30px/1.2 'NJ Sans';color:#f1efea;white-space:nowrap`, html: iso(S5[1]) });
 const nd = [ (EF.x + 30) - (TB.x + TB.chip + 74), (EF.y + 306) - (TB.y + 30) ];
 set(nameTok, { opacity: 1 }, 22.3);
 tl.to(nameTok, { keyframes: [{ x: SG(nd[0] * 0.5), y: nd[1] * 0.5 - 120, duration: 0.25, ease: "sine.out" }, { x: SG(nd[0]), y: nd[1], duration: 0.25, ease: "sine.in" }] }, 22.3);
@@ -235,7 +235,7 @@ const VBp = L({ x: 1240, y: 330, w: 520 }, { x: 490, y: 620, w: 600 });
 const vb = K.btn({ x: VBp.x, y: VBp.y, w: VBp.w, h: 100, text: S6[1], style: "font-size:32px" });
 pop(vb, 26.8, 0.4, 2, 0.4);
 const RL = L({ x: 1240, y: 460, w: 520 }, { x: 490, y: 750, w: 940 });
-const res = B({ x: RL.x, y: RL.y, w: RL.w, st: "font:700 28px/1.35 'Thmanyah Sans';color:#a7dcb0;white-space:normal", html: iso(S6[2]) });
+const res = B({ x: RL.x, y: RL.y, w: RL.w, st: "font:700 28px/1.35 'NJ Sans';color:#a7dcb0;white-space:normal", html: iso(S6[2]) });
 const SP = L({ x: 900, y: 440 }, { x: 1230, y: 250 });
 const stI = K.stamp({ x: SP.x, y: SP.y, text: S("b8")[0], cls: "green" });
 const stA = K.stamp({ x: SP.x + 30, y: SP.y + 26, text: S6[3] });
@@ -263,7 +263,7 @@ const sf = B({ cls: "card", x: SF.x, y: SF.y, w: SF.w, h: SF.h, html: `
   ${V ? "" : `${bar(30, 108, 420, 16)}${bar(30, 148, 340, 16)}`}
   <div class="abs" style="left:30px;right:30px;top:${V ? 100 : 190}px;height:56px;border-radius:10px;background:#1d2125;border:1.5px solid #3a4047;display:flex;align-items:center;gap:16px;padding:0 18px">${svg(IC.seal, 34, "stroke:#9aa0a6")}<i style="display:block;height:14px;flex:1;border-radius:7px;background:repeating-linear-gradient(90deg,#4b5057 0 22px,transparent 22px 32px)"></i></div>
   ${tx(S7[0].replace(/[0-9a-f]{4} [0-9a-f]{4} …/, N.fingerprint2.value), 30, { x: 30, y: V ? 176 : 266, c: "#cfcdc8", wt: 500 })}
-  <div class="abs nk" style="inset-inline-start:30px;top:${V ? 230 : 320}px;width:${SF.w - 60}px;font:700 30px/1.3 'Thmanyah Sans';color:#f0b94a;opacity:0">${iso(S7[1])}</div>` });
+  <div class="abs nk" style="inset-inline-start:30px;top:${V ? 230 : 320}px;width:${SF.w - 60}px;font:700 30px/1.3 'NJ Sans';color:#f0b94a;opacity:0">${iso(S7[1])}</div>` });
 fr(sf, { opacity: 0, x: SG(260) }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 34.0);
 fadeIn(sf.querySelector(".nk"), 34.7, 0.4, 6);
 // ================= b8: the bookend: the b1 card again, masked, its Prepared by line, the seal and INTACT, inside the browser frame

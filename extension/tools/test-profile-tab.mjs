@@ -283,7 +283,7 @@ try {
   const mo = await pop.locator('.pcard').evaluate((c) => getComputedStyle(c).transitionDuration);
   check(/0\.1[28]s/.test(mo), 'otherwise the card eases in and out (120 to 180 ms)', mo);
 
-  /* the fonts are the product's (Thmanyah through the shared token) */
+  /* the fonts are the product's (NJ-Font through the shared token) */
   const font = await pop.locator('.pchip-name').evaluate((e) => getComputedStyle(e).fontFamily);
   check(!/cairo/i.test(font), 'the chip font is the product font, never Cairo', font);
 

@@ -51,17 +51,17 @@ export const SHAPE_IDS = [
 ];
 
 /**
- * The one face canvas text is set in (T-024). Thmanyah first; the rest only covers the
+ * The one face canvas text is set in (T-024). NJ-Font first; the rest only covers the
  * instant before it loads, and `ensureCanvasFont()` makes each editor wait for it once,
  * so no system face is ever burned into a PNG.
  */
-export const CANVAS_FACE = '"Thmanyah Sans", system-ui, sans-serif';
+export const CANVAS_FACE = '"NJ Sans", system-ui, sans-serif';
 let canvasFontReady = null;
 export function ensureCanvasFont() {
   const fonts = globalThis.document?.fonts;
   if (!fonts) return Promise.resolve(true);
-  canvasFontReady ||= Promise.all(['400', '500', '700'].map((w) => fonts.load(`${w} 16px "Thmanyah Sans"`)))
-    .then(() => fonts.check('700 16px "Thmanyah Sans"'), () => false);
+  canvasFontReady ||= Promise.all(['400', '500', '700'].map((w) => fonts.load(`${w} 16px "NJ Sans"`)))
+    .then(() => fonts.check('700 16px "NJ Sans"'), () => false);
   return canvasFontReady;
 }
 

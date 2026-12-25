@@ -15,7 +15,7 @@
  *     placement rectangle times the composition's deviceScaleFactor, or the
  *     run stops;
  *   - the page requests nothing off its own loopback origin;
- *   - the Thmanyah faces are loaded before frame 0;
+ *   - the NJ-Font faces are loaded before frame 0;
  *   - the extension is never loaded into the browser, so a headed suite running
  *     against the product at the same time is untouched.
  */
@@ -124,7 +124,7 @@ export const POSTER_HOLD = 2.0;
  * the canvas width. `assertNativeSizes()` is untouched by this.
  */
 const POSTER_BAND = 0.28;
-/** Two lines at most, and about thirty characters of Thmanyah Sans Black fit one. */
+/** Two lines at most, and about thirty characters of NJ Sans Black fit one. */
 const POSTER_WINDOW = { maxChars: 30 };
 
 /* ── the chip's words come from the product, at compose time ─────────────── */
@@ -268,7 +268,7 @@ function posterCard(sb, { pass, clipBase, aspect, mark = false }) {
   const windowH = canvas.h - bandH;
 
   /* The title. One line where it fits the band's measure, two at most, split at
-   * the word boundary nearest the middle. Thmanyah Sans Black at the poster's display
+   * the word boundary nearest the middle. NJ Sans Black at the poster's display
    * size averages a little over half its own size per character. */
   /* A category film's title is the popup group's own heading, so it is READ
    * from the product like the chip is: `titleKey` names it. Everything else

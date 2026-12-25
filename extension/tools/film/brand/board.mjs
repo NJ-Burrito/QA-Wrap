@@ -59,9 +59,9 @@ async function tile(items, file, tw, th, cols) {
   const W = cols * tw + (cols + 1) * gap, H = rows * (th + lab) + (rows + 1) * gap;
   const page = await ctx.newPage();
   await page.setViewportSize({ width: W, height: H });
-  const cells = items.map((s) => `<div style="width:${tw}px"><div style="height:${lab}px;font:700 24px/44px 'Thmanyah Sans';color:#f0eee9">${s.id} · ${s.t.toFixed(2)} s</div><img src="data:image/png;base64,${fs.readFileSync(s.file).toString("base64")}" style="display:block;width:${tw}px;height:${th}px"></div>`).join("");
-  const face = fs.readFileSync(path.join(process.env.THMANYAH_DIR || path.join(root, "work/film/fonts"), "thmanyahsans-Bold.woff2")).toString("base64");
-  await page.setContent(`<style>@font-face{font-family:"Thmanyah Sans";src:url(data:font/woff2;base64,${face}) format("woff2");font-weight:700}</style><body style="margin:0;background:#0d0f11"><div style="display:grid;grid-template-columns:repeat(${cols},${tw}px);gap:${gap}px;padding:${gap}px">${cells}</div></body>`);
+  const cells = items.map((s) => `<div style="width:${tw}px"><div style="height:${lab}px;font:700 24px/44px 'NJ Sans';color:#f0eee9">${s.id} · ${s.t.toFixed(2)} s</div><img src="data:image/png;base64,${fs.readFileSync(s.file).toString("base64")}" style="display:block;width:${tw}px;height:${th}px"></div>`).join("");
+  const face = fs.readFileSync(path.join(process.env.NJ_FONT_DIR || path.join(root, "videos-tut/kit/fonts"), "nj-sans.woff2")).toString("base64");
+  await page.setContent(`<style>@font-face{font-family:"NJ Sans";src:url(data:font/woff2;base64,${face}) format("woff2");font-weight:700}</style><body style="margin:0;background:#0d0f11"><div style="display:grid;grid-template-columns:repeat(${cols},${tw}px);gap:${gap}px;padding:${gap}px">${cells}</div></body>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: file });
   await page.close();

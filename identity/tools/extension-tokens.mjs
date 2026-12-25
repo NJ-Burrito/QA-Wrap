@@ -113,16 +113,16 @@ const UNTHEMED = `  --blur: 20px;
   --on-purpose: #FFFFFF;
   --ring-halo: #FFFFFF;`;
 
-/* Type — Thmanyah (owner decision, research/138, 21 Sept 2026; Cairo banned, no exceptions). Since D-1010-121 the kit's own
-   `S.type` names the Thmanyah families, so the generated CSS already carries them; this only refuses a regression. Serif Display
-   for display moments only, Sans everywhere else; --mono has no Thmanyah monospace: code text uses Thmanyah Sans (T-024). */
-const TYPE_OVERRIDE = `--display: "Thmanyah Serif Display", "Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font: "Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --mono: "Thmanyah Sans", system-ui, sans-serif;`;
+/* Type — NJ-Font (owner decision, research/138, 21 Sept 2026; Cairo banned, no exceptions). Since D-1010-121 the kit's own
+   `S.type` names the NJ-Font families, so the generated CSS already carries them; this only refuses a regression. Serif Display
+   for display moments only, Sans everywhere else; --mono has no NJ-Font monospace: code text uses NJ Sans (T-024). */
+const TYPE_OVERRIDE = `--display: "NJ Serif Display", "NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font: "NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --mono: "NJ Sans", system-ui, sans-serif;`;
 
 let css = fs.readFileSync(SRC, 'utf8');
 
-if (!css.includes(TYPE_OVERRIDE)) throw new Error('identity/tokens/tokens.css no longer carries the Thmanyah type tokens: run `node identity/tools/tokens.mjs` after fixing tokens.source.mjs');
+if (!css.includes(TYPE_OVERRIDE)) throw new Error('identity/tokens/tokens.css no longer carries the NJ-Font type tokens: run `node identity/tools/tokens.mjs` after fixing tokens.source.mjs');
 
 /* Motion — aliases onto the one system in ui/motion.css (F06). The old
  * names survive so the ~30 existing call sites keep working; identity no

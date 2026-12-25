@@ -23,14 +23,14 @@ for (const p of ['index', 'privacy', 'support', 'terms']) {
   });
 }
 t('site font CSS is linked and swaps', () => {
-  assert.match(read('site/assets/thmanyah.css'), /font-display:\s*swap/);
-  assert.match(read('site/index.html'), /assets\/thmanyah\.css/);
+  assert.match(read('site/assets/nj-font.css'), /font-display:\s*swap/);
+  assert.match(read('site/index.html'), /assets\/nj-font\.css/);
 });
 t('T-026 the generated font header (generator and both outputs) carries no licence caveat', () => {
   const gen = read('extension/tools/build-fonts.mjs');
   const at = gen.indexOf('const header = `');
   const heads = { 'build-fonts.mjs': gen.slice(0, gen.indexOf('import fs')) + gen.slice(at, gen.indexOf('`;', at)) };
-  for (const r of ['extension/ui/fonts.css', 'site/assets/thmanyah.css']) { const c = read(r); heads[r] = c.slice(0, c.indexOf('@font-face')); }
+  for (const r of ['extension/ui/fonts.css', 'site/assets/nj-font.css']) { const c = read(r); heads[r] = c.slice(0, c.indexOf('@font-face')); }
   for (const [name, h] of Object.entries(heads)) {
     assert.ok(h.length > 200, name + ': header found');
     assert.ok(!/licen[cs]|standalone font|forbid|permits|Cairo/i.test(h), name + ': caveat sentence present');

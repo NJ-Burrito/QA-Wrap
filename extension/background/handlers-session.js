@@ -240,7 +240,7 @@ export const sessionHandlers = {
   UQA_STOP: (msg, sender) => stopSession(msg?.here ? sender : undefined),
   UQA_OVERLAY_ASSETS: async () => {
     overlayFaces ??= own('ui/fonts.css').then((r) => r.text()).then(
-      (css) => [400, 500].map((w) => css.match(new RegExp(`'Thmanyah Sans';[^}]*?weight: ${w};[^}]*?base64,([^')]+)`))?.[1] || null),
+      (css) => [css.match(/'NJ Sans';[^}]*?base64,([^')]+)/)?.[1] || null],
       () => (overlayFaces = null)
     );
     const { qawLanguage: pick } = await chrome.storage.sync.get('qawLanguage');

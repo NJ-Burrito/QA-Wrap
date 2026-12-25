@@ -13,10 +13,10 @@ site/
   privacy.html     the privacy policy the Chrome Web Store fetches at review
   terms.html       the terms of service and the licensing model
   support.html     how to get help, the Report a problem flow, and the mailbox
-  assets/site.css  every page loads this and nothing else (plus assets/thmanyah.css)
+  assets/site.css  every page loads this and nothing else (plus assets/nj-font.css)
   assets/site.js   the language toggle: flips one attribute, remembers the choice, nothing else
   assets/favicon.svg
-  assets/thmanyah.css  Thmanyah as base64 data: URIs, copied from extension/ui/fonts.css
+  assets/nj-font.css  the NJ-Font faces in assets/fonts/ (SIL OFL)
                     (the licence forbids loose font files); no third-party font host
   assets/shots/    the five store screenshots, copied from extension/store/shots/
   try/index.html   the practice page (three planted faults); try/sw.js answers its save with a 500

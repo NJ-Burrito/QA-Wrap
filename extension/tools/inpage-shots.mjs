@@ -151,7 +151,7 @@ try {
       m = await measure();
       await shot(`${tag}-bottom`);
       textOk(m, `${tag} bar`);
-      check(`${tag}: drawn in the private face`, m.fontReady && m.faces.every((f) => f === 'QAW Thmanyah Sans' || /monospace|Consolas|SFMono/.test(f)), `ready=${m.fontReady} faces=${m.faces.join('|')}`);
+      check(`${tag}: drawn in the private face`, m.fontReady && m.faces.every((f) => f === 'QAW NJ Sans' || /monospace|Consolas|SFMono/.test(f)), `ready=${m.fontReady} faces=${m.faces.join('|')}`);
       const pageFont = await under.evaluate(() => getComputedStyle(document.body).fontFamily);
       check(`${tag}: the page's own font is unchanged`, pageFont === '"Segoe UI", Arial, sans-serif', pageFont);
       check(`${tag}: host direction follows the language`, m.dir === (lang === 'ar' ? 'rtl' : 'ltr'), `dir=${m.dir}`);

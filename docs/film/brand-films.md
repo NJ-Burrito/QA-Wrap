@@ -162,7 +162,7 @@ Commercial story: no film re-tells "closed as cannot reproduce, traced, filed". 
 - **Turn (10.4):** green glow (#2b3931) rises frame right over 0.8 s while the coral one fades; the single remaining coral row keeps a small coral halo (one hero accent).
 - **Proof (14.5-31.5):** during the push-in on the arc, everything off the two points dims to 40 %; Replay card gets a soft green rim; the red mark carries the beat's only coral.
 - **Payoff (31.5-36.5):** green glow centred behind the traced row; no coral left on stage.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -287,7 +287,7 @@ AR: the shop miniature sits frame right, the request column on its left; the thr
 - **Turn (6.0):** green glow rises frame right over 0.8 s as the first field types.
 - **Proof (9.5-32):** green key behind the focal card each beat; in b5 the ring chips sit in a soft ring of bokeh; in b6 the one coral cross is the beat's only coral.
 - **Payoff (32-37):** green glow centred on the stamp; a short green bloom (0.2 s) on the slam.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -407,7 +407,7 @@ AR: the ticket card and its fields are RTL (labels right, text right-aligned); t
 - **Turn (5.6):** a 0.12 s white flash (the shutter), then green glow rises frame right.
 - **Proof (10-29):** during the push-in on the canvas, the world outside the still dims to 40 %; the rec dot is the only coral in b4; in b5 the coral flicker on the page is the only coral.
 - **Payoff (29-34.5):** green glow behind the ticket; each bubble blooms green 0.2 s on contact.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -532,7 +532,7 @@ Recording counter uses popup.record.since ("Recording: {m}m {s}s so far."). Form
 - **Turn (6.0):** green glow rises behind the popup as it opens.
 - **Proof (10-33):** green key moves with the focal tool; the scan line is a thin green band; in b5 the dead-click ring is the only coral; orange outlines in b5/b6 are the tool's own stress colour, kept small.
 - **Payoff (33-37.5):** green glow centred on the popup; the fading ghosts lose their colour first.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -664,7 +664,7 @@ Tool labels are tools.*.label strings. Speed toast format is common.worker.toast
 - **Proof (10-32):** green key behind the focal object; masking bullets carry no glow; in b6 the ALTERED stamp is the beat's coral hero, the INTACT stamp before it green.
 - **Honest beat (32-39):** dim everything except the seal block to 50 %; no bloom, no flourish; grain unchanged.
 - **Payoff (39-42):** green glow centred behind the card; the INTACT stamp blooms 0.2 s.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -783,7 +783,7 @@ The seal film states both limits aloud: it hides nothing and does not prove iden
 - **Turn (6.2):** green glow rises as the card lands mirrored; a soft light sweep crosses the card during the flip.
 - **Proof (11-29):** green key behind each focal card; KPI tiles carry no coral or green verdict colours (numbers only, neutral ink); the read-only lock is amber-free (neutral ink).
 - **Payoff (29-34.5):** green glow centred behind the note card.
-- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions Thmanyah Sans 500 bottom inline-start.
+- Always: basalt ground #171a1d, ghost blocks (#262d38, blur 7 px, 42 %) and bokeh (#aeb6bf, blur 5 px, 28 %) drifting linearly the whole film; cards, chips, pills and amber buttons as bible §2; beat titles Serif Display 700 caps top inline-start; captions NJ Sans 500 bottom inline-start.
 
 ### Arabic cut (mirroring)
 
@@ -806,7 +806,7 @@ The last beat of every film: everything drains to the centre and becomes the QA 
 2. Arabic on screen: the product name only as Latin `QA Wrap` (isolated); no tashkeel, no tatweel, no Persian letters, Arabic punctuation, Western digits, every Latin run (QA Wrap, Jira, API, 500, 00:41, QA Wrap 3.9.1) in `unicode-bidi: isolate`.
 3. Captions swap cleanly: the old line is fully out before the new one is readable (bible §7 flaw 1).
 4. A voice line starts 0-0.25 s before its first caption and runs through its caption changes; the fit tables are at 150 / 115 wpm with no speed-up planned.
-5. Fonts: Thmanyah only; titles Serif Display 700, captions Sans 500, UI labels Sans 700-900, numbers Serif Text 500.
+5. Fonts: NJ-Font only; titles Serif Display 700, captions Sans 500, UI labels Sans 700-900, numbers Serif Text 500.
 6. 9:16 is a re-layout (world about 0.66, captions near 66 % height), never a crop.
 
 ## Self-check

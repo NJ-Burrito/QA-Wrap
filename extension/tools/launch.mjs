@@ -28,7 +28,7 @@ const HOSTS = (process.env.QAW_LAUNCH_HOSTS || '').split(',').map((h) => h.trim(
 const DEMO = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>QA Wrap demo — application form</title>
 <style>
- body{font:15px/1.6 "Thmanyah Sans",sans-serif;margin:0;background:#f4f6f8;color:#1a1f27}
+ body{font:15px/1.6 "NJ Sans",sans-serif;margin:0;background:#f4f6f8;color:#1a1f27}
  .wrap{max-width:620px;margin:40px auto;background:#fff;padding:28px 32px;border-radius:12px;
        box-shadow:0 1px 3px rgba(16,24,40,.12)}
  h1{margin:0 0 4px;font-size:20px} p.sub{margin:0 0 22px;color:#6b7684;font-size:13px}

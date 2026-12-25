@@ -1,5 +1,5 @@
 /* QA Wrap — local-first QA toolkit in the ISTQB shape. */
-/* The update page. Brand tokens only (ui/identity-tokens.css), Thmanyah via ui/fonts.css, logical properties so RTL needs no overrides. */
+/* The update page. Brand tokens only (ui/identity-tokens.css), NJ-Font via ui/fonts.css, logical properties so RTL needs no overrides. */
 body { margin: 0; min-height: 100vh; background: var(--backdrop); color: var(--text); font-family: var(--font); }
 .wn { max-width: 42rem; margin: 0 auto; padding: clamp(1.25rem, 6vh, 3.5rem) 1rem 3rem; }
 .wn-card { background: var(--surface-glass-strong); border: 1px solid var(--glass-edge); border-radius: var(--r-xl); box-shadow: var(--shadow-2); padding: clamp(1.25rem, 4vw, 2.25rem); }

@@ -1,5 +1,5 @@
 /* Falafel Express: the fake app the player attacks. Lane B builds the DOM inside #app (see levels/l*.js); this file styles it.
-   Limestone in both themes; level 5 is the dark app (.shop-dark). Thmanyah only (inherited from the shell).
+   Limestone in both themes; level 5 is the dark app (.shop-dark). NJ-Font only (inherited from the shell).
    The planted defects (typo label, overflowing order number, 9 px fine print, stray "undefined") are content, never a shell style. */
 
 .app-root,

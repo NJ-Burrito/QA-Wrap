@@ -213,12 +213,12 @@ test('welcome: the done state says pin the icon and click it, with a picture, in
 });
 
 /* ── the practice page ──────────────────────────────────────────────────────────────────────────── */
-test('faults fixture (practice/faults.html, the page before the Bug Hunt game): packaged, four planted faults, no network address, Thmanyah only, RTL-safe', () => {
+test('faults fixture (practice/faults.html, the page before the Bug Hunt game): packaged, four planted faults, no network address, NJ-Font only, RTL-safe', () => {
   const html = read('practice', 'faults.html');
   const css = read('practice', 'faults.css');
   const js = read('practice', 'faults.js');
   assert.ok(!/https?:\/\//.test(html + css + js.replace(/https?:\/\/www\.w3\.org/g, '')), 'a network address is in the practice page');
-  assert.ok(!/font-family/.test(css), 'the practice page names a typeface of its own; it must inherit Thmanyah from ui/fonts.css');
+  assert.ok(!/font-family/.test(css), 'the practice page names a typeface of its own; it must inherit NJ-Font from ui/fonts.css');
   assert.ok(html.includes('../ui/fonts.css'));
   assert.ok(!/\b(margin|padding|border)-(left|right)\b|\b(left|right)\s*:/.test(css), 'physical left/right breaks RTL');
   assert.ok(/fetch\('api\/save-profile'/.test(js) && /console\.error\(/.test(js), 'failing request and console error');

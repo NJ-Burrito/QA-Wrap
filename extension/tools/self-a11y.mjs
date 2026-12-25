@@ -517,7 +517,7 @@ try {
   const fontCheck = await page.evaluate(async () => {
     const S = await import('../core/shapes.js');
     const ok = await S.ensureCanvasFont();
-    return { ensure: ok, check: document.fonts.check('700 16px "Thmanyah Sans"') };
+    return { ensure: ok, check: document.fonts.check('700 16px "NJ Sans"') };
   });
   console.log(`canvas font in Chrome: ${JSON.stringify(fontCheck)}`);
   walks.canvasFont = fontCheck;

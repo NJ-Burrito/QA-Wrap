@@ -14,11 +14,11 @@ const THY = 820, THX0 = 170, THX1 = 1750, BARY = 400;
 const shop = K.card({ x: SHOP.x, y: SHOP.y, w: SHOP.w, h: SHOP.h, show: true, html: `
  <div class="abs" style="left:0;right:0;top:0;height:64px;border-bottom:1px solid #343a41;direction:ltr">
   ${[0, 1, 2].map((i) => `<i class="abs" style="left:${26 + i * 22}px;top:26px;width:12px;height:12px;border-radius:50%;background:#4a5057"></i>`).join("")}
-  <div class="abs lbl" style="left:120px;top:16px;font:900 26px/32px 'Thmanyah Sans';color:#cfcdc8;letter-spacing:.02em">${N.shop.brand}</div></div>
+  <div class="abs lbl" style="left:120px;top:16px;font:900 26px/32px 'NJ Sans';color:#cfcdc8;letter-spacing:.02em">${N.shop.brand}</div></div>
  <div class="abs" style="left:30px;top:90px;width:410px;height:210px;border-radius:12px;background:#1f2327;display:flex;align-items:center;justify-content:center">${K.ico("bag", "dim", 110)}</div>
  <div class="abs lbl" style="left:30px;top:322px;direction:ltr;font-size:26px">${N.shop.item}</div>
  <div class="abs lbl dim" style="left:30px;top:362px;direction:ltr;font-size:24px">${N.shop.price}</div>
- <div class="abs" id="addBtn" style="left:30px;top:404px;width:420px;height:58px;border-radius:12px;border:2px solid #5a6068;font:700 24px/54px 'Thmanyah Sans';text-align:center;color:#e3e1dc;direction:ltr">${N.shop.add}</div>` });
+ <div class="abs" id="addBtn" style="left:30px;top:404px;width:420px;height:58px;border-radius:12px;border:2px solid #5a6068;font:700 24px/54px 'NJ Sans';text-align:center;color:#e3e1dc;direction:ltr">${N.shop.add}</div>` });
 // the page itself is never flipped: keep its insides LTR when the card sits on the right
 shop.style.direction = "ltr";
 // the flood is texture (forty rows nobody can read at once): the layout audit skips it; the rows that matter are drawn again as content
@@ -27,12 +27,12 @@ const rowY = (i) => COL.top - COL.clipY + i * PITCH;
 const rows = [...Array(40)].map((_, i) => {
   const t = i === REAL ? "POST /api/checkout 500" : N.noise[Math.floor(K.rnd() * N.noise.length)];
   const [m, ...rest] = t.split(" "), last = rest.pop();
-  return add(`<div class="abs" style="left:0;top:${rowY(i)}px;width:${COL.w}px;height:34px;border-radius:6px;background:rgba(255,125,99,.12);border-left:4px solid #ff7d63;font:700 24px/34px 'Thmanyah Sans';color:#ffb4a4;direction:ltr;white-space:nowrap;transform-origin:0 50%">
+  return add(`<div class="abs" style="left:0;top:${rowY(i)}px;width:${COL.w}px;height:34px;border-radius:6px;background:rgba(255,125,99,.12);border-left:4px solid #ff7d63;font:700 24px/34px 'NJ Sans';color:#ffb4a4;direction:ltr;white-space:nowrap;transform-origin:0 50%">
    <span style="position:absolute;left:16px;width:80px">${m}</span><span style="position:absolute;left:104px">${rest.join(" ")}</span><span style="position:absolute;right:18px">${last}</span></div>`, col);
 });
 const real = rows[REAL];
 // the count beside the column (the script's "40"): Serif Text numeral, coral; it stays with the column until the fold
-const count = add(`<div class="abs num" style="left:${mx(COL.x + COL.w + 26, 150)}px;top:58px;width:150px;font:500 112px/1 'Thmanyah Serif Text';color:#ff8f78;text-align:${AR ? "right" : "left"};direction:ltr">40</div>`);
+const count = add(`<div class="abs num" style="left:${mx(COL.x + COL.w + 26, 150)}px;top:58px;width:150px;font:500 112px/1 'NJ Serif Text';color:#ff8f78;text-align:${AR ? "right" : "left"};direction:ltr">40</div>`);
 // the cascade: a wave of arrivals top to bottom over the visible rows (back.out 1.6, stagger 0.07 s), from 0.1 s
 rows.forEach((r, i) => fr(r, { scaleX: 0.9, backgroundColor: "rgba(255,125,99,.42)" }, { scaleX: 1, backgroundColor: "rgba(255,125,99,.12)", duration: 0.35, ease: "back.out(1.6)" }, 0.1 + Math.max(0, i - VIS0) * 0.07));
 fr(count, { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.4); // follow-through as the wave ends
@@ -43,7 +43,7 @@ to([col, count], { opacity: 0.22, filter: "blur(3px)", duration: 0.4 }, 4.7);
 // p1: the popup is the beat's hero: 660 px wide (>= a third of the frame), button 600 px
 const pop2 = K.card({ x: 690, y: 150, w: 660, h: 520, html: `
  <div class="abs" style="inset-inline-start:36px;top:28px;width:66px;height:55px">${K.MARK()}</div>
- <div class="abs" style="${K.start(118)}top:30px;font:700 42px/52px 'Thmanyah Serif Display';color:#f1efea;direction:ltr">QA Wrap</div>
+ <div class="abs" style="${K.start(118)}top:30px;font:700 42px/52px 'NJ Serif Display';color:#f1efea;direction:ltr">QA Wrap</div>
  <div class="abs" style="left:0;right:0;top:112px;height:1px;background:#343a41"></div>` });
 const asleep = K.pill({ x: 30, y: 146, text: N.asleep[K.LANG], cls: "", p: pop2, style: "opacity:1;color:#9aa0a6;font-size:28px;height:60px;line-height:58px" });
 const awake = K.pill({ x: 30, y: 146, text: `<i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#7bd389;margin-inline-end:14px"></i>${S("b2")[0]}`, cls: "lineG", p: pop2, style: "font-size:28px;height:60px;line-height:56px" });
@@ -89,7 +89,7 @@ to(w, { opacity: 0.28, filter: "blur(5px)", duration: 0.6 }, P4 + 0.2);
 out(pills, P4);
 const CX = 640, FX = 1280, FY = 540;
 const clk = K.chip({ x: CX, y: FY, s: 120, icon: "burst", icls: "amber", p: f });
-const f500 = add(`<div class="abs" style="left:${MX(FX) - 80}px;top:${FY - 60}px;width:160px;height:120px;border-radius:18px;border:2.5px solid #f2876d;background:#2a2b30;box-shadow:0 12px 26px rgba(0,0,0,.35);font:500 70px/114px 'Thmanyah Serif Text';color:#f48a70;text-align:center;opacity:0;direction:ltr">500</div>`, f);
+const f500 = add(`<div class="abs" style="left:${MX(FX) - 80}px;top:${FY - 60}px;width:160px;height:120px;border-radius:18px;border:2.5px solid #f2876d;background:#2a2b30;box-shadow:0 12px 26px rgba(0,0,0,.35);font:500 70px/114px 'NJ Serif Text';color:#f48a70;text-align:center;opacity:0;direction:ltr">500</div>`, f);
 const S4 = S("b4");
 const clkL = K.pill({ x: CX, y: FY + 108, text: S4[0], anchor: "c", p: f });
 const f5L = K.pill({ x: FX, y: FY + 108, text: S4[1], anchor: "c", p: f, style: "direction:ltr" });
@@ -105,16 +105,16 @@ const S5 = S("b5"), MARKF = 41 / 72;
 const stg = (title, inner) => `<div class="abs" style="left:0;top:0;width:100%;height:100%;opacity:0"><div class="abs lbl" style="left:24px;top:20px;font-size:24px;color:#e8e6e1">${title}</div>${inner}</div>`;
 const fieldsH = [0, 1, 2].map((i) => `<div class="abs" style="left:24px;top:${70 + i * 62}px;width:420px;height:46px;border-radius:8px;border:1.5px solid #4a5057"></div>`).join("");
 const replay = K.card({ x: RX, y: RY, w: RW, h: RH, p: f, style: "border-color:#3f6d49;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(123,211,137,.18),0 0 40px rgba(123,211,137,.12)", html: `
- <div class="abs" style="inset-inline-start:40px;top:28px;font:900 32px/40px 'Thmanyah Sans';color:#f1efea">${S5[0]}</div>
+ <div class="abs" style="inset-inline-start:40px;top:28px;font:900 32px/40px 'NJ Sans';color:#f1efea">${S5[0]}</div>
  <div class="abs lbl dim" style="inset-inline-start:${AR ? 270 : 190}px;top:36px;font-size:24px">${S5[1]}</div>
  <div class="abs" id="mini" style="${K.start(40)}top:100px;width:600px;height:400px;border-radius:12px;background:#1f2327;border:1px solid #343a41;direction:ltr;overflow:hidden">
   ${stg(N.shop.cart, `<div class="abs" style="left:24px;top:72px;width:552px;height:70px;border-radius:8px;background:#2a2e33"></div><div class="abs lbl" style="left:44px;top:92px;font-size:24px">${N.shop.item}</div>`)}
   ${stg(N.shop.info, fieldsH)}
-  ${stg(N.shop.checkout, `<div class="abs" style="left:24px;top:72px;width:552px;height:70px;border-radius:8px;background:#2a2e33"></div><div class="abs lbl" style="left:44px;top:92px;font-size:24px">${N.shop.item}</div>${[180, 214, 248].map((y, i) => `<div class="bar" style="left:24px;top:${y}px;width:${[260, 220, 300][i]}px;height:12px;background:#3a4047"></div>`).join("")}<div class="abs" id="finB" style="left:376px;top:300px;width:200px;height:60px;border-radius:10px;background:#d8d6d1;color:#1d2024;font:700 24px/60px 'Thmanyah Sans';text-align:center">${N.shop.finish}</div>`)}
+  ${stg(N.shop.checkout, `<div class="abs" style="left:24px;top:72px;width:552px;height:70px;border-radius:8px;background:#2a2e33"></div><div class="abs lbl" style="left:44px;top:92px;font-size:24px">${N.shop.item}</div>${[180, 214, 248].map((y, i) => `<div class="bar" style="left:24px;top:${y}px;width:${[260, 220, 300][i]}px;height:12px;background:#3a4047"></div>`).join("")}<div class="abs" id="finB" style="left:376px;top:300px;width:200px;height:60px;border-radius:10px;background:#d8d6d1;color:#1d2024;font:700 24px/60px 'NJ Sans';text-align:center">${N.shop.finish}</div>`)}
  </div>
  <div class="abs" style="inset-inline-start:680px;top:120px;width:380px">
-  <div id="tc" style="position:relative;height:64px;font:500 46px/64px 'Thmanyah Serif Text';color:#f1efea;direction:${AR ? "rtl" : "ltr"};text-align:start"></div>
-  <div class="lbl" style="margin-top:28px;font:500 26px/36px 'Thmanyah Sans';white-space:normal;color:#c9c7c2">${iso(S5[3])}</div></div>
+  <div id="tc" style="position:relative;height:64px;font:500 46px/64px 'NJ Serif Text';color:#f1efea;direction:${AR ? "rtl" : "ltr"};text-align:start"></div>
+  <div class="lbl" style="margin-top:28px;font:500 26px/36px 'NJ Sans';white-space:normal;color:#c9c7c2">${iso(S5[3])}</div></div>
  <div class="abs" style="left:${BX}px;top:${BYb}px;width:${BW}px;height:10px;border-radius:5px;background:#3a4047"></div>
  <div class="abs" id="fill" style="left:${BX}px;top:${BYb}px;width:${BW}px;height:10px;border-radius:5px;background:#d8d6d1;transform-origin:${AR ? "100%" : "0"} 50%"></div>
  <div class="abs" id="rmark" style="left:${(AR ? BX + BW * (1 - MARKF) : BX + BW * MARKF) - 4}px;top:${BYb - 14}px;width:8px;height:38px;border-radius:4px;background:#ff7d63"></div>
@@ -149,7 +149,7 @@ rows.forEach((r, i) => { if (i === REAL) return;
   fr(r, { y: barTop - rowY(i), scaleY: 0.1, opacity: 0 }, { y: 0, scaleY: 1, opacity: 0.35, duration: 0.6, ease: "power2.inOut" }, U0 + 0.05);
   to(r, { y: barTop - rowY(i), scaleY: 0.1, opacity: 0, duration: 0.5, ease: "power2.inOut" }, U1); });
 const SH = { x: 1520, y: 250, w: 330, h: 480 }; // p1: clear of the wider column
-const sheet = K.card({ ...SH, html: `<div class="abs" style="inset-inline-start:30px;top:26px;font:900 28px/36px 'Thmanyah Sans';letter-spacing:.06em;color:#f1efea">${S("b6")[2]}</div>
+const sheet = K.card({ ...SH, html: `<div class="abs" style="inset-inline-start:30px;top:26px;font:900 28px/36px 'NJ Sans';letter-spacing:.06em;color:#f1efea">${S("b6")[2]}</div>
  <div class="abs" style="left:0;right:0;top:86px;height:1px;background:#343a41"></div>
  <div class="abs" id="sfill" style="left:30px;right:30px;top:110px;height:340px;background:repeating-linear-gradient(#5b6168 0 6px,transparent 6px 8.5px);border-radius:3px;transform-origin:50% 0"></div>` });
 fr(sheet, { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 28.5);

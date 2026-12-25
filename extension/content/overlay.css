@@ -12,11 +12,11 @@
  * writes it onto `:host`; the shadow root never loads ui/identity-tokens.css). No literal colour outside
  * it; tools/test-styles.mjs holds that.
  *
- * The face: "QAW Thmanyah Sans", a private family name. Chrome ignores
- * `@font-face` inside a shadow tree and Thmanyah may never be a fetchable file,
+ * The face: "QAW NJ Sans", a private family name. Chrome ignores
+ * `@font-face` inside a shadow tree and the face is not a web-accessible file,
  * so content/ui-host.js builds the faces from bytes the worker sends
  * (`UQA_OVERLAY_ASSETS`) and adds them to the page's FontFaceSet the first time
- * the tool draws. A private name, so a site that uses "Thmanyah Sans" itself is
+ * the tool draws. A private name, so a site that uses "NJ Sans" itself is
  * never re-rendered. Until the bytes land, the system stack behind it draws.
  * Do not add an `@import`, an `@font-face` or a relative `url()` to this file.
  *
@@ -184,7 +184,7 @@
 /* ── the face, for every layer the tool draws ─────────────────────────────── */
 .uqa-bar, .uqa-pill, .uqa-bar-tip, .uqa-chip, .uqa-toast, .uqa-palette, .uqa-quicknote,
 .uqa-copy-fallback, .uqa-field-bar, .uqa-mask-tip, .uqa-pick-chip, .uqa-credname, .uqa-buffer {
-  font: 400 13px/1.45 "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  font: 400 13px/1.45 "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
   letter-spacing: 0;
   color: var(--uqa-text);
 }
@@ -292,7 +292,7 @@
   border-color: var(--uqa-border);
   border-radius: var(--uqa-r-sm);
   background: var(--uqa-surface-raised);
-  font: 500 13px/26px "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums;
+  font: 500 13px/26px "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums;
   direction: ltr;
   unicode-bidi: isolate;
   text-align: start;
@@ -493,7 +493,7 @@ button.uqa-problems:focus-visible { outline-color: var(--uqa-focus); outline-off
 .uqa-bar-tip.is-visible { opacity: 1; transform: none; }
 .uqa-bar-tip strong { display: block; font-weight: 500; }
 .uqa-bar-tip span { display: block; font-size: 12px; font-weight: 500; color: var(--uqa-text-muted); }
-.uqa-bar-tip code { font: 500 13px/1.45 "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.uqa-bar-tip code { font: 500 13px/1.45 "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 
 /* ── pick rings and the name chip (DESIGN-SPEC §5.5) ──────────────────────
    Two crisp rings in the purpose colour, a white halo between: one edge
@@ -530,7 +530,7 @@ button.uqa-problems:focus-visible { outline-color: var(--uqa-focus); outline-off
   border-radius: var(--uqa-r-pill);
   background: var(--p, var(--uqa-p-any));
   color: var(--uqa-on-purpose);
-  font: 500 12px/1 "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  font: 500 12px/1 "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
   animation: uqa-badge-in var(--uqa-motion-fast) var(--uqa-motion-ease);
 }
 @keyframes uqa-badge-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
@@ -775,7 +775,7 @@ html.uqa-injecting [contenteditable="true"] {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--uqa-accent-ink);
-  font: 500 12px/1.4 "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums;
+  font: 500 12px/1.4 "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums;
   direction: ltr;
   unicode-bidi: embed;
 }
@@ -814,7 +814,7 @@ html.uqa-injecting [contenteditable="true"] {
   color: var(--uqa-text);
   font: inherit;
 }
-.uqa-copy-fallback textarea { min-height: 56px; resize: vertical; font: 500 13px/1.5 "QAW Thmanyah Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums; }
+.uqa-copy-fallback textarea { min-height: 56px; resize: vertical; font: 500 13px/1.5 "QAW NJ Sans", system-ui, "Segoe UI", Tahoma, sans-serif; font-variant-numeric: tabular-nums; }
 .uqa-quicknote input:focus { outline: 2px solid var(--uqa-focus); outline-offset: 1px; }
 .uqa-copy-fallback button, .uqa-quicknote-tags button {
   min-height: 32px;

@@ -4,7 +4,7 @@
    Everything about the films is read, never typed: films.json (titles, beats, captions, voice lines, fit, SFX, mirroring,
    honesty), docs/film/brand-films.md (the coverage matrix), the boards (relative image paths), the builders' notes
    (b1/b2/b3-notes.md: adapted points per film, the open points), vo/voiced.json (lines already voiced) and the voice-style
-   registry (good_for). Dark only, Thmanyah only (@font-face to ../fonts, nothing embedded), no scripts, no external requests.
+   registry (good_for). Dark only, NJ-Font only (@font-face to ../fonts, nothing embedded), no scripts, no external requests.
    The text/background contrast pairs are computed here and the build refuses any pair under 7:1. */
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +30,7 @@ if (weak.length) throw new Error("contrast under 7:1: " + weak.map((r) => `${r[0
 
 // ---------- text helpers: escape, Arabic runs in dir=rtl lang=ar, `code` only for Latin
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// Thmanyah has no arrow glyph (b1-notes): a text arrow in the film text is drawn as an inline SVG, the words are unchanged
+// (b1-notes) a text arrow in the film text is drawn as an inline SVG, the words are unchanged
 const ARW = '<svg class="arw" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="to"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const escA = (s) => esc(s).replace(/→/g, ARW);
 const AR_RUN = /[\u0600-\u06FF«][\u0600-\u06FF«»\s،؛؟:.()]*[\u0600-\u06FF»؟.]|[\u0600-\u06FF]/g;
@@ -54,8 +54,8 @@ const covRows = covMd.slice(2).map((l) => l.split("|").slice(1, -1).map((c) => c
 const covHead = covMd[0].split("|").slice(1, -1).map((c) => c.trim());
 
 // ---------- the page
-const faces = [["Thmanyah Sans", "thmanyahsans", [["Regular", 400], ["Medium", 500], ["Bold", 700]]], ["Thmanyah Serif Display", "thmanyahserifdisplay", [["Bold", 700]]]]
-  .flatMap(([fam, file, ws]) => ws.map(([n, w]) => `@font-face{font-family:"${fam}";src:url("../fonts/${file}-${n}.woff2") format("woff2");font-weight:${w};font-display:block}`)).join("\n");
+const faces = [["NJ Sans", "nj-sans", "200 900"], ["NJ Serif Display", "nj-serif-display", "400 700"]]
+  .map(([fam, file, range]) => `@font-face{font-family:"${fam}";src:url("../fonts/${file}.woff2") format("woff2");font-weight:${range};font-display:block}`).join("\n");
 const img = (rel, alt) => fs.existsSync(path.join(BR, rel)) ? `<a href="${rel}"><img src="${rel}" alt="${esc(alt)}" loading="lazy"></a>` : `<p class="miss">Missing: ${esc(rel)}</p>`;
 const styleOf = (id) => styles.find((s) => s.id === id) || {};
 const totalBeats = FILMS.reduce((a, f) => a + f.beats.length, 0), totalLines = FILMS.reduce((a, f) => a + f.voice.length, 0);
@@ -109,9 +109,9 @@ ${faces}
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html{background:${C.ground}}
-body{margin:0;background:${C.ground};color:${C.ink};font:400 18px/1.6 "Thmanyah Sans";overflow-x:hidden}
+body{margin:0;background:${C.ground};color:${C.ink};font:400 18px/1.6 "NJ Sans";overflow-x:hidden}
 main{max-width:1500px;margin:0 auto;padding:24px 16px 80px}
-h1,h2{font-family:"Thmanyah Serif Display";font-weight:700;line-height:1.2;margin:0}
+h1,h2{font-family:"NJ Serif Display";font-weight:700;line-height:1.2;margin:0}
 h1{font-size:40px}h2{font-size:32px;margin:0 0 12px}h3{font-size:20px;margin:0 0 10px;color:${C.green}}
 p{margin:0 0 10px;overflow-wrap:anywhere}
 a{color:${C.link}}
@@ -121,7 +121,7 @@ a{color:${C.link}}
 .blk{background:${C.panel};border:1px solid ${C.line};border-radius:14px;padding:16px 18px;margin:0 0 14px}
 .film{margin:44px 0 0;padding-top:20px;border-top:2px solid ${C.line}}
 .n{display:inline-block;min-width:44px;color:${C.amber}}
-.art{color:${C.dim};font-family:"Thmanyah Sans";font-weight:700;font-size:28px;margin-inline-start:10px}
+.art{color:${C.dim};font-family:"NJ Sans";font-weight:700;font-size:28px;margin-inline-start:10px}
 .promise{font-size:20px}
 .tw{overflow-x:auto;max-width:100%;margin:0 0 8px}
 table{border-collapse:collapse;font-size:16px;min-width:640px;width:100%}
@@ -129,7 +129,7 @@ th,td{border:1px solid ${C.line};padding:8px 10px;vertical-align:top;text-align:
 th{background:${C.ground};color:${C.dim};font-weight:700}
 td.num{white-space:nowrap}
 td[dir=rtl]{text-align:right}
-code{font-family:"Thmanyah Sans";font-weight:700;color:${C.amber};overflow-wrap:anywhere}
+code{font-family:"NJ Sans";font-weight:700;color:${C.amber};overflow-wrap:anywhere}
 .boards{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
 @media (min-width:1100px){.boards{grid-template-columns:1fr 1fr}}
 figure{margin:0}img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid ${C.line}}
@@ -141,7 +141,7 @@ ul{padding-inline-start:24px;margin:0}li{margin:4px 0;overflow-wrap:anywhere}
 .decide li{margin:8px 0}
 .miss{color:${C.coral}}
 .arw{vertical-align:-3px}
-.own{display:inline-block;width:16px;height:16px;border-radius:50%;background:${C.green}} /* the doc's owner dot, drawn (Thmanyah has no ● glyph) */
+.own{display:inline-block;width:16px;height:16px;border-radius:50%;background:${C.green}} /* the doc's owner dot, drawn */
 </style>
 </head>
 <body>

@@ -274,16 +274,16 @@ gh release download --repo NJ-Burrito/QA-Wrap --pattern "qa-wrap-*-chrome.zip"
 - ✉️ **التواصل:** naderalzghoulbusiness@gmail.com
 
 - 💼 [المعرض](https://nj-burrito.github.io/): أعمال نادر ومشاريعه، وفيه قسم التواصل
-- 📦 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): مهارات لـ Claude Code
+- 📦 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): منهج عمل من 63 مهارة
 - 🪪 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): ملفك الشخصي كصفحة
 - 📄 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): أدلة تدخل، ووثيقة واحدة بلغتين
-- ⚡ [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/ar/): سوط على الشاشة لـ Claude Code
+- ⚡ [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/ar/): سوط على الشاشة لـ Windows
 - 🧹 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): منظف ذاكرة RAM مجاني لويندوز
 - 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): يُبقي أيقونات سطح مكتب ويندوز حيث وضعتها، حتى بعد إعادة تشغيل مستكشف الملفات
 - 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): خلفية حيّة خفيفة لويندوز: مقطعك أو صورتك خلف الأيقونات، وعليها حيوان موسمي يتظاهر فقط
-- 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/): مؤثرات كاميرا الويب على ويندوز: 253 قبعة ونظارة وغرفة ومظهرًا، عدة منها معًا، للمكالمات والبث والتسجيل
+- 🎩 [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/): مؤثرات كاميرا الويب على ويندوز: 253 قبعة ونظارة وغرفة ومظهرًا، عدة منها معًا، للمكالمات والبث والتسجيل
 - 🔤 [NJ-Font](https://nj-burrito.github.io/NJ-Font/): أربع عائلات خطوط مجانية للعربية واللاتينية، مبنية من خطوط مفتوحة
-- 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): [الشيفرة على GitHub](https://github.com/NJ-Burrito/Story-Wrap)
+- 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): ريلز قصص عربية متحركة، [الشيفرة على GitHub](https://github.com/NJ-Burrito/Story-Wrap)
 - 🐙 [GitHub](https://github.com/NJ-Burrito): الشيفرة وكل المستودعات المفتوحة
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): ملف نادر
 

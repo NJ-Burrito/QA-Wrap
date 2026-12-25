@@ -345,7 +345,7 @@ window.renderFrame = async function renderFrame(n) {
     k.box.style.clipPath = cr > 0 ? `inset(0 ${cr}% 0 0)` : 'none';
     if (vector) {
       // Inlined, not <img>: an SVG inside an <img> cannot reach the page's
-      // fonts, and the product's sheet is set in Thmanyah with Arabic in it.
+      // fonts, and the product's sheet is set in NJ-Font with Arabic in it.
       if (k.box.dataset.svg !== c.src) {
         k.box.dataset.svg = c.src;
         const svg = await (await fetch(c.src)).text();
@@ -546,12 +546,12 @@ window.__probe = function probe() {
   return out;
 };
 
-/* The font gate. Rendering a frame before Thmanyah Sans has loaded silently swaps
+/* The font gate. Rendering a frame before NJ Sans has loaded silently swaps
    in a fallback face, and that is invisible until someone looks at frame 0.
    ui/fonts.css ships 400/500/700; heavier weights resolve to 700. */
-document.fonts.load('700 96px "Thmanyah Sans"')
-  .then(() => document.fonts.load('500 34px "Thmanyah Sans"'))
-  .then(() => document.fonts.load('400 24px "Thmanyah Sans"'))
+document.fonts.load('700 96px "NJ Sans"')
+  .then(() => document.fonts.load('500 34px "NJ Sans"'))
+  .then(() => document.fonts.load('400 24px "NJ Sans"'))
   .then(() => document.fonts.ready)
   .then(() => { window.__fontsReady = true; });
 </script>

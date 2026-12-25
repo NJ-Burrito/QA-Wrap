@@ -1,17 +1,15 @@
 /* QA Wrap tutorial kit, round 2: the commercial bible's look (docs/film/commercial-bible.md §2-4, §9).
    Ground #171a1d, ghost blocks and bokeh drifting, one key glow per act (warm coral = problem, green = the tool),
-   raised cards, amber pressable buttons, coral = failure, amber = the user's action, green = proof. Thmanyah only. */
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyah-sans-400.woff2") format("woff2");font-weight:400;font-display:block}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyah-sans-500.woff2") format("woff2");font-weight:500;font-display:block}
-@font-face{font-family:"Thmanyah Sans";src:url("./assets/fonts/thmanyah-sans-700.woff2") format("woff2");font-weight:700;font-display:block}
-@font-face{font-family:"Thmanyah Serif Display";src:url("./assets/fonts/thmanyah-serif-display-700.woff2") format("woff2");font-weight:700;font-display:block}
+   raised cards, amber pressable buttons, coral = failure, amber = the user's action, green = proof. NJ-Font only. */
+@font-face{font-family:"NJ Sans";src:url("./assets/fonts/nj-sans.woff2") format("woff2");font-weight:200 900;font-display:block}
+@font-face{font-family:"NJ Serif Display";src:url("./assets/fonts/nj-serif-display.woff2") format("woff2");font-weight:400 700;font-display:block}
 :root{
   --ground:#171a1d;--ground2:#24282c;--raise:#2a2e33;--raise2:#30353b;--edge:#343a41;--line:#3a4047;
   --ink:#ecebe7;--muted:#a3a8ad;--dim:#8a9096;
   --fail:#ff7d63;--amber:#f0b94a;--amber-edge:#c08a25;--pass:#7bd389;--note:#9db8e8;
   /* round-1 names kept so older scene files still resolve */
   --corn:var(--amber);--tortilla:#d8c6a4;--petra:#b5432b;
-  --sans:"Thmanyah Sans",sans-serif;--serif:"Thmanyah Serif Display",serif}
+  --sans:"NJ Sans",sans-serif;--serif:"NJ Serif Display",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
 #root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--sans)}

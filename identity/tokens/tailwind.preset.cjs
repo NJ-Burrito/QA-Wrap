@@ -45,9 +45,9 @@ module.exports = {
         paper: { 0: c('n-0'), 25: c('n-25'), 50: c('n-50'), 100: c('n-100'), 200: c('n-200'), 300: c('n-300'), 500: c('n-500'), 600: c('n-600'), 700: c('n-700'), 900: c('n-900') },
       },
       fontFamily: {
-        display: ["Thmanyah Serif Display", 'sans-serif'],
-        sans: ["Thmanyah Sans", 'sans-serif'],
-        mono: ["Thmanyah Sans", 'monospace'],
+        display: ["NJ Serif Display", 'sans-serif'],
+        sans: ["NJ Sans", 'sans-serif'],
+        mono: ["NJ Sans", 'monospace'],
       },
       borderRadius: {"sm":"4px","md":"8px","lg":"12px","xl":"16px","pill":"999px"},
       transitionTimingFunction: {

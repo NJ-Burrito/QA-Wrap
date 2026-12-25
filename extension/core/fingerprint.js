@@ -4,7 +4,7 @@ const STOP = new Set('after when that this with from have been were will there t
 
 /** Arabic spelling variants folded together: alef forms, yaa/alef-maqsura, taa marbuta/haa; marks and tatweel dropped. */
 export function normaliseArabic(s) {
-  // \u escapes: no Arabic-script literals outside the Thmanyah cmap (test-glyphs)
+  // \u escapes: no Arabic-script literals outside the NJ-Font cmap (test-glyphs)
   return String(s).normalize('NFKC')
     .replace(/[\u064B-\u0670\u0640]/g, '')
     .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')

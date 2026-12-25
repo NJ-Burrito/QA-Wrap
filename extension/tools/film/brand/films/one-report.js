@@ -2,7 +2,7 @@
 (() => {
 const K = QAK(), { add, MX, mx, SG, AR, iso, N, to, fr, set, out, pop, fadeIn, move, cam, type } = K;
 const S = (id) => K.scr(id), L = K.LANG, f = K.fg;
-// a drawn arrow (Thmanyah has no arrow glyph, so a text arrow would fall back to another face); points along reading order
+// a drawn arrow; points along reading order
 const ARROW = `<svg viewBox="0 0 24 24" class="ic dim" style="width:26px;height:26px;vertical-align:-6px;${AR ? "transform:scaleX(-1)" : ""}"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 K.light([560, 520], [1380, 560]);
 // 9:16: card beats close (0.95), wide beats at the commercial's ~0.62-0.75
@@ -49,15 +49,15 @@ out([copyB, toast], 9.2, 0.3);
 const R = { x: 260, y: 250, w: 1400, h: 600 }, S3 = S("b3");
 to(ticket, { scale: 0.92, opacity: 0, duration: 0.4, ease: "power2.in" }, 9.5);
 const rep = K.card({ ...R, html: `
- <div class="abs" style="${K.start(48)}top:28px;font:700 30px/38px 'Thmanyah Sans';color:#f1efea;direction:ltr">${S2[2]}</div>
+ <div class="abs" style="${K.start(48)}top:28px;font:700 30px/38px 'NJ Sans';color:#f1efea;direction:ltr">${S2[2]}</div>
  <div class="abs" style="left:0;right:0;top:146px;height:1px;background:#343a41"></div>` });
 fr(rep, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.inOut" }, 9.6);
 const tabs = K.row({ x: 48, y: 84, p: rep, gap: 10, items: N.tabs[L].map((t, i) => ({ text: t, show: true, cls: i === 0 ? "" : "", style: i === 0 ? "background:#2f343a;color:#f1efea;border-color:#7bd389;box-shadow:inset 0 -3px 0 #7bd389" : "background:transparent;border-color:transparent;color:#8a9096" })) });
 void tabs;
 const panel = add(`<div class="abs" style="inset-inline-start:48px;top:176px;width:1304px;height:390px;border-radius:16px;background:linear-gradient(#2f343a,#2a2e33);border:1px solid #3f454c;box-shadow:0 24px 50px rgba(0,0,0,.4);opacity:0"></div>`, rep);
-add(`<div class="abs" style="inset-inline-start:40px;top:30px;font:900 30px/38px 'Thmanyah Sans';color:#f1efea">${S3[0]}</div>`, panel);
+add(`<div class="abs" style="inset-inline-start:40px;top:30px;font:900 30px/38px 'NJ Sans';color:#f1efea">${S3[0]}</div>`, panel);
 const cell = (x, tone, head, body) => add(`<div class="abs" style="inset-inline-start:${x}px;top:110px;width:500px;height:230px;border-radius:14px;border:2px solid ${tone};background:#24282c;opacity:0">
-  <div class="lbl" style="position:absolute;inset-inline-start:28px;top:26px;color:${tone};font:900 24px/30px 'Thmanyah Sans';letter-spacing:.08em;text-transform:uppercase">${head}</div>
+  <div class="lbl" style="position:absolute;inset-inline-start:28px;top:26px;color:${tone};font:900 24px/30px 'NJ Sans';letter-spacing:.08em;text-transform:uppercase">${head}</div>
   <div class="lbl" style="position:absolute;inset-inline-start:28px;top:96px;font-size:28px;white-space:normal;width:440px">${body}</div></div>`, panel);
 const youDid = cell(40, "#f0b94a", S3[1], iso(N.steps[L][3]));
 const happened = cell(764, "#ff7d63", S3[3], `<bdi dir="ltr">${N.happened}</bdi>`);
@@ -70,7 +70,7 @@ fr(happened, { opacity: 0, x: SG(-80) }, { opacity: 1, x: 0, duration: 0.45, eas
 const S4 = S("b4");
 to(rep, { scale: 0.9, opacity: 0, duration: 0.35, ease: "power2.in" }, 15.0);
 const docHTML = (title, rowsW) => `<div class="abs" style="left:0;right:0;top:0;height:76px;border-radius:18px 18px 0 0;background:#30353b;border-bottom:1px solid #444a51"></div>
- <div class="abs" style="inset-inline-start:36px;top:20px;font:900 30px/36px 'Thmanyah Sans';color:#f1efea">${title}</div>
+ <div class="abs" style="inset-inline-start:36px;top:20px;font:900 30px/36px 'NJ Sans';color:#f1efea">${title}</div>
  ${rowsW.map((w, i) => `<div class="bar" style="inset-inline-start:36px;top:${120 + i * 52}px;width:${w}px;height:16px;background:#4b4f55"></div>`).join("")}`;
 const d1 = K.card({ x: 330, y: 230, w: 600, h: 500, html: docHTML(S4[0], [420, 500, 360, 470, 300, 440]) });
 const d2 = K.card({ x: 990, y: 230, w: 600, h: 500, html: docHTML(S4[1], [460, 380, 500, 0, 340, 0]) });
@@ -130,10 +130,10 @@ to([ring[0].el, chkJ], { opacity: 0, scale: 1.3, duration: 0.25, ease: "power2.i
 
 const SHx = { x: 460, y: 236, w: 1000, h: 620 };
 const sheet = K.card({ ...SHx, html: `
- <div class="abs" style="inset-inline-start:48px;top:34px;font:900 32px/40px 'Thmanyah Sans';color:#f1efea">${S6[0]}</div>
+ <div class="abs" style="inset-inline-start:48px;top:34px;font:900 32px/40px 'NJ Sans';color:#f1efea">${S6[0]}</div>
  <div class="abs" style="left:0;right:0;top:100px;height:1px;background:#343a41"></div>
- <div class="lbl dim" style="position:absolute;inset-inline-start:48px;top:124px;font:900 24px/30px 'Thmanyah Sans';letter-spacing:.08em;text-transform:uppercase">${N.sent[L]}</div>
- <div class="lbl dim" style="position:absolute;inset-inline-start:48px;top:362px;font:900 24px/30px 'Thmanyah Sans';letter-spacing:.08em;text-transform:uppercase">${N.never[L]}</div>` });
+ <div class="lbl dim" style="position:absolute;inset-inline-start:48px;top:124px;font:900 24px/30px 'NJ Sans';letter-spacing:.08em;text-transform:uppercase">${N.sent[L]}</div>
+ <div class="lbl dim" style="position:absolute;inset-inline-start:48px;top:362px;font:900 24px/30px 'NJ Sans';letter-spacing:.08em;text-transform:uppercase">${N.never[L]}</div>` });
 fr(sheet, { opacity: 0, scale: 0.15, x: SG(ring[0].x - 960), y: ring[0].y - 546 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 26.95);
 const srow = (t, y, ok) => { const r = add(`<div class="abs" style="inset-inline-start:48px;top:${y}px;display:flex;align-items:center;gap:20px;opacity:0"><div style="width:42px;height:42px">${ok ? K.CHECK : K.CROSS}</div><div class="lbl" style="font-size:28px;${ok ? "" : "color:#ffb3a3"}">${iso(t)}</div></div>`, sheet); return r; };
 const sentR = N.sentRows[L].map((t, i) => srow(t, 164 + i * 60, true));

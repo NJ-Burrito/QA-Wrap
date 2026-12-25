@@ -16,7 +16,7 @@ t('SBOM is CycloneDX with axe and every devDependency marked excluded', () => {
   assert.ok(axe.version && /^[0-9a-f]{64}$/.test(axe.hashes[0].content) && axe.scope === 'required');
   const dev = s.components.filter((c) => c.scope === 'excluded').map((c) => c.name).sort();
   assert.deepEqual(dev, Object.keys(pkg.devDependencies).sort());
-  assert.ok(s.components.some((c) => /Thmanyah/i.test(c.name)));
+  assert.ok(s.components.some((c) => /^font family NJ /.test(c.name)));
 });
 
 t('store-status builds the fetchStatus url and names missing credentials', () => {

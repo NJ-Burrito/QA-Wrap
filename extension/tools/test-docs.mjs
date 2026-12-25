@@ -85,9 +85,9 @@ function unzip(bytes) {
   const core = dec.decode(x.entries['docProps/core.xml']);
   check('xlsx: creator is the product', core.includes('<dc:creator>QA Wrap</dc:creator>'));
   // The round-2 decision (research/56:194) supersedes decision 135: an XLSX
-  // names Thmanyah rather than embedding it, because a spreadsheet's style
+  // names NJ-Font rather than embedding it, because a spreadsheet's style
   // part has no slot for font bytes at all — Excel substitutes elsewhere.
-  check('xlsx: names Thmanyah Sans, not Segoe UI; no Cairo', dec.decode(x.entries['xl/styles.xml']).includes('<name val="Thmanyah Sans"/>')
+  check('xlsx: names NJ Sans, not Segoe UI; no Cairo', dec.decode(x.entries['xl/styles.xml']).includes('<name val="NJ Sans"/>')
     && !/Cairo/.test(dec.decode(x.entries['xl/styles.xml']))
     && !/Segoe UI/.test(dec.decode(x.entries['xl/styles.xml'])));
   check('xlsx: booleans', dec.decode(x.entries['xl/worksheets/sheet2.xml']).includes('t="b"'));
@@ -454,9 +454,9 @@ const captures = { c1: { dataUrl: 'data:image/png;base64,AAAA' } };
   const run = spawnSync(process.execPath, [fileURLToPath(new URL('../../identity/tools/product-lockup.mjs', import.meta.url))], { env: { ...process.env, QAW_FONT_DIR: empty }, encoding: 'utf8' });
   fsx.rmSync(empty, { recursive: true, force: true });
   const err = run.stderr || '';
-  check('product-lockup.mjs with no faces exits non-zero with one named error (face, folders searched, NOTICE licence)', run.status !== 0 && /cannot find thmanyah/i.test(err) && err.includes(empty) && err.includes('extension/NOTICE') && !/ENOENT/.test(err), err.split('\n').find((l) => /Error/.test(l)) || err.slice(0, 120));
+  check('product-lockup.mjs with no faces exits non-zero with one named error (face, folders searched, NOTICE licence)', run.status !== 0 && /cannot find njserifdisplay/i.test(err) && err.includes(empty) && err.includes('extension/NOTICE') && !/ENOENT/.test(err), err.split('\n').find((l) => /Error/.test(l)) || err.slice(0, 120));
   const brand = fsx.readFileSync(new URL('../../identity/BRAND.md', import.meta.url), 'utf8');
-  check('BRAND.md documents where the lockup faces come from (QAW_FONT_DIR, work/fonts-staged, NOTICE)', brand.includes('Where the faces come from') && brand.includes('QAW_FONT_DIR') && brand.includes('work/fonts-staged') && brand.includes('extension/NOTICE'), '');
+  check('BRAND.md documents where the lockup faces come from (QAW_FONT_DIR, identity/fonts, NOTICE)', brand.includes('Where the faces come from') && brand.includes('QAW_FONT_DIR') && brand.includes('identity/fonts') && brand.includes('extension/NOTICE'), '');
 }
 
 console.log(`test-docs: ${pass} passed, ${fail} failed`);

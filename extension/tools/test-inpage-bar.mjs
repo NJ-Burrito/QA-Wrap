@@ -183,10 +183,10 @@ test('bar.js and ui/icons.js are injected into the top frame only, and never dec
 });
 
 test('the face reaches the page as bytes under a private name, never as a file or an @font-face', () => {
-  assert.match(HOST, /const FAMILY = 'QAW Thmanyah Sans';/);
+  assert.match(HOST, /const FAMILY = 'QAW NJ Sans';/);
   assert.match(HOST, /new FontFace\(FAMILY, Uint8Array\.from\(atob\(b64\)/);
   assert.match(HOST, /document\.fonts\.add\(face\)/);
-  assert.match(CSS, /"QAW Thmanyah Sans", system-ui/);
+  assert.match(CSS, /"QAW NJ Sans", system-ui/);
   const code = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(code, /@font-face|@import|url\(/, 'overlay.css is web-accessible to every page; no face or file may be named in it');
   assert.match(WORKER, /own\('ui\/fonts\.css'\)/, 'the worker no longer reads the face at call time');

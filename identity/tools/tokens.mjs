@@ -96,7 +96,7 @@ ${block('dark', '    ')}
   }
 }
 
-/* ── type scale — Thmanyah, one weight/tracking/leading triple per step
+/* ── type scale — NJ-Font, one weight/tracking/leading triple per step
    (F23, F24); sizes are rem so the layout scales with the user's text-size
    setting (F25). ── */
 :root {

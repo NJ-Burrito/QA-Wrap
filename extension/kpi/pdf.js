@@ -4,7 +4,7 @@
  * Export the dashboard as a PDF with the profile fine print (R4, R3).
  *
  * The PDF is the browser's own print-to-PDF of this page under kpi.css `@media print`: the words stay real text (selectable,
- * searchable), the charts stay vector SVG, Thmanyah is the page's own font and the page direction is the UI language's, so
+ * searchable), the charts stay vector SVG, NJ-Font is the page's own font and the page direction is the UI language's, so
  * Arabic is joined and right to left. Nothing is rasterised and nothing is uploaded.
  */
 

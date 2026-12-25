@@ -85,7 +85,7 @@ const boardWide = ({ title, caption, image, width, top }) => `${head}
   html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:var(--surface-sunken);color:var(--text);font:20px/1.5 var(--font)}
   .top{display:flex;align-items:center;gap:18px;padding:48px 84px 0}
   .top img{height:50px}
-  h1{margin:30px 84px 10px;font:800 44px/1.12 var(--display);letter-spacing:-0.5px;max-width:1400px}
+  h1{margin:30px 84px 10px;font:700 44px/1.12 var(--display);letter-spacing:-0.5px;max-width:1400px}
   p{margin:0 84px;color:var(--text-muted);max-width:1180px;font-size:22px}
   .stage{position:absolute;left:0;right:0;bottom:0;top:${top || 272}px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
   .shot{width:${width}px;${chrome_}}
@@ -110,7 +110,7 @@ const boardSide = ({ title, caption, image, width, height }) => `${head}
   .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr ${Math.round(width * 1.9)}px;align-items:center}
   .words{padding:0 60px 0 96px}
   .words img{height:50px;display:block;margin-bottom:44px}
-  h1{margin:0 0 20px;font:800 52px/1.1 var(--display);letter-spacing:-0.6px}
+  h1{margin:0 0 20px;font:700 52px/1.1 var(--display);letter-spacing:-0.6px}
   p{margin:0;color:var(--text-muted);font-size:24px;max-width:640px}
   .stage{display:flex;justify-content:center;align-items:center;height:100%}
   .shot{width:${width}px;height:${height}px;${chrome_}}

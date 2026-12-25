@@ -73,7 +73,7 @@ function unzip(buf) {
   }
   return files;
 }
-test('docx: valid parts, Arabic paragraph is bidi + rtl, real numbering, Thmanyah only', () => {
+test('docx: valid parts, Arabic paragraph is bidi + rtl, real numbering, NJ-Font only', () => {
   const f = unzip(Buffer.from(notesDocx(AR, noteRows(sess, events))));
   for (const n of ['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/numbering.xml', 'word/styles.xml', 'word/_rels/document.xml.rels']) assert.ok(f[n], n);
   const doc = f['word/document.xml'];
@@ -83,8 +83,8 @@ test('docx: valid parts, Arabic paragraph is bidi + rtl, real numbering, Thmanya
   assert.match(f['word/numbering.xml'], /<w:numFmt w:val="decimal"\/>/);
   assert.ok(doc.includes(AR));
   const all = Object.values(f).join('');
-  assert.ok(all.includes('Thmanyah Sans') && !/cairo/i.test(all));
-  assert.ok([...all.matchAll(/w:ascii="([^"]+)"/g)].every((m) => m[1] === 'Thmanyah Sans'));
+  assert.ok(all.includes('NJ Sans') && !/cairo/i.test(all));
+  assert.ok([...all.matchAll(/w:ascii="([^"]+)"/g)].every((m) => m[1] === 'NJ Sans'));
 });
 
 test('Save sheet wiring: Notes checkbox in Evidence, strings in EN and AR', () => {

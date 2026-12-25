@@ -69,7 +69,7 @@ instead. See §10.
 | Mark, animated | `logo/mark-motion.svg`, `logo/mark-motion-dark.svg` → `extension/brand/` | the two states in §4, and nothing else. Never on a cover or a store tile |
 | Mark, heavy | `icons/app-icon-small.svg` | 16–24 px only: a heavier stroke, because a hairline disappears there |
 | Product wordmark | `logo/qa-wrap-wordmark.svg` (host-led), `-light.svg`, `-dark.svg` | a document title, a store header |
-| Lockup, horizontal (drawn as outlines: "QA Wrap" in Thmanyah Serif Display Black, the by-line in Thmanyah Sans Medium; D-1010-43) | `logo/qa-wrap-lockup.svg` (host-led) → `extension/brand/lockup.svg`; `-light.svg`, `-dark.svg` | headers, promo tiles, document covers |
+| Lockup, horizontal (drawn as outlines: "QA Wrap" in NJ Serif Display Black, the by-line in NJ Sans Medium; D-1010-43) | `logo/qa-wrap-lockup.svg` (host-led) → `extension/brand/lockup.svg`; `-light.svg`, `-dark.svg` | headers, promo tiles, document covers |
 | Lockup, stacked | `logo/qa-wrap-lockup-stacked.svg` (host-led), `-light.svg`, `-dark.svg` | square spaces |
 | App icon | `icons/favicon.svg`, `icons/app-icon.svg` → `extension/icons/icon*.png` | the browser and the store |
 | Construction | `logo/construction.svg` | the grid, the radii, the angles, for anyone redrawing it |
@@ -180,23 +180,20 @@ a blue grey.
 
 ## 6. Type
 
-**Thmanyah, only** (Nader, 18 and 27 Sept 2026; Cairo is banned). Thmanyah Sans
-400/500/700 and Thmanyah Serif Display 400, carried as base64 in
-`extension/ui/fonts.css` — the licence forbids a loose font file, so nothing ships
+**NJ-Font, only** (Cairo is banned). NJ Sans 200-900 and NJ Serif Display
+400-700, carried as base64 in `extension/ui/fonts.css`; nothing loose ships
 under `extension/ui/fonts/`. Arabic and English are both first-class: the same
 face, the same weights, RTL when the text is Arabic. Headings 700, body 400–500,
 labels 500, the report title in Serif Display. Never Inter, never a system stack
 as the first choice.
 
 **Where the faces come from (for regenerating the lockup).** The wordmark and
-lockup SVGs are outlines drawn by `identity/tools/product-lockup.mjs` from two
-licensed OTF files, `thmanyahserifdisplay-Black.otf` and `thmanyahsans-Medium.otf`.
-They are not in git (`work/*` is ignored, and the licence in `extension/NOTICE`
-forbids redistributing a loose font file). The tool looks, in order, in
-`work/fonts-staged`; setting
-`QAW_FONT_DIR` makes that one folder the only place it looks. If a face is missing it
-stops with one error that names every folder it searched and the NOTICE licence,
-and writes nothing. Get the files from your licensed copy, never from a download site.
+lockup SVGs are outlines drawn by `identity/tools/product-lockup.mjs` from
+`identity/fonts/NJSerifDisplay-Bold.ttf` and `identity/fonts/NJSans-Medium.ttf`
+(SIL Open Font License 1.1, see `extension/NOTICE`). Setting
+`QAW_FONT_DIR` makes that one folder the only place the tool looks. If a face is
+missing it stops with one error that names every folder it searched and the
+NOTICE licence, and writes nothing.
 
 ## 6a. Shape, depth and light
 

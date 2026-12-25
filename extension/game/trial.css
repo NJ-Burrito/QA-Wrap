@@ -1,6 +1,6 @@
 /* Bug Hunt hard trials (lane T2): stage card, check-your-tools screen, run HUD, death cover, clear dialog, tells.
    Design: work/sdlc/design/DESIGN-bug-hunt-hard.md (approved by the Lead, 2026-10-12; "last 3 deaths" aid removed).
-   Loaded by trial-ui.js after game.css, so it reuses the game's tokens. Thmanyah only (no new family). Logical properties only.
+   Loaded by trial-ui.js after game.css, so it reuses the game's tokens. NJ-Font only (no new family). Logical properties only.
    Rules kept here: nothing flashes (no element changes state more than once per 0.6 s), neutral ink for a death (no red, no shake),
    Calm and reduced motion keep every timing but run no CSS animation or transition, the two top corners (300 x 96) stay empty in a run. */
 

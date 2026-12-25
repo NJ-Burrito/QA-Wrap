@@ -291,16 +291,16 @@ Run from source: `chrome://extensions` > Developer mode > **Load unpacked** > pi
 - ✉️ **Contact:** naderalzghoulbusiness@gmail.com
 
 - 💼 [Portfolio](https://nj-burrito.github.io/): Nader's work and projects, with the contact section
-- 📦 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): skills for Claude Code
+- 📦 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/): a working method in 63 skills
 - 🪪 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/): your profile as a page
 - 📄 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/): evidence in, one document in two languages
-- ⚡ [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Claude Code
+- ⚡ [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/): an on-screen whip for Windows
 - 🧹 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/): free Windows RAM cleaner
 - 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/): keeps Windows desktop icons where you put them, even after File Explorer restarts
 - 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/): a light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet that only pretends
-- 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/): webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings
+- 🎩 [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/): webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings
 - 🔤 [NJ-Font](https://nj-burrito.github.io/NJ-Font/): four free font families for Arabic and Latin, built from open fonts
-- 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): [source on GitHub](https://github.com/NJ-Burrito/Story-Wrap)
+- 🎞️ [Story-Wrap](https://nj-burrito.github.io/story-wrap/): Arabic animated story reels, [source on GitHub](https://github.com/NJ-Burrito/Story-Wrap)
 - 🐙 [GitHub](https://github.com/NJ-Burrito): the source and all the open repositories
 - 🔗 [LinkedIn](https://www.linkedin.com/in/nader-alzghoul): Nader's profile
 

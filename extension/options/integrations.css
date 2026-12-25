@@ -83,8 +83,8 @@ mark { background: var(--accent-soft); color: var(--accent-ink); border-radius: 
 #vault-box .text-field { max-width: 24rem; }
 .setting-row { margin-block: var(--sp-3); }
 
-/* Thmanyah only: this page has no monospace face, and nothing on it is under 12 px */
-:root { --mono: "Thmanyah Sans", system-ui, sans-serif; }
+/* NJ-Font only: this page has no monospace face, and nothing on it is under 12 px */
+:root { --mono: "NJ Sans", system-ui, sans-serif; }
 .sound-voice { font-size: var(--t-small); letter-spacing: 0; }
 /* no tracking on Arabic: letter-spacing breaks the joins */
 :lang(ar) *, [dir='rtl'] * { letter-spacing: 0 !important; }

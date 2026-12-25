@@ -161,7 +161,7 @@ Nothing here is blocked on code. Each names the person and the choice.
   under *Where files go*.
 - The films moved out of Settings onto their own page, and the popup footer's
   Timeline link opens the timeline instead of printing instructions.
-- Exported HTML documents embed Thmanyah and make no network request at all.
+- Exported HTML documents embed NJ-Font and make no network request at all.
 - The NJ-Burrito name is gone from everything a tester reads.
 
 ---

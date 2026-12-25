@@ -5,13 +5,13 @@
  *
  * The .docx is a hand-made package (zipStored from core/xlsx.js, no dependency). Arabic: a paragraph that contains
  * Arabic is `bidi` and its runs `rtl`. The numbers are Word's own numbering (numbering.xml), not typed text, because a
- * typed "1." in a right-to-left paragraph displays as ".1". Thmanyah is the only face named; it is not embedded, so a
+ * typed "1." in a right-to-left paragraph displays as ".1". NJ-Font is the only face named; it is not embedded, so a
  * machine without it shows Word's fallback.
  */
 import { sessionNotes, clean } from './notes-build.js';
 import { zipStored } from '../core/xlsx.js';
 
-const FONT = 'Thmanyah Sans';
+const FONT = 'NJ Sans';
 const AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
 // XML 1.0 forbids control characters; the text is also escaped.
 const xml = (s) => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); // glyph-ok: XML control-char strip

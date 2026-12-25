@@ -64,7 +64,7 @@ console.log('\nstore-facing documents');
     // D-1010-44 (r3-14-1): the deliverables folder and the brand SVGs are redistributed too. Ban-assertion tests live in tools/, outside this list.
     ...walk(path.join(REPO_ROOT, 'deliverables')),
     ...fs.readdirSync(path.join(EXT, 'brand')).filter((n) => /\.svg$/.test(n)).map((n) => path.join(EXT, 'brand', n)),
-  ].filter((f) => f !== fileURLToPath(import.meta.url) && !/thmanyah\.css$/.test(f));
+  ].filter((f) => f !== fileURLToPath(import.meta.url));
   const banned = /cairo|fonts\.googleapis|fonts\.gstatic/i;
   // D-1010-75: the generated identity/dist board is redistributed too, and a PDF names its fonts in binary (latin1 keeps the bytes).
   const distTree = path.join(REPO_ROOT, 'identity', 'dist');
@@ -74,18 +74,18 @@ console.log('\nstore-facing documents');
   const hits = [...new Set(docs.concat(distDocs))].filter((f) => banned.test(fs.readFileSync(f, 'utf8')))
     .concat(pdfs.filter((f) => banned.test(fs.readFileSync(f, 'latin1')))).map((f) => path.relative(REPO_ROOT, f));
   check(!hits.length, 'no shipped doc, store file, site page, identity/dist file or deliverables PDF names the banned typeface or a Google font host', hits.join(', '));
-  // D-1010-76: a Thmanyah face a brand/*.svg header names has to be in NOTICE, and an outline-only SVG has to be called outlines there.
+  // D-1010-76: a NJ-Font face a brand/*.svg header names has to be in NOTICE, and an outline-only SVG has to be called outlines there.
   {
     const noticeLc = fs.readFileSync(path.join(EXT, 'NOTICE'), 'utf8').toLowerCase();
-    const faceRe = /thmanyah\s+(sans|serif display)(?:\s+(regular|medium|bold|black|\d{3}))?/gi;
+    const faceRe = /nj\s+(sans|serif display)(?:\s+(regular|medium|bold|black|\d{3}))?/gi;
     const missingFaces = [];
     let outlines = false;
     for (const n of fs.readdirSync(path.join(EXT, 'brand')).filter((x) => /\.svg$/.test(x))) {
       const head = fs.readFileSync(path.join(EXT, 'brand', n), 'utf8').split('-->')[0];
-      if (/thmanyah[^]*outlines/i.test(head)) outlines = true;
+      if (/nj (sans|serif)[^]*outlines/i.test(head)) outlines = true;
       for (const mm of head.matchAll(faceRe)) { const face = mm[0].replace(/\s+/g, ' ').toLowerCase(); if (!noticeLc.replace(/\s+/g, ' ').includes(face)) missingFaces.push(`${n}: ${mm[0]}`); }
     }
-    check(!missingFaces.length && (!outlines || (/serif display black/.test(noticeLc) && /outlines/.test(noticeLc))), 'NOTICE names every Thmanyah face the brand SVGs name, and the outline-only Black face', missingFaces.join(', ') || (outlines ? '' : 'no brand SVG names Thmanyah as outlines'));
+    check(!missingFaces.length && (!outlines || (/serif display converted/.test(noticeLc.replace(/\s+/g, ' ')) && /outlines/.test(noticeLc))), 'NOTICE names every NJ-Font face the brand SVGs name, and the outlined wordmark', missingFaces.join(', ') || (outlines ? '' : 'no brand SVG names NJ-Font as outlines'));
   }
   const integ = fs.readFileSync(path.join(EXT, 'options', 'integrations.js'), 'utf8');
   const ids = [...integ.matchAll(/\{ id: '(\w+)', provider:/g)].map((x) => x[1]);
@@ -374,8 +374,8 @@ check(names.some((n) => /^CHANGELOG\.md$/.test(n)), 'CHANGELOG.md ships');
 /* D-1010-77: a literal NUL byte in a shipped text file broke previewOf silently (a regex made of a NUL), and nothing else looks for one. */
 const nulFiles = names.filter((n) => /\.(js|mjs|css|html|json|md|svg|txt)$|^(NOTICE|LICENSE)$/.test(n) && zip.entries.get(n).data().includes(0));
 check(!nulFiles.length, 'no shipped text file contains a NUL byte', nulFiles.join(', '));
-/* D-1010-120: the source scan above reads the tree; this reads what actually ships (a stale package once carried Cairo and passed). thmanyah.css is exempt, as in the source scan. */
-const bannedInZip = names.filter((n) => /\.(css|js|mjs|html|json|svg|md|txt)$/.test(n) && !/thmanyah\.css$/.test(n) && /cairo|fonts\.googleapis|fonts\.gstatic/i.test(zip.entries.get(n).data().toString('utf8')));
+/* D-1010-120: the source scan above reads the tree; this reads what actually ships (a stale package once carried Cairo and passed). */
+const bannedInZip = names.filter((n) => /\.(css|js|mjs|html|json|svg|md|txt)$/.test(n) && /cairo|fonts\.googleapis|fonts\.gstatic/i.test(zip.entries.get(n).data().toString('utf8')));
 check(!bannedInZip.length, 'no text entry in the zip names the banned typeface or a Google font host', bannedInZip.join(', '));
 
 /*
@@ -468,19 +468,12 @@ check(!remoteCss.length, 'no remote stylesheets in extension pages', remoteCss.j
  * fonts (Lilita One, Nunito Sans, DM Mono) that appeared nowhere in the
  * source. Wrong in both directions at once.
  *
- * 2026-09-21 (research/138, Stage 1 + 2): the UI face moved to Thmanyah, whose
- * licence forbids the font ever leaving the machine as a *file* — so Stage 1
- * bakes it into `ui/fonts.css` as base64, and nothing under `ui/fonts/` should
- * exist as a loose font file any more.
- *
- * 2026-09-27 (research/56:167-168,194, the round-2 decision that supersedes
- * decision 135): exported documents embed Thmanyah too, rather than falling
- * back to a system stack — `core/docshell.js`'s HTML shell and `core/flow.js`'s
- * SVG both carry the same base64 cuts `ui/fonts.css` already has, as a `data:`
- * URI, which is the font travelling inside a document rather than shipping as
- * a file. Only `core/xlsx.js` cannot follow: an `.xlsx` style part has no slot
- * for embedded bytes, so it names Thmanyah Sans instead of carrying it. Either
- * way, Cairo may never appear in anything the package generates.
+ * The UI face is NJ-Font (SIL OFL 1.1). It is baked into `ui/fonts.css` as
+ * base64 so exported documents (`core/docshell.js`'s HTML shell and
+ * `core/flow.js`'s SVG) carry it inside them; nothing under `ui/fonts/` ships
+ * as a loose font file, and the licence text ships as `ui/OFL-NJ-Font.txt`.
+ * `core/xlsx.js` cannot embed, so it names NJ Sans. Cairo may never appear in
+ * anything the package generates.
  */
 console.log('\nlicensing');
 const notice = text('NOTICE');
@@ -495,8 +488,9 @@ check(notice.length > 0, 'NOTICE ships');
 
 const looseFonts = names.filter((n) => /^ui\/fonts\/.+\.(ttf|otf|woff2?)$/i.test(n));
 check(!looseFonts.length,
-  'no loose font file ships under ui/fonts/ (Thmanyah’s licence forbids the file leaving the machine; fonts.css carries it as base64)',
+  'no loose font file ships under ui/fonts/ (fonts.css carries the faces as base64)',
   looseFonts.join(', '));
+check(names.includes('ui/OFL-NJ-Font.txt'), 'the font licence ships beside the embedded faces (ui/OFL-NJ-Font.txt)');
 
 /*
  * A vendored file with no NOTICE entry is an undeclared dependency, and for

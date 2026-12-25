@@ -1,6 +1,6 @@
 /* QA Wrap — local-first QA toolkit in the ISTQB shape. */
 /**
- * T-024: every glyph the markup and video editors burn into evidence is set in Thmanyah, and the editor waits
+ * T-024: every glyph the markup and video editors burn into evidence is set in NJ-Font, and the editor waits
  * for the face once before first paint. Node-only: a recording canvas context catches each `ctx.font` the
  * shared drawing engine sets; the real `document.fonts.check` in Chrome is measured by tools/self-a11y.mjs.
  *
@@ -25,9 +25,9 @@ function recordingCtx() {
   return { ctx, fonts };
 }
 
-console.log('canvas text — Thmanyah first, never a system face');
+console.log('canvas text — NJ-Font first, never a system face');
 
-await test('the typed label, the question mark and the exclamation mark set Thmanyah first', () => {
+await test('the typed label, the question mark and the exclamation mark set NJ-Font first', () => {
   for (const s of [
     { tool: 'text', text: 'عنوان الخطأ / Error', colour: '#B5432B', fontSize: 22, x: 10, y: 30, w: 0, h: 0 },
     { tool: 'question', colour: '#B5432B', fontSize: 22, x: 40, y: 40, w: 60, h: 60 },
@@ -37,13 +37,13 @@ await test('the typed label, the question mark and the exclamation mark set Thma
     const { ctx, fonts } = recordingCtx();
     Shapes.drawShape(ctx, s, {});
     assert.ok(fonts.length > 0, `${s.tool} set no font at all, so the test saw nothing`);
-    for (const f of fonts) assert.match(f, /\d+px "Thmanyah Sans"/, `${s.tool} was drawn in "${f}"`);
+    for (const f of fonts) assert.match(f, /\d+px "NJ Sans"/, `${s.tool} was drawn in "${f}"`);
   }
 });
 
 await test('ensureCanvasFont loads the weights and resolves true once the face checks out', async () => {
   const loaded = [];
-  globalThis.document = { fonts: { load: async (spec) => { loaded.push(spec); }, check: (spec) => /Thmanyah Sans/.test(spec) } };
+  globalThis.document = { fonts: { load: async (spec) => { loaded.push(spec); }, check: (spec) => /NJ Sans/.test(spec) } };
   try {
     assert.equal(await Shapes.ensureCanvasFont(), true);
     assert.ok(loaded.some((s) => s.startsWith('700 ')), 'the bold weight was never requested');

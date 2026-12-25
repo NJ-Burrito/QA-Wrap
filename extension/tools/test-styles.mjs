@@ -453,8 +453,8 @@ test('nothing dims a container of text below 0.85', () => {
 });
 
 let fontScan = () => [];
-test('every font-family resolves to Thmanyah, inherit, or a font token (Cairo is accepted nowhere)', () => {
-  // Cairo is banned (owner decision, research/138, 21 Sept 2026); Thmanyah
+test('every font-family resolves to NJ-Font, inherit, or a font token (Cairo is accepted nowhere)', () => {
+  // Cairo is banned (owner decision, research/138, 21 Sept 2026); NJ-Font
   // Sans/Serif Display replace it everywhere except the frozen film
   // pipeline, which keeps its own stage. A first family of anything else —
   // system-ui, a named system face, a
@@ -469,18 +469,18 @@ test('every font-family resolves to Thmanyah, inherit, or a font token (Cairo is
   /*
    * `Cairo Film` is the frozen film pipeline's own scoped name (out of scope
    * for research/138 Stage 1 — `tools/film/**` stays untouched, still Cairo
-   * until its own stage). Everything else in the live product is Thmanyah
+   * until its own stage). Everything else in the live product is NJ-Font
    * now (research/138, 21 Sept 2026): no more `Cairo Overlay` — the overlay
    * dropped its custom face entirely rather than re-embed it (see
    * `content/ui-host.js`), so there is no private overlay name to exempt.
    */
-  // "QAW Thmanyah Sans" is the in-page overlay's private name for the same
+  // "QAW NJ Sans" is the in-page overlay's private name for the same
   // face (UI rework round 2, S8): registered from bytes by content/ui-host.js,
-  // so a page that uses "Thmanyah Sans" itself is never re-rendered by us.
-  const THMANYAH_LITERAL = /^(['"]?)(?:QAW )?Thmanyah\s+(Sans|Serif Display)\1$/i;
+  // so a page that uses "NJ Sans" itself is never re-rendered by us.
+  const NJ_LITERAL = /^(['"]?)(?:QAW )?NJ\s+(Sans|Serif Display)\1$/i;
   // Decision 5 (research/138): exported documents, film/test tooling and
   // fixtures drop font embedding entirely and use a plain system stack — no
-  // Thmanyah name, no licence exposure, since nothing there is redistributed.
+  // NJ-Font name, no licence exposure, since nothing there is redistributed.
   // (T-024: the system-stack exemption now covers tools/** only. A system face leading a stack in the product is the leak.)
   const CANVAS_REF = /^\$\{CANVAS_FACE\}$/;
   const SYSTEM_FIXTURES = new Set(['tools/inpage-shots.mjs', 'tools/reel-shots.mjs', 'tools/test-frames.mjs', 'tools/test-styles.mjs', 'tools/lib-report.mjs']); // lib-report: the pipeline's own run report page, build tooling
@@ -558,7 +558,7 @@ test('every font-family resolves to Thmanyah, inherit, or a font token (Cairo is
     const first = firstFamily(trimmed);
     if (!first || first === 'inherit') return;
     if (FONT_TOKENS.test(first)) return;
-    if (THMANYAH_LITERAL.test(first)) return;
+    if (NJ_LITERAL.test(first)) return;
     if (CANVAS_REF.test(first)) return;
     // Four scripts paint a stand-in for SOMEONE ELSE'S page (inpage-shots, reel-shots, test-frames) or are this gate's own scratch input; a system face is the point there. Cairo is exempt nowhere.
     if (SYSTEM_FIXTURES.has(rel(file)) && /^['"]?(system-ui|ui-monospace|-apple-system|Segoe UI)/i.test(first)) return;
@@ -596,7 +596,7 @@ test('every font-family resolves to Thmanyah, inherit, or a font token (Cairo is
   assert.deepEqual(
     found,
     [],
-    `first font family is not Thmanyah, inherit or a font token:\n       ${found.join('\n       ')}`
+    `first font family is not NJ-Font, inherit or a font token:\n       ${found.join('\n       ')}`
   );
 });
 
@@ -835,13 +835,13 @@ test('T-024: the font gate fails on a scratch system-ui or monospace first famil
   assert.equal(fontScan([['scratch/b.css', 'p { font: 500 13px/1.4 ui-monospace, Consolas, monospace; }']]).length, 1);
   assert.equal(fontScan([['scratch/c.js', 'ctx.font = `700 ${r}px system-ui, sans-serif`;']]).length, 1);
   assert.equal(fontScan([['scratch/q.js', "ctx.font = '700 16px system-ui, sans-serif';"]]).length, 1, 'a single-quoted canvas font is read too');
-  assert.equal(fontScan([['scratch/d.css', 'p { font: 500 13px/1.4 "QAW Thmanyah Sans", monospace; }']]).length, 0);
+  assert.equal(fontScan([['scratch/d.css', 'p { font: 500 13px/1.4 "QAW NJ Sans", monospace; }']]).length, 0);
   assert.equal(fontScan([['scratch/e.js', 'ctx.font = `700 ${r}px ${CANVAS_FACE}`;']]).length, 0);
 });
 
-test('T-024: canvas text names Thmanyah first and each editor waits for the face once', () => {
+test('T-024: canvas text names NJ-Font first and each editor waits for the face once', () => {
   const shapes = fs.readFileSync(path.join(EXT, 'core', 'shapes.js'), 'utf8');
-  assert.match(shapes, /CANVAS_FACE = '"Thmanyah Sans"/);
+  assert.match(shapes, /CANVAS_FACE = '"NJ Sans"/);
   assert.equal((shapes.match(/\$\{CANVAS_FACE\}/g) || []).length, 3, 'a canvas label is still set in another face');
   assert.doesNotMatch(shapes, /px system-ui/);
   for (const f of ['annotate/annotate.js', 'videoedit/videoedit.js']) {
@@ -903,8 +903,8 @@ test('D-1010-121: no Cairo and no Google font URL under identity/tokens or ident
   const bad = files.filter((f) => /cairo|fonts\.googleapis|fonts\.gstatic/i.test(fs.readFileSync(f, 'utf8'))).map((f) => path.relative(path.join(ID, '..'), f));
   assert.deepEqual(bad, [], 'the identity kit still names Cairo or a Google font URL');
   const json = JSON.parse(fs.readFileSync(path.join(ID, 'tokens', 'tokens.json'), 'utf8'));
-  assert.match(json.type.font, /Thmanyah Sans/);
-  assert.match(json.type.display, /Thmanyah Serif Display/);
+  assert.match(json.type.font, /NJ Sans/);
+  assert.match(json.type.display, /NJ Serif Display/);
 });
 
 test("[lang='ar'] sets every --track-* token to 0 (D-1010-177: tracking breaks Arabic joining)", () => {

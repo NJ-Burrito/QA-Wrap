@@ -68,7 +68,7 @@ try {
 
   /* ── the real island: counters, Record, working -> failure ── */
   const fontsCss = read('ui/fonts.css');
-  const faces = [400, 500].map((w) => fontsCss.match(new RegExp(`'Thmanyah Sans';[^}]*?weight: ${w};[^}]*?base64,([^')]+)`))?.[1] || null);
+  const faces = [fontsCss.match(/'NJ Sans';[^}]*?base64,([^')]+)/)?.[1] || null];
   const OVERLAY_KEYS = /^(overlay\.|popup\.pick\.(head|any|step|element|sensitive)$|popup\.live\.(stop|noLocator|copyAgain)$|options\.sound\.ui\.copy$|options\.actions\.shot\.label$|popup\.note\.add$)/;
   const strings = {};
   for (const k of Object.keys(en)) if (OVERLAY_KEYS.test(k)) strings[k] = en[k];

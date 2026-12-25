@@ -4,8 +4,8 @@
      node tools/product-lockup.mjs
 
    The product is QA Wrap; the brand behind it is QA Wrap. The lockup
-   says both, in that order and at two sizes: "QA Wrap" in Thmanyah Serif Display Black,
-   the by-line (meta.byline) in Thmanyah Sans Medium at a third of the height. The mark
+   says both, in that order and at two sizes: "QA Wrap" in NJ Serif Display Bold,
+   the by-line (meta.byline) in NJ Sans Medium at a third of the height. The mark
    (the burrito) comes from marks.mjs and is inlined, so there is one burrito
    everywhere.
 
@@ -15,7 +15,7 @@
      ../extension/brand/lockup.svg      the horizontal one, copied
 
    Outlines, not text, for the same reason as wordmark.mjs: the file must
-   look the same where Thmanyah is not installed and where remote fonts are
+   look the same where NJ-Font is not installed and where remote fonts are
    blocked.
 
    ── which colours ─────────────────────────────────────────────
@@ -52,20 +52,18 @@ const require = createRequire(import.meta.url);
 const opentype = require('../../extension/node_modules/opentype.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// D-1010-43: Thmanyah only (Cairo is banned). The staged copies in work/fonts-staged (or QAW_FONT_DIR).
-const STAGED = path.join(ROOT, '..', 'work', 'fonts-staged');
-// r10-14-3 (D-245): QAW_FONT_DIR, when set, is the only place searched (a test points it at an empty folder). A missing face is one
-// error naming every place looked and the licence (extension/NOTICE), never a bare ENOENT. The faces are never committed (work/* is ignored).
-const FONT_DIRS = process.env.QAW_FONT_DIR ? [process.env.QAW_FONT_DIR] : [STAGED];
+// The faces are tracked in identity/fonts (SIL OFL). r10-14-3 (D-245): QAW_FONT_DIR, when set, is the only place searched (a test
+// points it at an empty folder). A missing face is one error naming every place looked and the licence, never a bare ENOENT.
+const FONT_DIRS = process.env.QAW_FONT_DIR ? [process.env.QAW_FONT_DIR] : [path.join(ROOT, 'fonts')];
 const face = (file) => {
   const hit = FONT_DIRS.map((d) => path.join(d, file)).find((f) => fs.existsSync(f));
   if (!hit) {
-    throw new Error(`product-lockup: cannot find ${file}. Looked in: ${FONT_DIRS.join(' ; ')}. These are the Thmanyah faces; they are licensed, not open, and are not in git (see the Thmanyah entry in extension/NOTICE and "Where the faces come from" in identity/BRAND.md). Put the OTF in one of those folders, or point QAW_FONT_DIR at a folder that holds it.`);
+    throw new Error(`product-lockup: cannot find ${file}. Looked in: ${FONT_DIRS.join(' ; ')}. These are NJ-Font faces (SIL OFL, see extension/NOTICE and "Where the faces come from" in identity/BRAND.md). Put the TTF in one of those folders, or point QAW_FONT_DIR at a folder that holds it.`);
   }
   return opentype.loadSync(hit);
 };
-const heavy = face('thmanyahserifdisplay-Black.otf');
-const light = face('thmanyahsans-Medium.otf');
+const heavy = face('NJSerifDisplay-Bold.ttf');
+const light = face('NJSans-Medium.ttf');
 
 const out = (rel, data) => {
   const p = path.join(ROOT, rel);
@@ -73,7 +71,7 @@ const out = (rel, data) => {
   fs.writeFileSync(p, data, 'utf8');
   console.log('  ' + rel.padEnd(40) + (data.length / 1024).toFixed(1) + ' KB');
 };
-const CREDIT = (name) => `<!-- QA Wrap identity — ${name}. Thmanyah as outlines, by identity/tools/product-lockup.mjs. © ${new Date().getFullYear()} ${meta.owner}. -->\n`;
+const CREDIT = (name) => `<!-- QA Wrap identity — ${name}. NJ Serif Display and NJ Sans as outlines, by identity/tools/product-lockup.mjs. © ${new Date().getFullYear()} ${meta.owner}. -->\n`;
 
 function outline(font, text, size, letterSpacing = 0) {
   const p = font.getPath(text, 0, 0, size, { kerning: true, letterSpacing });
@@ -179,7 +177,7 @@ const MARK = (v, x, y, s) =>
      are the same as the horizontal lockup above; only the by-line path is left
      out and the wordmark is centred on the mark by its ink box. A change made in `extension/brand/lockup.svg`
      alone is undone by the next run of this file; the shape lives here. */
-  fs.writeFileSync(path.join(ROOT, '../extension/brand/lockup.svg'), `<!-- QA Wrap identity — lockup, horizontal, no by-line (the maker is text from brand/brand.json). Thmanyah as outlines. © ${new Date().getFullYear()} ${meta.owner}. -->
+  fs.writeFileSync(path.join(ROOT, '../extension/brand/lockup.svg'), `<!-- QA Wrap identity — lockup, horizontal, no by-line (the maker is text from brand/brand.json). NJ Serif Display and NJ Sans as outlines. © ${new Date().getFullYear()} ${meta.owner}. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(total)} ${m}" width="${Math.ceil(total)}" height="${m}" role="img" aria-label="QA Wrap">
   ${hostLed.replace(/\.by\{[^}]*\}/, '')}
   ${MARK(VARIANTS[0], 0, 0, m)}
@@ -208,4 +206,4 @@ const MARK = (v, x, y, s) =>
 }
 
 
-console.log('\nQA Wrap wordmark and lockups regenerated as outlines (Thmanyah Serif Display Black + Sans Medium); the burrito came from marks.mjs');
+console.log('\nQA Wrap wordmark and lockups regenerated as outlines (NJ Serif Display Bold + Sans Medium); the burrito came from marks.mjs');

@@ -7,11 +7,11 @@
  * file. So they share a cover that says what this is and where it came from,
  * a contents list, a "how to read it" legend that explains the colours and
  * marks before they appear, and a footer that carries the provenance. The
- * face is Thmanyah, embedded, and the palette is the product's: limestone,
+ * face is NJ-Font, embedded, and the palette is the product's: limestone,
  * basalt, Petra for a failure, guac for a pass, Wadi Rum for blocked.
  * Nothing else carries colour.
  *
- * ── Thmanyah, embedded, and still no network request ────────────────────
+ * ── NJ-Font, embedded, and still no network request ────────────────────
  *
  * This sheet used to open with an `@import` of a font stylesheet from Google's
  * font service. The extension never made that request; the browser that later
@@ -22,17 +22,11 @@
  * host — `tools/test-exporters.mjs` proves it in a real browser, and that
  * does not change with this file.
  *
- * (History: 2026-09-21, decision 135 (`research/56:158`), this sheet dropped
- * an embedded earlier-typeface `@font-face` for the reader's own system stack, because
- * Thmanyah's licence forbade the face leaving the machine as a *file* and
- * every export leaves the machine. 2026-09-27, the round-2 decision at
- * `research/56:167-168,194` supersedes 135: every export — this shell, the
- * SVG diagram in `core/flow.js` — embeds Thmanyah after all, as a base64
- * `data:` URI, which travels inside the document rather than as a file on a
- * disk. Only the XLSX writer, which cannot embed anything, names it instead.
- * `loadDocFonts()` below reads the same base64 cuts `ui/fonts.css` already
- * carries for the product's own UI, so there is exactly one licensed copy of
- * each weight in the whole extension.)
+ * Every export — this shell, the SVG diagram in `core/flow.js` — embeds the face
+ * as a base64 `data:` URI, which travels inside the document. Only the XLSX
+ * writer, which cannot embed anything, names it instead. `loadDocFonts()` below
+ * reads the same faces `ui/fonts.css` already carries for the product's own UI,
+ * so there is exactly one copy of each in the whole extension.
  *
  * `shell()` refuses to build a document if `loadDocFonts()` was never
  * awaited first — see the comment on `fontsCache` below — so a caller that
@@ -46,15 +40,14 @@ import { docLabels } from './doc-labels.js';
 import { MAKER } from './provenance.js';
 
 /**
- * The three cuts an exported document needs: body text and bold emphasis
- * (Sans 400/700), and the cover title and section headings (Serif Display
- * 700) — read out of the one file `tools/build-fonts.mjs` already generates
- * for the product's own UI, so nothing here carries a second embedded copy.
+ * The faces an exported document needs: body text and bold emphasis (NJ Sans),
+ * and the cover title and section headings (NJ Serif Display) — read out of the
+ * one file `tools/build-fonts.mjs` already generates for the product's own UI,
+ * so nothing here carries a second embedded copy.
  */
 const FONT_CUTS = [
-  { family: 'Thmanyah Sans', weight: 400 },
-  { family: 'Thmanyah Sans', weight: 700 },
-  { family: 'Thmanyah Serif Display', weight: 700 },
+  { family: 'NJ Sans', weight: '200 900' },
+  { family: 'NJ Serif Display', weight: '400 700' },
 ];
 
 function pickFontFaces(css) {
@@ -122,14 +115,14 @@ export const SHELL_CSS = `
         --bad:#FF8A6E;--ok:#7ED08A;--warn:#F1BE5C;--corn:#FFD166;--tortilla:#6F5C40}}
   *{box-sizing:border-box}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Thmanyah Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'NJ Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
   main{max-width:960px;margin:0 auto;padding:0 20px 64px}
   .cover{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 28px 22px;margin:28px 0 22px;position:relative;overflow:hidden}
   .cover::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:repeating-linear-gradient(90deg,var(--bad) 0 22px,var(--bg) 22px 30px,var(--ink) 30px 52px,var(--bg) 52px 60px)}
   .cover .lockup{height:34px;margin:6px 0 16px;display:block}
   .cover .lockup svg{height:34px;width:auto}
   .cover .kind{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 6px;font-weight:600}
-  .cover h1{font-family:'Thmanyah Serif Display','Thmanyah Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+  .cover h1{font-family:'NJ Serif Display','NJ Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
   .cover .sub{color:var(--soft);font-size:13.5px;margin:0}
   .cover .verdict{position:absolute;top:26px;right:26px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;border:1.5px solid}
   .verdict.bad{color:var(--bad);border-color:var(--bad)} .verdict.ok{color:var(--ok);border-color:var(--ok)}
@@ -140,7 +133,7 @@ export const SHELL_CSS = `
   .contents{columns:2;column-gap:28px;font-size:13px;margin:0 0 26px;padding:0 0 0 18px}
   .contents li{break-inside:avoid;margin:2px 0}
   .contents a{display:inline-block;min-block-size:24px;line-height:24px;color:inherit;text-decoration:none;border-bottom:1px dotted var(--line)}
-  h2{font-family:'Thmanyah Serif Display','Thmanyah Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700}
+  h2{font-family:'NJ Serif Display','NJ Sans',-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);font-weight:700}
   h3{font-size:15px;margin:20px 0 6px;font-weight:700}
   p{margin:8px 0}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
@@ -155,7 +148,7 @@ export const SHELL_CSS = `
   .step+.step::before{content:"→";position:absolute;left:-13px;top:50%;transform:translateY(-50%);color:var(--soft);font-weight:700}
   .step em{font-style:normal;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
   .step p{margin:3px 0 0;font-size:13.5px}
-  code{font-family:'Thmanyah Sans',"Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:12.5px;background:var(--band);padding:1px 5px;border-radius:4px;word-break:break-all}
+  code{font-family:'NJ Sans',"Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums;font-size:12.5px;background:var(--band);padding:1px 5px;border-radius:4px;word-break:break-all}
   pre{background:var(--band);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
   pre code{background:none;padding:0}
   .table-wrap{overflow-x:auto}
@@ -262,7 +255,7 @@ export function shell({ title, kind, subtitle, verdict, body, headings = [], leg
   if (fontsCache == null) {
     throw new Error(
       'shell(): loadDocFonts() was never awaited before this document was built. ' +
-      'Every export embeds Thmanyah (research/56:167-168,194, supersedes decision 135): ' +
+      'Every export embeds NJ-Font (research/56:167-168,194, supersedes decision 135): ' +
       'await loadDocFonts() first, the way background/export-build.js\'s brandAssets() does.'
     );
   }

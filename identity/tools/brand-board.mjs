@@ -44,7 +44,7 @@ const rowCell = () => ({ x: PAD, y: PAD + 46 + 3 * (ch + GUT), w: W - PAD * 2, h
 const EXTICONS = path.resolve(ROOT, '../extension/icons').replace(/\\/g, '/');
 const fileUrl = (abs) => `file:///${abs}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const F = `font-family="Thmanyah Sans, system-ui, sans-serif"`;
+const F = `font-family="NJ Sans, system-ui, sans-serif"`;
 const panel = (c, r, fill, body, label) => { const b = cell(c, r); return `<g transform="translate(${b.x} ${b.y})"><rect width="${b.w}" height="${b.h}" rx="18" fill="${fill}"/>${body(b)}<text x="18" y="${b.h - 16}" ${F} font-size="11" letter-spacing="2" fill="${fill === P.ink || fill === P.petra ? 'rgba(255,255,255,.55)' : P.slate}">${esc(label)}</text></g>`; };
 
 const parts = [];
@@ -90,7 +90,7 @@ parts.push(panel(1, 1, P.card, (b) => {
 }, '05 — COLOUR'));
 
 // 6 — type
-parts.push(panel(2, 1, P.paper, (b) => `<text x="40" y="96" ${F} class="disp" font-size="56" font-weight="700" fill="${P.ink}" letter-spacing="-1">Thmanyah</text><text x="40" y="150" ${F} font-size="30" font-weight="800" fill="${P.ink}">Aa Bb Cc 0123</text><text x="${b.w - 40}" y="150" text-anchor="start" direction="rtl" ${F} font-size="30" font-weight="800" fill="${P.ink}">أ ب ت ث ٠١٢٣</text><text x="40" y="196" ${F} font-size="16" font-weight="500" fill="${P.ink}">Sans 400 · 500 · 700, Serif Display 400 · 700. Arabic and English, both first-class.</text><text x="${b.w - 40}" y="232" text-anchor="start" direction="rtl" ${F} font-size="16" font-weight="500" fill="${P.ink}">خط واحد للعربية والإنجليزية، كلاهما أساسي.</text><text x="40" y="${b.h - 70}" ${F} font-size="12" fill="${P.slate}">Display (Serif) 700 · headings 700 · body 400–500 · labels 500 · figures tabular</text>`, '06 — TYPE'));
+parts.push(panel(2, 1, P.paper, (b) => `<text x="40" y="96" ${F} class="disp" font-size="56" font-weight="700" fill="${P.ink}" letter-spacing="-1">NJ-Font</text><text x="40" y="150" ${F} font-size="30" font-weight="800" fill="${P.ink}">Aa Bb Cc 0123</text><text x="${b.w - 40}" y="150" text-anchor="start" direction="rtl" ${F} font-size="30" font-weight="800" fill="${P.ink}">أ ب ت ث ٠١٢٣</text><text x="40" y="196" ${F} font-size="16" font-weight="500" fill="${P.ink}">Sans 400 · 500 · 700, Serif Display 400 · 700. Arabic and English, both first-class.</text><text x="${b.w - 40}" y="232" text-anchor="start" direction="rtl" ${F} font-size="16" font-weight="500" fill="${P.ink}">خط واحد للعربية والإنجليزية، كلاهما أساسي.</text><text x="40" y="${b.h - 70}" ${F} font-size="12" fill="${P.slate}">Display (Serif) 700 · headings 700 · body 400–500 · labels 500 · figures tabular</text>`, '06 — TYPE'));
 
 // 7 — physical: a sticker and a badge
 parts.push(panel(0, 2, P.tortilla, (b) => `<circle cx="${b.w / 2 - 110}" cy="${b.h / 2 - 10}" r="112" fill="${P.paper}" stroke="${P.ink}" stroke-width="3"/>${place('logo/mark.svg', b.w / 2 - 110 - 64, b.h / 2 - 10 - 80, 128)}<text x="${b.w / 2 - 110}" y="${b.h / 2 + 70}" text-anchor="middle" ${F} font-size="16" font-weight="800" fill="${P.ink}">QA Wrap</text>
@@ -138,7 +138,7 @@ parts.push(panel(2, 2, P.card, (b) => `${[['PASS', P.guac], ['FAIL', P.petra], [
 
 parts.push(`<text x="${W - PAD}" y="${H - 14}" text-anchor="end" ${F} font-size="11" fill="rgba(255,255,255,.4)">© ${new Date().getFullYear()} ${esc(meta.owner)}. Generated from identity/logo by tools/brand-board.mjs.</text>`);
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n<style>text{font-family:'Thmanyah Sans',system-ui,sans-serif}.disp{font-family:'Thmanyah Serif Display',serif}</style>\n${parts.join('\n')}\n</svg>\n`;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n<style>text{font-family:'NJ Sans',system-ui,sans-serif}.disp{font-family:'NJ Serif Display',serif}</style>\n${parts.join('\n')}\n</svg>\n`;
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist/brand-board.svg'), svg, 'utf8');
 console.log('  dist/brand-board.svg ' + (svg.length / 1024).toFixed(1) + ' KB');

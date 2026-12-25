@@ -1,5 +1,5 @@
 /* QA Wrap — local-first QA toolkit in the ISTQB shape. */
-// Gate: Thmanyah is the only typeface. Any character a user can see that is not
+// Gate: NJ-Font is the only typeface. Any character a user can see that is not
 // in the cmap of the faces ui/fonts.css ships would fall back to another font.
 // Scans every i18n string and the string/markup/CSS literals of shipped files.
 import fs from 'node:fs';
@@ -91,5 +91,5 @@ function walk(d) {
 walk(EXT);
 
 const uniq = [...new Set(missing)];
-if (uniq.length) { console.error(uniq.join('\n')); console.error(`FAIL glyphs: ${uniq.length} missing from the Thmanyah cmap`); process.exit(1); }
+if (uniq.length) { console.error(uniq.join('\n')); console.error(`FAIL glyphs: ${uniq.length} missing from the NJ-Font cmap`); process.exit(1); }
 console.log(`glyphs: 0 missing (${cmap.size} in cmap)`);

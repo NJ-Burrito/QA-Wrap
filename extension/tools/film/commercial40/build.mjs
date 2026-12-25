@@ -14,8 +14,8 @@ const tag = arg("tag", ""); // --tag <name>: work/film/c40/<lang>-<aspect>-<tag>
 if (tag && !/^[\w.-]+$/.test(tag)) throw new Error("bad --tag");
 const out = path.join(root, "work", "film", "c40", `${lang}-${aspect}${tag ? "-" + tag : ""}`);
 fs.mkdirSync(path.join(out, "assets", "fonts"), { recursive: true });
-const fontSrc = process.env.THMANYAH_DIR || "O:/VScode Projects/Linkedin/assets/fonts";
-for (const f of fs.readdirSync(fontSrc).filter((n) => /^thmanyah.*\.woff2$/.test(n))) fs.copyFileSync(path.join(fontSrc, f), path.join(out, "assets", "fonts", f));
+const fontSrc = process.env.NJ_FONT_DIR || new URL("../../../../videos-tut/kit/fonts/", import.meta.url).pathname.replace(/^\/(\w:)/, "$1");
+for (const f of fs.readdirSync(fontSrc).filter((n) => /^nj-.*\.woff2$/.test(n))) fs.copyFileSync(path.join(fontSrc, f), path.join(out, "assets", "fonts", f));
 fs.copyFileSync(path.join(root, "site", "assets", "vendor", "gsap.min.js"), path.join(out, "assets", "gsap.min.js"));
 let html = fs.readFileSync(path.join(here, "composition.template.html"), "utf8");
 html = html.replaceAll("__LANG__", lang).replaceAll("__ASPECT__", aspect === "9x16" ? "v" : "h").replaceAll("__W__", String(W)).replaceAll("__H__", String(H)).replaceAll("__DIR__", lang === "ar" ? "rtl" : "ltr");

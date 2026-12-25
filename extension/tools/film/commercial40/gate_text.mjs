@@ -3,7 +3,7 @@
    node gate_text.mjs <projectDir>
    - every text node in the stage: 0 tashkeel, 0 tatweel, 0 Persian letters, 0 Latin , ; ? next to Arabic, 0 Arabic-Indic digits
    - fonts: the platform fonts Chrome actually used for every text-bearing element (CDP CSS.getPlatformFontsForNode),
-     seeked to each caption window so hidden-by-time text is laid out; any face that is not Thmanyah fails; Cairo fails. */
+     seeked to each caption window so hidden-by-time text is laid out; any face that is not NJ-Font fails; Cairo fails. */
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -35,11 +35,11 @@ for (const t of [0, 11.5]) {
 }
 await browser.close();
 const fam = [...fonts.keys()];
-const foreign = fam.filter((f) => !/^Thmanyah/i.test(f));
+const foreign = fam.filter((f) => !/^NJ /i.test(f));
 const n = Object.values(hits).reduce((s, v) => s + v.length, 0);
 console.log(JSON.stringify({ arabicStrings: ar.length, hits, fonts: Object.fromEntries(fonts) }, null, 0));
-// R15: the gate must have seen Arabic strings and Thmanyah glyphs
-const looked = ar.length > 20 && fam.some((f) => /^Thmanyah/i.test(f));
+// R15: the gate must have seen Arabic strings and NJ-Font glyphs
+const looked = ar.length > 20 && fam.some((f) => /^NJ /i.test(f));
 const ok = looked && n === 0 && foreign.length === 0;
-console.log(`TEXT ${ok ? "PASS" : "FAIL"}: ${ar.length} Arabic strings; tashkeel ${hits.tashkeel.length}, tatweel ${hits.tatweel.length}, Persian ${hits.persian.length}, Latin punctuation ${hits.latinPunct.length}, Arabic-Indic digits ${hits.arabicIndicDigits.length}; fonts used [${fam.join(", ")}]; non-Thmanyah ${foreign.length}; Cairo ${fam.filter((f) => /cairo/i.test(f)).length}`);
+console.log(`TEXT ${ok ? "PASS" : "FAIL"}: ${ar.length} Arabic strings; tashkeel ${hits.tashkeel.length}, tatweel ${hits.tatweel.length}, Persian ${hits.persian.length}, Latin punctuation ${hits.latinPunct.length}, Arabic-Indic digits ${hits.arabicIndicDigits.length}; fonts used [${fam.join(", ")}]; non-NJ-Font ${foreign.length}; Cairo ${fam.filter((f) => /cairo/i.test(f)).length}`);
 process.exit(ok ? 0 : 1);

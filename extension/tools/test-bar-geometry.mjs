@@ -1,7 +1,7 @@
 /* QA Wrap — local-first QA toolkit in the ISTQB shape. */
 /**
  * T-021 Accept, measured: the real bar (content/bar.js + ui-host.js + overlay.css, the real strings and the
- * Thmanyah face the worker would send) in headless Chromium, with the problems chip on, at 360, 440 and 560 px,
+ * NJ-Font face the worker would send) in headless Chromium, with the problems chip on, at 360, 440 and 560 px,
  * in English and Arabic, with 1, 12 and 99 problems. The chip must be drawn inside the bar, print the number it was
  * given, and nothing may run past the bar or the viewport. No extension, no desktop window: a stubbed `chrome`.
  *
@@ -16,7 +16,7 @@ const EXT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(EXT, f), 'utf8');
 const OVERLAY_KEYS = /^(overlay\.|popup\.pick\.(head|any|step|element|sensitive)$|popup\.live\.(stop|noLocator|copyAgain)$|options\.sound\.ui\.copy$|options\.actions\.shot\.label$|popup\.note\.add$)/;
 const fontsCss = read('ui/fonts.css');
-const faces = [400, 500].map((w) => fontsCss.match(new RegExp(`'Thmanyah Sans';[^}]*?weight: ${w};[^}]*?base64,([^')]+)`))?.[1] || null);
+const faces = [fontsCss.match(/'NJ Sans';[^}]*?base64,([^')]+)/)?.[1] || null];
 const css = read('content/overlay.css');
 const SCRIPTS = ['ui/icons.js', 'ui/tone.js', 'content/ui-host.js', 'content/bar.js'].map(read);
 const en = JSON.parse(read('platform/i18n/en.json'));
@@ -32,8 +32,8 @@ let passed = 0;
 const failures = [];
 const check = (name, ok, detail = '') => { if (ok) { passed++; } else { failures.push(`${name} ${detail}`); console.log(`  FAIL ${name}\n       ${detail}`); } };
 
-// R15: the Thmanyah face has to be in the page, or the widths below are system-font widths and prove nothing.
-check('sample: both Thmanyah Sans faces were found in ui/fonts.css', faces.every(Boolean), JSON.stringify(faces.map((f) => !!f)));
+// R15: the NJ-Font face has to be in the page, or the widths below are system-font widths and prove nothing.
+check('sample: both NJ Sans faces were found in ui/fonts.css', faces.every(Boolean), JSON.stringify(faces.map((f) => !!f)));
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -66,7 +66,7 @@ try {
         for (const code of SCRIPTS) await page.addScriptTag({ content: code });
         await page.waitForFunction(() => !!window.UQABar && typeof window.__push === 'function', null, { timeout: 8000 });
         await page.evaluate((count) => window.__push({ recording: true, startedAt: Date.now(), problems: count, problemsTone: 'error' }), n);
-        await page.waitForFunction(() => document.fonts.check('13px "Thmanyah Sans"') || true);
+        await page.waitForFunction(() => document.fonts.check('13px "NJ Sans"') || true);
         await page.waitForTimeout(1200); // the 5 s idle fade is far off; the entrance and compaction settle in well under this
         const m = await page.evaluate(() => {
           const root = window.__root;
@@ -78,12 +78,12 @@ try {
           const over = bb ? kids.filter((k) => k.right > bb.right + 0.5 || k.left < bb.left - 0.5).map((k) => `${k.tag}.${k.cls}`) : [];
           return {
             sawRoot: !!root, top: bar ? [...bar.children].filter((e) => e.getClientRects().length).map((e) => `${e.className}:${Math.round(e.getBoundingClientRect().width)}`).join(' ') : '', over, ov: bar ? getComputedStyle(bar).overflow + ' ' + bar.className : '', bar: bar && !bar.hidden ? box(bar) : null, chip: chip && !chip.hidden ? { ...box(chip), text: chip.textContent.trim(), label: chip.getAttribute('aria-label'), glyph: !!chip.querySelector('svg') } : null,
-            vw: innerWidth, fontOk: document.fonts.check('13px "Thmanyah Sans"'), farthest: kids.reduce((a, k) => Math.max(a, k.right), 0), nearest: kids.reduce((a, k) => Math.min(a, k.left), 1e9),
+            vw: innerWidth, fontOk: document.fonts.check('13px "NJ Sans"'), farthest: kids.reduce((a, k) => Math.max(a, k.right), 0), nearest: kids.reduce((a, k) => Math.min(a, k.left), 1e9),
           };
         });
         check(`${tag}: the bar was drawn (ready state seen)`, !!m.bar && m.sawRoot, JSON.stringify(m));
         if (m.bar) {
-          check(`${tag}: the Thmanyah face was in the page`, m.fontOk);
+          check(`${tag}: the NJ-Font face was in the page`, m.fontOk);
           check(`${tag}: the chip is drawn with a glyph, the number and its word`, !!m.chip && m.chip.glyph && m.chip.text.includes(String(n)) && new RegExp(lang === 'ar' && n === 1 ? 'واحدة' : String(n)).test(m.chip.label || ''), JSON.stringify(m.chip));
           check(`${tag}: the bar fits the viewport`, m.bar.left >= -0.5 && m.bar.right <= m.vw + 0.5, JSON.stringify(m.bar));
           if (m.chip) check(`${tag}: the chip is inside the bar`, m.chip.left >= m.bar.left - 0.5 && m.chip.right <= m.bar.right + 0.5, `${JSON.stringify(m.chip)} in ${JSON.stringify(m.bar)}`);
@@ -183,13 +183,13 @@ try {
     await page.close();
   }
   // K1 (lane V saw only "Stop" worded and a chip of "2" in a real browser): the words are dropped only by width. The real bar with the
-  // Thmanyah face is 716 px wide, so the ladder leaves it whole at 1280 and 1920 and at the 760 px a docked-DevTools window gives.
+  // NJ-Font face is 716 px wide, so the ladder leaves it whole at 1280 and 1920 and at the 760 px a docked-DevTools window gives.
   for (const width of [1280, 1920, 760]) {
     const page = await open1015('en', width);
     await live(page, 2);
     await page.waitForTimeout(600);
     const v = await view(page);
-    const fontOk = await page.evaluate(() => document.fonts.check('14px "QAW Thmanyah Sans"') || document.fonts.check('14px "Thmanyah Sans"'));
+    const fontOk = await page.evaluate(() => document.fonts.check('14px "QAW NJ Sans"') || document.fonts.check('14px "NJ Sans"'));
     check(`K1 en ${width}: real face loaded, the ladder is untouched, three words and "2 problems" are drawn`,
       fontOk && !/(^|\s)c\d/.test(v.bar) && v.words.join('|') === 'Shot|Note|Open panel' && v.chip === '2 problems', JSON.stringify([fontOk, v.bar, v.words, v.chip]));
     await page.close();

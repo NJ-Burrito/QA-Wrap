@@ -344,7 +344,7 @@ try {
     }
     assert.deepEqual(asked, [], `the report reached out to: ${asked.join(', ')}`);
   });
-  await test('an exported report embeds Thmanyah, and names no Cairo', async () => {
+  await test('an exported report embeds NJ-Font, and names no Cairo', async () => {
     // The round-2 decision (research/56:167-168,194) supersedes decision 135:
     // every export embeds the product's face rather than falling back to the
     // reader's system stack, so a client with nothing installed still sees
@@ -352,14 +352,14 @@ try {
     // ships for the UI, and `shell()` throws if this was never awaited first
     // — a missed await fails loudly here instead of shipping a font-less file.
     const css = await loadDocFonts();
-    assert.ok(/@font-face/.test(css) && /Thmanyah/.test(css), 'loadDocFonts() should return the embedded cuts');
+    assert.ok(/@font-face/.test(css) && /NJ (Sans|Serif)/.test(css), 'loadDocFonts() should return the embedded cuts');
 
     const html = buildHtml(session, events, {});
 
     assert.ok([...html.matchAll(/@font-face\s*\{[^}]*\}/g)].length > 0,
       'an export must carry the embedded @font-face rules');
     assert.ok(!/Cairo/.test(html), 'the export names Cairo');
-    assert.ok(/Thmanyah/.test(html), 'the export does not name Thmanyah');
+    assert.ok(/NJ (Sans|Serif)/.test(html), 'the export does not name NJ-Font');
     assert.ok(/src:\s*url\(\s*['"]?data:font\//.test(html), 'the font must travel as a data: URI, never a loose file');
     assert.ok(/-apple-system|Segoe UI/.test(html), 'the system stack should still be there as a fallback');
 
@@ -377,8 +377,8 @@ try {
     // The font is embedded as base64 — that guarantee survives the decision
     // reversal untouched: nothing is ever fetched over the network for it.
     assert.deepEqual(asked, [], `the report reached out to: ${asked.join(', ')}`);
-    assert.ok(loaded.some((f) => /Thmanyah/.test(f) && /loaded/.test(f)),
-      `Thmanyah did not load in the exported page: ${JSON.stringify(loaded)}`);
+    assert.ok(loaded.some((f) => /NJ (Sans|Serif)/.test(f) && /loaded/.test(f)),
+      `NJ-Font did not load in the exported page: ${JSON.stringify(loaded)}`);
   });
   await test('every document-shell entry point embeds the face, not only the report', async () => {
     // core/exporters.js:318, core/docs.js:369/422/441 and core/links-report.js:60
@@ -396,7 +396,7 @@ try {
     for (const [name, build] of Object.entries(docs)) {
       const out = await build();
       assert.ok(/@font-face/.test(out), `${name} did not embed a face`);
-      assert.ok(/Thmanyah/.test(out), `${name} does not name Thmanyah`);
+      assert.ok(/NJ (Sans|Serif)/.test(out), `${name} does not name NJ-Font`);
     }
   });
   await test('D-1010-55: every document shell carries the meta CSP right after the charset, and a hostile title cannot add a script', async () => {

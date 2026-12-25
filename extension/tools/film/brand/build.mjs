@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* QA Wrap brand films: build one HyperFrames project per film, language and aspect (worker b1, 2026-11-10).
    Usage:
-     THMANYAH_DIR=C:/Users/ACER/Desktop/QA-Wrap/work/film/fonts node build.mjs --film <slug> --lang en|ar --aspect 16x9|9x16
+     node build.mjs --film <slug> --lang en|ar --aspect 16x9|9x16
        -> work/film/brand/<slug>/<lang>-<aspect>/index.html (+ assets/: gsap, fonts copied into the gitignored work dir only)
      node build.mjs --film <slug> --all        builds the four variants
    What goes into index.html: kit.css, window.FILM (the film's entry in work/film/brand/films.json, untouched),
@@ -26,17 +26,16 @@ if (!fs.existsSync(path.join(here, "films", film + ".js"))) throw new Error(`fil
 const notesAll = JSON.parse(fs.readFileSync(path.join(root, "work/film/brand/build-notes.json"), "utf8"));
 const notes = Object.assign({}, notesAll.shared, notesAll[film] || {});
 const variants = process.argv.includes("--all") ? [["en", "16x9"], ["ar", "16x9"], ["en", "9x16"], ["ar", "9x16"]] : [[arg("lang", "en"), arg("aspect", "16x9")]];
-const fontSrc = process.env.THMANYAH_DIR || path.join(root, "work/film/fonts");
-const FACES = [["Thmanyah Sans", "thmanyahsans", [400, 500, 700, 900]], ["Thmanyah Serif Display", "thmanyahserifdisplay", [700, 900]], ["Thmanyah Serif Text", "thmanyahseriftext", [500]]];
-const WN = { 400: "Regular", 500: "Medium", 700: "Bold", 900: "Black" };
-const fontCSS = FACES.flatMap(([fam, file, ws]) => ws.map((w) => `@font-face{font-family:"${fam}";src:url("./assets/fonts/${file}-${WN[w]}.woff2") format("woff2");font-weight:${w}}`)).join("\n");
+const fontSrc = process.env.NJ_FONT_DIR || path.join(root, "videos-tut/kit/fonts");
+const FACES = [["NJ Sans", "nj-sans", "200 900"], ["NJ Serif Display", "nj-serif-display", "400 700"], ["NJ Serif Text", "nj-serif-text", "300 700"]];
+const fontCSS = FACES.map(([fam, file, range]) => `@font-face{font-family:"${fam}";src:url("./assets/fonts/${file}.woff2") format("woff2");font-weight:${range}}`).join("\n");
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 for (const [lang, aspect] of variants) {
   if (!["en", "ar"].includes(lang) || !["16x9", "9x16"].includes(aspect)) throw new Error("bad --lang/--aspect");
   const [W, H] = aspect === "16x9" ? [1920, 1080] : [1080, 1920];
   const out = path.join(root, "work/film/brand", film, `${lang}-${aspect}`);
   fs.mkdirSync(path.join(out, "assets", "fonts"), { recursive: true });
-  for (const [, file, ws] of FACES) for (const w of ws) fs.copyFileSync(path.join(fontSrc, `${file}-${WN[w]}.woff2`), path.join(out, "assets/fonts", `${file}-${WN[w]}.woff2`));
+  for (const [, file] of FACES) fs.copyFileSync(path.join(fontSrc, `${file}.woff2`), path.join(out, "assets/fonts", `${file}.woff2`));
   fs.copyFileSync(path.join(root, "site/assets/vendor/gsap.min.js"), path.join(out, "assets/gsap.min.js"));
   const css = fs.readFileSync(path.join(here, "kit.css"), "utf8").replaceAll("__W__", W).replaceAll("__H__", H);
   const id = `qaw-${film}-${lang}-${aspect}`;

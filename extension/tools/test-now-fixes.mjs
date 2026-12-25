@@ -114,7 +114,7 @@ await test('erase-all confirm text names replay data and saved cookie profiles i
   assert.match(AR['options.safe.eraseQuestion'], /ملفات تعريف الارتباط/);
 });
 
-await test('both image editors act on a failed Thmanyah load (no silent system face in a PNG), key pair present', () => {
+await test('both image editors act on a failed NJ-Font load (no silent system face in a PNG), key pair present', () => {
   assert.ok(EN['common.canvasFontMissing'] && AR['common.canvasFontMissing']);
   assert.match(read('annotate/annotate.js'), /if \(!fontOk\) say\(QAWi18n\.t\('common\.canvasFontMissing'\), 'err'\)/);
   assert.match(read('videoedit/videoedit.js'), /if \(!\(await Shapes\.ensureCanvasFont\(\)\)\) say\(t\('common\.canvasFontMissing'\), 'err'\)/);

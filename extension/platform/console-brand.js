@@ -19,7 +19,7 @@
   const C = { basalt: '#1D2024', lift: '#2A2E33', limestone: '#F1EFE9', petra: '#B5432B', coral: '#FF8A6E', ring: '#ECEAE3', slate: '#5D646B', mist: '#9AA0A6', gloss: '#C9CDD2' };
   const base = (bg, fg, extra) => `background:${bg};color:${fg};${extra || ''}`;
 
-  const SANS = "'Thmanyah Sans',ui-sans-serif,system-ui,sans-serif"; // a console cannot load a web font: the family name plus a generic
+  const SANS = "'NJ Sans',ui-sans-serif,system-ui,sans-serif"; // a console cannot load a web font: the family name plus a generic
   const MARK = (ring, check) =>
     `<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 1)">` +
     `<path d="M45.01 37.98A17 17 0 1 0 34.97 46.26" stroke="${ring}"/><path d="M36 36L42.5 44L55 20" stroke="${check}"/></g>`;

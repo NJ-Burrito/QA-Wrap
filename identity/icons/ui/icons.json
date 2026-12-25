@@ -331,7 +331,7 @@
     {
       "id": "check",
       "kind": "ui",
-      "meaning": "Done, copied, selected: a single tick. Drawn, never typed (Thmanyah has no tick glyph).",
+      "meaning": "Done, copied, selected: a single tick. Drawn, never typed.",
       "mirror_rtl": false,
       "why_mirror": "a tick is not directional",
       "fill": "outline",
@@ -423,7 +423,7 @@
     {
       "id": "more",
       "kind": "ui",
-      "meaning": "The more menu: three nuqtas in a row (Thmanyah has no ellipsis-midline glyph).",
+      "meaning": "The more menu: three nuqtas in a row.",
       "mirror_rtl": false,
       "fill": "filled",
       "sizes": [
@@ -849,7 +849,7 @@
     {
       "id": "tag-bug",
       "kind": "tag",
-      "meaning": "Note tag Bug: a filled rounded triangle (replaces the old text-drawn triangle; Thmanyah has no geometric-shape glyphs).",
+      "meaning": "Note tag Bug: a filled rounded triangle (replaces the old text-drawn triangle; NJ-Font has no geometric-shape glyphs).",
       "mirror_rtl": false,
       "fill": "filled",
       "sizes": [
@@ -889,7 +889,7 @@
     {
       "id": "shape-rect",
       "kind": "shape",
-      "meaning": "Annotate Rectangle: a landscape box with square corners (only the round join softens them); drawn, never typed (Thmanyah has no ▭).",
+      "meaning": "Annotate Rectangle: a landscape box with square corners (only the round join softens them); drawn, never typed (NJ-Font has no ▭).",
       "mirror_rtl": false,
       "fill": "outline",
       "sizes": [
@@ -998,7 +998,7 @@
     {
       "id": "shape-tick",
       "kind": "shape",
-      "meaning": "Annotate Tick mark: same drawing as check (Thmanyah has no ✓).",
+      "meaning": "Annotate Tick mark: same drawing as check (NJ-Font has no ✓).",
       "alias_of": "check",
       "mirror_rtl": false,
       "fill": "outline",
@@ -1011,7 +1011,7 @@
     {
       "id": "shape-cross",
       "kind": "shape",
-      "meaning": "Annotate Cross mark: same drawing as close, the 12-across x that matches the weight of the tick (Thmanyah has no ✗).",
+      "meaning": "Annotate Cross mark: same drawing as close, the 12-across x that matches the weight of the tick (NJ-Font has no ✗).",
       "alias_of": "close",
       "mirror_rtl": false,
       "fill": "outline",
@@ -1024,7 +1024,7 @@
     {
       "id": "shape-question",
       "kind": "shape",
-      "meaning": "Annotate Question mark: a hook whose dot is the family nuqta, as Thmanyah dots its own marks.",
+      "meaning": "Annotate Question mark: a hook whose dot is the family nuqta, as the family dots its own marks.",
       "mirror_rtl": false,
       "fill": "mixed",
       "sizes": [

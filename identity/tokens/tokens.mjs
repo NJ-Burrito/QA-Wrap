@@ -93,9 +93,9 @@ export const dark = {
   "info-soft": "var(--skipped-soft)"
 };
 export const type = {
-  "display": "\"Thmanyah Serif Display\", \"Thmanyah Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
-  "font": "\"Thmanyah Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
-  "mono": "\"Thmanyah Sans\", system-ui, sans-serif"
+  "display": "\"NJ Serif Display\", \"NJ Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
+  "font": "\"NJ Sans\", system-ui, \"Segoe UI\", Tahoma, sans-serif",
+  "mono": "\"NJ Sans\", system-ui, sans-serif"
 };
 export const radius = {
   "sm": "4px",

@@ -13,7 +13,7 @@
  *   - flash: no element changes more than 3 times in any second; Calm and reduced motion run zero animations and show the same tells
  *     at the same seconds;
  *   - the death cover paints within 150 ms, Deaths N counts up in neutral words, Rest appears on the 8th death and never blocks the
- *     restart, Still here appears on the 10th; Reset clears bughunt.trial.v1; Thmanyah only.
+ *     restart, Still here appears on the 10th; Reset clears bughunt.trial.v1; NJ-Font only.
  * Skips with exit 2 while game/trial.js (T1) or game/trial-ui.js (T2) has not landed.
  */
 import { ok, nonEmpty, proveTeeth, skipNotEnforced, finish } from './lib-assert.mjs';
@@ -117,7 +117,7 @@ try {
           ok(!L.HINT_WORDS_EN.test(tx), `${tag}: the run's visible words carry no hint wording (EN list)`, tx.slice(0, 160));
           ok(!L.HINT_WORDS_AR.test(tx), `${tag}: the run's visible words carry no hint wording (AR list)`, tx.slice(0, 160));
           const fam = await probe.fonts(page);
-          ok(nonEmpty(fam, 'font families in the run') && fam.every((f) => /^"?Thmanyah/.test(f) && !/cairo/i.test(f)), `${tag}: Thmanyah only in a run`, fam.join(' | '));
+          ok(nonEmpty(fam, 'font families in the run') && fam.every((f) => /^"?NJ (Sans|Serif)/.test(f) && !/cairo/i.test(f)), `${tag}: NJ-Font only in a run`, fam.join(' | '));
           const ext = await page.evaluate(() => [...document.querySelectorAll('[href],[src]')].map((e) => e.getAttribute('href') || e.getAttribute('src')).filter((u) => /^https?:\/\/(?!localhost|127\.0\.0\.1)/.test(u || '')));
           ok(ext.length === 0, `${tag}: no external link or source in the page`, ext.join(' | '));
         }

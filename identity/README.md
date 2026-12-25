@@ -20,7 +20,7 @@ website and a slide can never carry three slightly different versions.
   Ruqaa, shaped by fontkit, as outlines), slanted, with an underswash, the star
   as its full stop and the Latin initials beneath. It signs every footer and
   every export. `tools/signature.mjs` makes it.
-- **Thmanyah is the only face** (Sans, Serif Text, Serif Display), for text,
+- **NJ-Font is the only face** (Sans, Serif Text, Serif Display), for text,
   headings, numbers and code. It sets Arabic and Latin from one design. Cairo
   is banned.
 - **Three theme states**: Light (limestone), Night (basalt) and Midnight (the
@@ -53,7 +53,7 @@ CSS mask; an `<img>` of an SVG can only follow the OS scheme.
 |---|---|
 | `logo/mark.svg` | **The mark.** The burrito, foil, star. Transparent ground. |
 | `logo/mark-mono.svg` | One colour, on `currentColor`. Stamps, watermarks. |
-| `logo/wordmark.svg` | `QA Wrap` in Thmanyah Serif Display Black, **as outlines**. |
+| `logo/wordmark.svg` | `QA Wrap` in NJ Serif Display Black, **as outlines**. |
 | `logo/seal.svg` · `signature/signature*.svg` | The designed signature: Ruq'ah outlines, swash, star, initials; a `currentColor` variant for masks. |
 | `logo/lockup-horizontal.svg` · `lockup-stacked.svg` | Mark + wordmark; stacked adds the seal. |
 | `icons/favicon.svg` · `app-icon.svg` | The mark on the Petra ground. `app-icon-small.svg` drops the star for 16–32 px. |
@@ -112,6 +112,6 @@ Then copy `logo/*.svg`, `icons/favicon.svg`, `icons/star.svg` to
 ## The brand kit (4 September 2026)
 
 - `BRAND.md` — the guide: names, marks, colour, type, mascot, voice, sound and motion, provenance.
-- `tools/product-lockup.mjs` → `logo/qa-wrap-*.svg` — the product wordmark and lockups ("QA Wrap / by {maker}", from `meta.byline`, which reads `extension/brand/brand.json`), Thmanyah Serif Display Black + Sans Medium as outlines; the horizontal one is copied to `extension/brand/lockup.svg`.
+- `tools/product-lockup.mjs` → `logo/qa-wrap-*.svg` — the product wordmark and lockups ("QA Wrap / by {maker}", from `meta.byline`, which reads `extension/brand/brand.json`), NJ Serif Display Black + Sans Medium as outlines; the horizontal one is copied to `extension/brand/lockup.svg`.
 - `tools/brand-board.mjs` → `dist/brand-board.svg` + `.png` — the nine-panel board (mark, construction, in the browser, promise, colour, type, sticker and badge, image direction, system detail), drawn from the same files the product ships with.
 - The seven-pointed star is gone from every mark, icon, scene and effect: it read as another company's logo. `marks.mjs` no longer writes it.
