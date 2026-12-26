@@ -69,7 +69,7 @@ try {
       const hold = path.join(TMP, `banner-${lang}`, `${String(HOLD * 30).padStart(4, '0')}.jpg`);
       ffmpeg(...banner, '-vf', 'scale=1280:640:flags=lanczos', ...x264, '-crf', '27', path.join(OUT, `banner${s}.mp4`));
       ffmpeg('-i', hold, '-vf', 'scale=1280:640:flags=lanczos', path.join(OUT, `social-preview${s}.png`));
-      ffmpeg('-i', hold, '-vf', 'scale=640:320:flags=lanczos', '-c:v', 'libwebp', '-quality', '50', path.join(OUT, `banner-poster${s}.webp`));
+      ffmpeg('-i', hold, '-vf', 'scale=640:320:flags=lanczos', '-c:v', 'libwebp', '-quality', '25', path.join(OUT, `banner-poster${s}.webp`));
       // The README gif opens on the finished report, so a reader who sees one frame sees the whole story.
       ffmpeg(...banner, '-filter_complex', `[0:v]split[h][t];[h]trim=start=${HOLD},setpts=PTS-STARTPTS[a];[t]trim=end=${HOLD},setpts=PTS-STARTPTS[b];[a][b]concat,fps=10,scale=960:480:flags=lanczos,split[x][y];[x]palettegen=max_colors=96:stats_mode=diff[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, '-loop', '0', path.join(OUT, `banner${s}.gif`));
     }

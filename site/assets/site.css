@@ -489,7 +489,7 @@ body[data-lang="ar"] [data-lang-block="en"] { display: none; }
 
 /* ---- 2026-10-24 overhaul ------------------------------------------------
    Hero lede, the compare table, the motion hooks for
-   assets/motion.js, and the browser surfaces (selection, scrollbar, caret). */
+   the browser surfaces (selection, scrollbar, caret). */
 .hero-home .lede { color: var(--on-band-mid); font-size: 1.08rem; line-height: 1.5; margin: -0.5rem 0 1.4rem; max-width: 30rem; }
 .film-link { margin: 0.9rem 0 0; }
 .film-link a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; color: var(--on-band); font-weight: 700; text-decoration: underline; text-decoration-color: var(--band-accent); text-underline-offset: 0.3em; }
@@ -575,8 +575,7 @@ p, li, figcaption { text-wrap: pretty; }
 .home #how { contain-intrinsic-size: auto 1400px; }
 
 /* ---- Two grounds: indigo cloth for the story and privacy, the patch's linen (very quiet) for reading. ---- */
-.home > section:not(.hero-home):not(.band-dark) { background: linear-gradient(rgba(248, 245, 238, 0.9), rgba(248, 245, 238, 0.9)), url(linen-tile.webp) 0 0 / 260px; }
-:root[data-theme="dark"] .home > section:not(.hero-home):not(.band-dark) { background: linear-gradient(rgba(18, 23, 44, 0.96), rgba(18, 23, 44, 0.96)), url(linen-tile.webp) 0 0 / 260px; }
+.home > section:not(.hero-home):not(.band-dark) { background: linear-gradient(color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface) 92%, transparent)), url(linen-tile.webp) 0 0 / 260px var(--surface); }
 
 /* ---- How it works: three close-ups, one thread. ---- */
 .closeups { --gap: clamp(2rem, 4vw, 3rem); --floss: 21px; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
@@ -593,7 +592,7 @@ p, li, figcaption { text-wrap: pretty; }
 /* the thread: down the start edge on a narrow screen, with a turn into each object */
 .closeups .cu::before, .closeups .cu::after { content: ""; position: absolute; pointer-events: none; z-index: 1; filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55)); }
 .closeups .cu::before { inset-inline-start: 0; width: var(--floss); top: calc(var(--gap) * -1); bottom: 0; background: url(thread-v.webp) 0 0 / var(--floss) auto repeat-y; }
-.closeups .cu:first-child::before { top: -2rem; }
+.closeups .cu:first-child::before { top: -0.5rem; }
 .closeups .cu:last-child::before { bottom: auto; height: calc(var(--gap) + 3rem); }
 .closeups .cu::after { display: none; }
 .closeups .cu-art::before { content: ""; position: absolute; z-index: 1; inset-inline-start: -1.6rem; height: var(--floss); background: url(thread-h.webp) 0 0 / auto var(--floss) repeat-x; filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55)); }

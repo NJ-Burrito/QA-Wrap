@@ -5,7 +5,6 @@
    step so the browser and any assistive tech agree with what is on screen,
    and remembers the choice in localStorage for the next page. No network
    request, no analytics, nothing else on the page depends on this running
-   :
    with JavaScript off, `data-lang="en"` from the markup below still shows
    the English block. */
 (function () {
