@@ -33,11 +33,17 @@
 .cloth-words .cw-patch ol { list-style: none; }
 .cloth-words .cw-patch li { margin: 0; }
 
+/* On a small screen the picture's patch carries only its name; the report follows below. */
+.cloth-words .cw-tag { display: none; inset-inline-start: calc(var(--u) * 890); width: calc(var(--u) * 700); top: calc(var(--u) * 646); text-align: center; text-shadow: none;
+  color: #141A35; font-family: "NJ Serif Display", "NJ Sans", serif; font-weight: 700; font-size: calc(var(--u) * 82); }
+
 /* A report too small to read on the picture comes off it: it follows the cloth as its own linen patch. */
 @container (max-width: 820px) {
   .cloth-words { position: static; }
+  .cloth-words .cw-tag { display: block; }
   .cloth-words .cw-patch { position: static; width: auto; height: auto; margin: 0.75rem 0 0; font-size: 1rem; padding: 1.5rem 1.25rem;
     background: url(linen-tile.webp) 0 0 / 220px #E4DED3; border: 2px dashed #B5432B; outline: 6px solid #E4DED3; outline-offset: -1px; border-radius: 2px; }
+  .stage.playing .cloth-words .cw-patch [data-at] { opacity: 1; } /* off the picture, the report always reads */
   .cloth-words .cw-title { font-size: 1.45rem; }
   .cloth-words .cw-h { font-size: 0.95rem; margin-top: 0.8rem; }
   /* the other words stay over the picture, placed against its height rather than the whole block */
@@ -47,6 +53,10 @@
   .cloth-words .cw-l1, .cloth-words .cw-l2, .cloth-words .cw-req, .cloth-words .cw-click { display: none; }
   .cloth-words .cw-v1 { top: calc(var(--u) * 310); font-size: calc(var(--u) * 62); }
 }
+/* Anyone may stop the loop. */
+.stage-pause { position: absolute; top: calc(100cqw * 941 / 1672 - 48px); inset-inline-start: 0.25rem; width: 44px; height: 44px; border: 1.5px dashed rgba(244, 241, 234, .6); border-radius: 50%;
+  background: rgba(18, 23, 44, .85); color: #F4F1EA; font: 600 0.8rem/1 "NJ Sans", sans-serif; cursor: pointer; }
+.stage-pause:hover, .stage-pause:focus-visible { color: #FF8A6E; border-color: #FF8A6E; outline-color: #FF8A6E; }
 /* While the loop plays, each word waits for its beat (assets/hero.js). Without script or motion all of them show. */
 .stage [data-at] { transition: opacity .2s ease-out; }
 .stage.playing [data-at]:not(.on) { opacity: 0; }
