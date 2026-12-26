@@ -1,4 +1,4 @@
-# Opera add-ons: permission justifications for QA Wrap 3.10.6
+# Opera add-ons: permission justifications for QA Wrap 3.11.0
 
 Read from the built `dist/opera/manifest.json`; every permission the package declares has a row. Copy a row into the store's per-permission box.
 

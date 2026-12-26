@@ -11,7 +11,7 @@ body:
     attributes:
       label: "Version"
       description: "From chrome://extensions (QA-Wrap card)"
-      placeholder: "3.10.6"
+      placeholder: "3.11.0"
     validations:
       required: true
   - type: dropdown

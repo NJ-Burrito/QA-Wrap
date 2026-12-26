@@ -1,4 +1,4 @@
-# Microsoft Edge Add-ons: listing text (English) for QA Wrap 3.10.6
+# Microsoft Edge Add-ons: listing text (English) for QA Wrap 3.11.0
 
 Paste each block into the field named above it. Source of truth: `tools/store-packs-text.mjs`.
 
@@ -25,6 +25,9 @@ Record, explain, hand over.
 - Record: wake it on the site you are testing, name what you are testing, press Start. It keeps your clicks, typing and navigation, the page's requests and the console in one timeline.
 - Explain: when something fails it shows the click that caused it. Press Stop and the report is ready: a headline, the cause-and-effect chain, the screenshots, accessibility and speed findings, and a timeline you can scrub.
 - Hand over: copy the report as Markdown, save it as files in a folder you choose, or file it to Jira with the project's own fields. Nine other trackers and seven chat destinations are there too, each only when you set it up and press the button.
+
+New in 3.11.0
+- NJ-Font, a new open typeface for Arabic and English, is now used in the extension, the reports it exports and the website.
 
 New in 3.10.6
 - Update works after a move: if the QA Wrap folder was moved, the updater asks the browser where it is now, or says what to do.
