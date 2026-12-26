@@ -27,6 +27,9 @@ Every link inside the site is a bare filename (`privacy.html`, not
 without a single edit, and a plain static file server needs no rewrite rules
 to serve it.
 
+The home page hero (`assets/hero.css`, `assets/hero.js`, the loop, banners and share cards) is built by
+`node identity/hero/build.mjs`; see `identity/hero/README.md`.
+
 ## The paths are a contract
 
 `PRODUCT.urls` in `extension/lib/product.js` names three of these addresses,

@@ -9,7 +9,7 @@
 <meta name="description" content="QA-Wrap (QA Wrap) by Nader Alzghoul: a free, open-source bug reporting tool for QA. It links each failure to its click and writes the bug report for Jira.">
 <meta name="author" content="Nader Alzghoul (NJ-Burrito)">
 <link rel="canonical" href="https://nj-burrito.github.io/QA-Wrap/">
-<meta name="theme-color" content="#1D2024">
+<meta name="theme-color" content="#141A2E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NJ-Burrito">
 <meta property="og:title" content="QA-Wrap: free bug reporting tool for Chrome, Edge, Firefox">
@@ -34,6 +34,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/nj-font.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hero.css">
 </head>
 <body data-lang="en">
 <a class="skip" href="#main">Skip to content · انتقل إلى المحتوى</a>
@@ -87,52 +88,86 @@
 
 <section class="hero-home hero">
 <div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<div class="hero-grid">
-  <div class="hero-copy">
+<div class="hero-head">
+  <div class="hero-title">
     <h1>QA-Wrap: record a test session, get the bug report</h1>
     <p class="tagline">Every failure, traced.</p>
+  </div>
+  <div class="hero-copy">
     <p class="lede">A free, open-source bug report extension for QA testers. No account and no server.</p>
     <p class="actions">
       <a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Chrome</a>
       <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Edge</a>
+      <a class="btn" href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Firefox</a>
     </p>
     <p class="film-link"><a href="#film"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>See QA-Wrap in action · 40 s</a></p>
     <p class="note">Free, MIT licence. English and Arabic. Chrome installs from the release zip, Edge from Microsoft Edge Add-ons, Firefox from Firefox Add-ons. Opera is in review.</p>
   </div>
-  <div class="rw" aria-hidden="true">
-  <div class="rw-bar"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><g transform="translate(-2 3.5)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="mark-ring" d="M45.01 37.98 A17 17 0 1 0 34.97 46.26"/><path class="mark-check" d="M36 36L42.5 44L55 20"/></g></svg><span class="rw-title">Application submit returns 500</span><span class="rw-badge">Failed</span></div>
-  <div class="rw-body">
-    <p class="rw-h">Steps to reproduce</p>
-    <ol class="rw-steps"><li><b>1</b><span>Typed "ACME Demo" into Applicant name</span></li><li><b>2</b><span>Typed "••••••••" into Password</span></li><li class="hit"><b>3</b><span>Clicked Submit application</span></li></ol>
-    <span class="rw-line"></span>
-    <div class="rw-fail"><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><div><strong dir="ltr">POST /api/applications 500</strong><small>right after the click</small></div><span class="rw-conf">high confidence</span></div>
-  </div>
 </div>
-</div>
+  <figure class="stage">
+    <figcaption class="sr-only">A stitched form on indigo cloth. A coral thread runs from the pressed button to the failed request, then sews the bug report onto a linen patch.</figcaption>
+    <div class="art" aria-hidden="true"><video class="hero-loop" muted loop playsinline preload="none" tabindex="-1" width="1672" height="941" poster="assets/hero-poster.webp"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+    <div class="cloth-words">
+      <p class="cw-l1">Applicant name</p>
+      <p class="cw-v1" data-at="0.4"><bdi dir="ltr">ACME Demo</bdi></p>
+      <p class="cw-l2">Password</p>
+      <p class="cw-v2" data-at="0.9" aria-hidden="true">××××××××</p>
+      <p class="cw-btn">Submit application</p>
+      <p class="cw-click" data-at="3.0">right after the click</p>
+      <p class="cw-500" data-at="3.5">500</p>
+      <p class="cw-req" data-at="3.8"><bdi dir="ltr">POST /api/applications</bdi></p>
+      <div class="cw-patch">
+        <p class="cw-title" data-at="5.4">Application submit returns 500</p>
+        <p class="cw-h" data-at="5.7">Steps to reproduce</p>
+        <ol data-at="5.9"><li>1. Typed "ACME Demo" into Applicant name</li><li>2. Typed "••••••••" into Password</li><li>3. Clicked Submit application</li></ol>
+        <p class="cw-h" data-at="6.3">What happened</p>
+        <p data-at="6.5"><bdi dir="ltr">POST /api/applications 500</bdi>, right after the click</p>
+        <p class="cw-h" data-at="6.8">Evidence</p>
+        <p data-at="7.0">The failed request, console output, screenshot</p>
+      </div>
+    </div>
+  </figure>
 </div>
 <div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<div class="hero-grid">
-  <div class="hero-copy">
+<div class="hero-head">
+  <div class="hero-title">
     <p class="h1" role="heading" aria-level="1">QA-Wrap: سجّل جلسة الاختبار، واحصل على تقرير الخلل</p>
     <p class="tagline">كل عطل، متتبع.</p>
+  </div>
+  <div class="hero-copy">
     <p class="lede">إضافة متصفح مجانية ومفتوحة المصدر لكتابة تقارير الأخطاء، لمختبري الجودة. بلا حساب وبلا خادم.</p>
     <p class="actions">
       <a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Chrome</a>
       <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Edge</a>
+      <a class="btn" href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Firefox</a>
     </p>
     <p class="film-link"><a href="#film"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>شاهد <bdi dir="ltr">QA-Wrap</bdi> وهو يعمل · 40 ثانية</a></p>
     <p class="note">مجانية برخصة MIT، بالعربية والإنجليزية. تُثبَّت في Chrome من ملف الإصدار المضغوط، وفي Edge من متجر إضافات Microsoft Edge، وفي Firefox من إضافات Firefox. وOpera قيد المراجعة.</p>
   </div>
-  <div class="rw" aria-hidden="true">
-  <div class="rw-bar"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><g transform="translate(-2 3.5)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="mark-ring" d="M45.01 37.98 A17 17 0 1 0 34.97 46.26"/><path class="mark-check" d="M36 36L42.5 44L55 20"/></g></svg><span class="rw-title">إرسال الطلب يعيد الخطأ 500</span><span class="rw-badge">فشل</span></div>
-  <div class="rw-body">
-    <p class="rw-h">خطوات إعادة الإنتاج</p>
-    <ol class="rw-steps"><li><b>1</b><span>كتب «ACME Demo» في حقل اسم مقدم الطلب</span></li><li><b>2</b><span>كتب «••••••••» في حقل كلمة المرور</span></li><li class="hit"><b>3</b><span>ضغط إرسال الطلب</span></li></ol>
-    <span class="rw-line"></span>
-    <div class="rw-fail"><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><div><strong dir="ltr">POST /api/applications 500</strong><small>مباشرة بعد الضغطة</small></div><span class="rw-conf">ثقة عالية</span></div>
-  </div>
 </div>
-</div>
+  <figure class="stage">
+    <figcaption class="sr-only">نموذج مطرز على قماش نيلي. خيط مرجاني يمتد من الزر المضغوط إلى الطلب الفاشل، ثم يخيط تقرير الخلل على رقعة من الكتان.</figcaption>
+    <div class="art" aria-hidden="true"><video class="hero-loop" muted loop playsinline preload="none" tabindex="-1" width="1672" height="941" poster="assets/hero-poster.webp"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+    <div class="cloth-words">
+      <p class="cw-l1">اسم مقدم الطلب</p>
+      <p class="cw-v1" data-at="0.4"><bdi dir="ltr">ACME Demo</bdi></p>
+      <p class="cw-l2">كلمة المرور</p>
+      <p class="cw-v2" data-at="0.9" aria-hidden="true">××××××××</p>
+      <p class="cw-btn">إرسال الطلب</p>
+      <p class="cw-click" data-at="3.0">مباشرة بعد الضغطة</p>
+      <p class="cw-500" data-at="3.5">500</p>
+      <p class="cw-req" data-at="3.8"><bdi dir="ltr">POST /api/applications</bdi></p>
+      <div class="cw-patch">
+        <p class="cw-title" data-at="5.4">إرسال الطلب يعيد الخطأ 500</p>
+        <p class="cw-h" data-at="5.7">خطوات إعادة الإنتاج</p>
+        <ol data-at="5.9"><li>1. كتب «ACME Demo» في حقل اسم مقدم الطلب</li><li>2. كتب «••••••••» في حقل كلمة المرور</li><li>3. ضغط إرسال الطلب</li></ol>
+        <p class="cw-h" data-at="6.3">ما الذي حدث</p>
+        <p data-at="6.5"><bdi dir="ltr">POST /api/applications 500</bdi> مباشرة بعد الضغطة</p>
+        <p class="cw-h" data-at="6.8">الأدلة</p>
+        <p data-at="7.0">الطلب الفاشل، ومخرجات وحدة التحكم، ولقطة الشاشة</p>
+      </div>
+    </div>
+  </figure>
 </div>
 </section>
 <div class="jump">
@@ -277,7 +312,7 @@
 <div class="wrap" data-lang-block="en" lang="en" dir="ltr">
 <h2>What you are looking at</h2>
 <div class="gallery-ctl"><button type="button" data-gal="-1" aria-label="Previous screen"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button><button type="button" data-gal="1" aria-label="Next screen"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button></div>
-<div class="gallery" role="region" tabindex="0" aria-label="What you are looking at"><figure><video class="banner-loop" muted loop playsinline preload="none" poster="assets/banner-poster.jpg" width="1280" height="640" aria-label="QA-Wrap, animated banner"><source src="assets/banner.mp4" type="video/mp4"></video><figcaption>QA-Wrap in motion.</figcaption></figure><figure>
+<div class="gallery" role="region" tabindex="0" aria-label="What you are looking at"><figure><video class="banner-loop" muted loop playsinline preload="none" poster="assets/banner-poster.webp" width="1280" height="640" aria-label="QA-Wrap, animated banner"><source src="assets/banner.mp4" type="video/mp4"></video><figcaption>From the click to the report: the thread ties the button to the failed request, then sews the bug report.</figcaption></figure><figure>
           <picture><source type="image/webp" srcset="assets/shots/1-report-broke-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/1-report-broke-3.11.0.png" width="1280" height="800"
                alt="The QA-Wrap report for a session titled Application submit returns 500. A red Failed badge sits above the headline POST /api/applications 500, right after: Clicked Submit application, with the three steps to reproduce listed beside it and the third highlighted. Chips read 1 traced failure, 1 related error and 7 accessibility issues, and the What broke tab shows the click and the failed request side by side."></picture>
           <figcaption>The failure and the click before it: the headline names the request, the steps to reproduce end on the click that caused it, and nothing says Passed.</figcaption>
@@ -304,7 +339,7 @@
 <div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
 <h2>ما الذي تراه</h2>
 <div class="gallery-ctl"><button type="button" data-gal="-1" aria-label="الشاشة السابقة"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button><button type="button" data-gal="1" aria-label="الشاشة التالية"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button></div>
-<div class="gallery" role="region" tabindex="0" aria-label="ما الذي تراه"><figure><video class="banner-loop" muted loop playsinline preload="none" poster="assets/banner-poster.jpg" width="1280" height="640" aria-label="بانر QA-Wrap المتحرك"><source src="assets/banner.mp4" type="video/mp4"></video><figcaption>QA-Wrap في حركة.</figcaption></figure><figure>
+<div class="gallery" role="region" tabindex="0" aria-label="ما الذي تراه"><figure><video class="banner-loop" muted loop playsinline preload="none" poster="assets/banner-poster-ar.webp" width="1280" height="640" aria-label="بانر QA-Wrap المتحرك"><source src="assets/banner-ar.mp4" type="video/mp4"></video><figcaption>من النقرة إلى التقرير: الخيط يصل الزر بالطلب الفاشل ثم يخيط تقرير الخلل.</figcaption></figure><figure>
           <picture><source type="image/webp" srcset="assets/shots/ar/1-report-broke-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/1-report-broke-3.11.0.png" width="1280" height="800"
                alt="تقرير QA-Wrap لجلسة عنوانها: إرسال الطلب يعيد الخطأ 500. شارة حمراء تقرأ فشل فوق العنوان: طلب POST إلى api/applications يعيد 500 مباشرة بعد: ضغط إرسال الطلب، وبجانبه خطوات إعادة الإنتاج الثلاث والثالثة مميزة. تقرأ الشارات: عطل واحد متتبع، وخطأ واحد مرتبط، و7 مشكلات وصول، وتبويب ما الذي تعطل يعرض الضغطة والطلب الفاشل جنبا إلى جنب."></picture>
           <figcaption>العطل والضغطة التي سبقته: العنوان يسمي الطلب، وخطوات إعادة الإنتاج تنتهي عند الضغطة التي سببته، ولا شيء فيه يقول نجح.</figcaption>
@@ -659,6 +694,7 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/hero.js" defer></script>
 <script src="assets/nj-signature.js" defer></script>
 </body>
 </html>

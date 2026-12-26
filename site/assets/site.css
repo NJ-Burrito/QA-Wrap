@@ -1,11 +1,10 @@
 /* QA Wrap site stylesheet.
    One file, no build step. Every page loads this and nj-font.css, nothing else.
 
-   The look: "Salsa & Slate, Amman edition" (identity/BRAND.md). Basalt bands
-   carry the product (the hero, the trust statement, the footer), limestone
-   carries the reading. Petra is for the failure and the one primary action,
-   guac for a pass, never decoration. No gradient, no glow, one shadow and it
-   is only on the report window that floats. Radii 4 / 7 / 10 / pill.
+   The look: "The Pulled Thread". The page is one piece of stitched cloth: indigo
+   bands carry the product (hero, trust, footer), linen carries the reading, and
+   one coral thread is for the failure, the one primary action and the running
+   stitch down the home page. Guac is for a pass. Radii 4 / 7 / 10 / pill.
    Hover changes colour, never geometry.
 
    WHY the colours are hard-coded: the site deploys on its own, to a static
@@ -19,17 +18,17 @@
 :root {
   --petra: #B5432B;
   --guac: #2A7A3B;
-  --limestone: #F1EFE9;
-  --basalt: #1D2024;
+  --limestone: #EFEBE2;
+  --basalt: #1A2040;
   --tortilla: #D8C6A4;
 
-  --surface: #FAF8F4;
-  --surface-sunken: #F1EFE9;
+  --surface: #F8F5EE;
+  --surface-sunken: #EFEBE2;
   --text: #262B30;
   --text-mid: #353B41;
   --text-muted: #5D646B;
-  --border: rgba(29, 32, 36, 0.16);
-  --border-strong: rgba(29, 32, 36, 0.28);
+  --border: rgba(26, 32, 64, 0.16);
+  --border-strong: rgba(26, 32, 64, 0.28);
 
   --accent: #B5432B;
   --accent-hover: #A33A24;
@@ -37,8 +36,8 @@
   --accent-ink: #A33A24;
 
   /* The always-dark bands (the dark-theme values of the same tokens). */
-  --band: #15181B;
-  --band-raise: #1D2125;
+  --band: #12172C;
+  --band-raise: #1A2140;
   --on-band: #ECEAE3;
   --on-band-mid: #CDD2D6;
   --on-band-muted: #A3A9AF;
@@ -66,11 +65,11 @@
   :root:not([data-theme="light"]) {
     --petra: #FF8A6E;
     --limestone: #ECEAE3;
-    --basalt: #15181B;
+    --basalt: #12172C;
     --tortilla: #6F5C40;
 
-    --surface: #1D2125;
-    --surface-sunken: #15181B;
+    --surface: #1A2140;
+    --surface-sunken: #12172C;
     --text: #ECEAE3;
     --text-mid: #CDD2D6;
     --text-muted: #A3A9AF;
@@ -86,11 +85,11 @@
 :root[data-theme="dark"] {
   --petra: #FF8A6E;
   --limestone: #ECEAE3;
-  --basalt: #15181B;
+  --basalt: #12172C;
   --tortilla: #6F5C40;
 
-  --surface: #1D2125;
-  --surface-sunken: #15181B;
+  --surface: #1A2140;
+  --surface-sunken: #12172C;
   --text: #ECEAE3;
   --text-mid: #CDD2D6;
   --text-muted: #A3A9AF;
@@ -321,58 +320,21 @@ main:not(.home) .hero .lead { margin-top: 1rem; }
 .band-sunken { background: var(--surface-sunken); }
 .band h2 { margin-bottom: 1.75rem; }
 
-/* Hero */
-.hero-home {
-  background-color: var(--band); color: var(--on-band);
-  padding: clamp(1.75rem, 5vw, 4.5rem) 0 clamp(2.5rem, 7vw, 5rem);
-  overflow: hidden;
-}
-.hero-grid { display: grid; gap: 2rem; align-items: center; }
-.hero-home h1 { color: var(--on-band); font-size: clamp(2rem, 8.6vw, 3.4rem); margin-bottom: 0.9rem; }
-.hero-home .tagline {
-  font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 5.4vw, 2rem);
-  line-height: 1.15; color: var(--band-accent); margin: 0 0 1.5rem;
-}
-.hero-home .actions { margin-top: 0; }
-.hero-home .note { color: var(--on-band-muted); margin-top: 0.9rem; }
-.hero-home .hero-copy { max-width: 34rem; }
-@media (min-width: 62rem) {
-  .hero-grid { grid-template-columns: 1fr 1.08fr; gap: 3.5rem; }
-}
-
-/* The report window: the product's own report, the way the film shows it. */
-.rw {
-  background: var(--band-raise); color: var(--on-band); border: 1px solid var(--band-line);
-  border-radius: var(--r-lg); box-shadow: var(--shadow-2); overflow: hidden; font-size: 0.95rem;
-  animation: rw-in .7s var(--ease) .1s backwards;
-}
-.rw-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1rem; border-bottom: 1px solid var(--band-line); flex-wrap: wrap; }
-.rw-bar svg { width: 22px; height: 22px; flex: none; }
-.rw-title { font-weight: 700; flex: 1 1 10rem; min-width: 0; line-height: 1.3; }
-.rw-badge { background: rgba(255, 138, 110, 0.16); color: var(--band-accent); font-weight: 700; font-size: 0.85rem; padding: 0.2rem 0.75rem; border-radius: 999px; }
-.rw-body { padding: 1rem 1rem 1.1rem; }
-.rw-h { font-weight: 700; margin: 0 0 0.5rem; color: var(--on-band); }
-.rw-steps { list-style: none; margin: 0; padding: 0; }
-.rw-steps li { display: flex; gap: 0.85rem; align-items: baseline; padding: 0.45rem 0.6rem; margin: 0; color: var(--on-band-mid); border: 1.5px solid transparent; border-radius: var(--r-sm); line-height: 1.4; }
-.rw-steps b { color: var(--on-band-muted); min-width: 1ch; }
-.rw-steps li.hit { border-color: var(--band-accent); color: var(--band-accent); font-weight: 700; animation: rw-hit .5s var(--ease) 1s backwards; }
-.rw-steps li.hit b { color: var(--band-accent); }
-.rw-line { display: block; width: 2px; height: 1.1rem; background: var(--band-accent); margin: 0 0 0 1.35rem; transform-origin: top; animation: rw-trace .4s var(--ease) 1.3s backwards; }
-[dir="rtl"] .rw-line { margin: 0 1.35rem 0 0; }
-.rw-fail {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.85rem; padding: 0.8rem 0.9rem;
-  background: var(--band); border: 1.5px solid var(--band-accent); border-radius: var(--r-md);
-  animation: rw-hit .5s var(--ease) 1.6s backwards;
-}
-.rw-fail > svg { width: 28px; height: 28px; color: var(--band-accent); }
-.rw-fail div { flex: 1 1 11rem; min-width: 0; }
-.rw-fail strong { display: block; color: var(--on-band); line-height: 1.3; overflow-wrap: anywhere; }
-.rw-fail small { color: var(--on-band-muted); font-size: 0.88rem; }
-.rw-conf { color: var(--band-pass); border: 1.5px solid var(--band-pass); border-radius: 999px; padding: 0.1rem 0.7rem; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
-@keyframes rw-in { from { opacity: 0; transform: translateY(14px); } }
-@keyframes rw-hit { from { opacity: 0; transform: translateY(6px); } }
-@keyframes rw-trace { from { transform: scaleY(0); } }
-@media (prefers-reduced-motion: reduce) { .rw, .rw-steps li.hit, .rw-line, .rw-fail { animation: none; } }
+/* Hero: the headline, then the cloth itself. */
+.hero-home { background: var(--band) url(cloth-tile.webp) 0 0 / 235px; color: var(--on-band); padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1rem, 3vw, 2rem); overflow: hidden; }
+.hero-head { display: grid; gap: 1.25rem 3.5rem; align-items: end; }
+.hero-home h1, .hero-home .h1 { font-family: var(--font); font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--on-band-mid); margin: 0 0 0.6rem; }
+.hero-home .tagline { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.04; color: var(--on-band); margin: 0; text-wrap: balance; }
+.hero-home [lang="ar"] .tagline { line-height: 1.3; font-size: clamp(2.4rem, 8vw, 4.6rem); }
+.hero-home .lede { font-size: 1.1rem; margin: 0 0 1rem; }
+.hero-home .actions { margin: 0 0 0.6rem; }
+.hero-home .film-link { margin-bottom: 0.4rem; }
+.hero-home .film-link a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--band-accent); }
+.hero-home .note { color: var(--on-band-muted); margin: 0; }
+.hero-home .stage { margin-top: -0.75rem; }
+.hero-home .film-link a { display: inline-block; padding: 0.55rem 0; } .hero-home .film-link a .fi { display: inline-block; vertical-align: middle; margin-inline-end: 0.5rem; }
+@media (max-width: 35rem) { .hero-home .stage { margin-inline: calc(var(--gutter) * -1); } .hero-home .actions { gap: 0.5rem; } .hero-home .actions a { padding: 0 0.8rem; gap: 0.4rem; } }
+@media (min-width: 62rem) { .hero-head { grid-template-columns: 1.15fr 1fr; } .hero-title { padding-bottom: 1rem; } }
 
 /* Jump links */
 .jump { background: var(--band); border-top: 1px solid var(--band-line); }
@@ -524,7 +486,7 @@ body[data-lang="ar"] [data-lang-block="en"] { display: none; }
 [dir="rtl"] { text-align: right; }
 [dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-right: 1.25rem; }
 [dir="rtl"] .toc, [dir="rtl"] .quick, [dir="rtl"] .more-grid, [dir="rtl"] .facts, [dir="rtl"] .groups,
-[dir="rtl"] .jump ul, [dir="rtl"] .steps, [dir="rtl"] .install-list, [dir="rtl"] footer ul, [dir="rtl"] .rw-steps { padding-right: 0; }
+[dir="rtl"] .jump ul, [dir="rtl"] .steps, [dir="rtl"] .install-list, [dir="rtl"] footer ul { padding-right: 0; }
 [dir="rtl"] th, [dir="rtl"] td { text-align: right; padding: 0.6rem 0 0.6rem 1.25rem; }
 [dir="rtl"] table td:last-child, [dir="rtl"] table th:last-child { padding-left: 0; padding-right: 1.25rem; }
 [dir="rtl"] caption { text-align: right; }
@@ -594,17 +556,7 @@ a.cta:hover, a.cta:focus-visible { color: var(--accent-text); }
 .band-dark a.cta:hover, .hero-home a.cta:hover { color: var(--band-accent-text); }
 h1, h2, h3, .h1 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
-.rw-fail strong, .rw-steps b, .rw-conf, .rw-badge { font-variant-numeric: tabular-nums; }
 .cta:active, .btn:active { transform: scale(0.97); }
-
-/* Motion hooks. html.motion is set in <head> only when reduced motion is not asked for.
-   Without assets/motion.js the hero reveals itself at 2.6 s (the fallback below);
-   with it, .rw-live hands the window to GSAP. */
-.motion .rw .rw-steps li, .motion .rw .rw-line, .motion .rw .rw-fail, .motion .rw .rw-badge, .motion .rw .rw-conf { animation: rw-fallback .3s var(--ease) 2.6s both; }
-.motion .rw.rw-live .rw-steps li, .motion .rw.rw-live .rw-line, .motion .rw.rw-live .rw-fail, .motion .rw.rw-live .rw-badge, .motion .rw.rw-live .rw-conf { animation: none; }
-@keyframes rw-fallback { from { opacity: 0; } to { opacity: 1; } }
-.rw-badge, .rw-conf { display: inline-block; }
-.rw-steps li { transform-origin: center; }
 
 /* How it works: the accent trace over the grey connector (motion.js tweens --trace 0 to 1). */
 .steps > li { --trace: 1; }
@@ -650,3 +602,26 @@ p, li, figcaption { text-wrap: pretty; }
 .film-grid .poster:hover img, .film-grid .poster:focus-visible img { transform: scale(1.03); }
 .film-grid .poster:hover::after, .film-grid .poster:focus-visible::after { transform: scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .film-grid .poster img, .film-grid .poster::after { transition: none; } }
+
+/* ---- The thread ---------------------------------------------------------- */
+/* Stitched buttons: a running stitch just inside the edge. */
+.cta, .btn { position: relative; }
+.cta::after, .btn::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed currentColor; border-radius: 4px; opacity: 0.55; pointer-events: none; }
+/* One coral running stitch down the start edge of the home page, through every section. */
+main.home > section:not(.hero-home) { position: relative; }
+main.home > section:not(.hero-home)::before {
+  content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--gutter) * 0.4); width: 3px; pointer-events: none;
+  background: repeating-linear-gradient(#FF6E50 0 16px, transparent 16px 27px);
+}
+.home .band-dark { background: var(--band) url(cloth-tile.webp) 0 0 / 235px; }
+.home .steps > li::before { height: 3px; background: repeating-linear-gradient(90deg, #E0593D 0 12px, transparent 12px 20px); }
+@media (max-width: 51.99rem) { .home .steps > li::before { width: 3px; height: auto; background: repeating-linear-gradient(#E0593D 0 12px, transparent 12px 20px); } }
+.home .step-ico { outline: 1.5px dashed var(--band-accent); outline-offset: -5px; }
+/* The report step is the patch from the hero. */
+.home .steps > li:last-child .step-ico { background: url(linen-tile.webp) #E4DED3; color: #962F1B; outline-color: #B5432B; }
+.home .trust-line { border: 2px dashed var(--band-accent); border-radius: 4px; padding: 1.25rem 1.5rem; }
+.band-dark .wrap { position: relative; }
+.home .steps > li::after { width: 3px; background: repeating-linear-gradient(#FF6E50 0 12px, transparent 12px 20px); }
+@media (min-width: 52rem) { .home .steps > li::after { width: auto; height: 3px; background: repeating-linear-gradient(90deg, #FF6E50 0 12px, transparent 12px 20px); } }
+/* Sections far below the fold are not rendered until near, so their pictures are not part of the first load. */
+.home #films, .home #tutorials, .home #screens { content-visibility: auto; contain-intrinsic-size: auto 700px; }

@@ -66,7 +66,7 @@
   }).catch(function () { /* a network error says nothing about the file: keep the poster */ });
 })();
 
-/* The animated banner is a 300 KB muted loop (MP4, with a poster): it starts only when its slide is on screen,
+/* The animated banner is a muted loop (MP4, with a poster): it starts only when its slide is on screen,
    and never for a reader who asked for reduced motion, who keeps the poster. */
 (function () {
   var vids = document.querySelectorAll('video.banner-loop');
@@ -88,7 +88,7 @@
    has loaded and when the browser is idle, never when the reader asked for reduced motion
    (the inline head script sets html.motion only then). Every element is visible without it. */
 (function () {
-  if (!document.documentElement.classList.contains('motion') || !document.querySelector('.rw')) return;
+  if (!document.documentElement.classList.contains('motion') || !document.querySelector('.steps')) return;
   function add(src, done) { var s = document.createElement('script'); s.src = src; if (done) s.onload = done; document.head.appendChild(s); }
   function go() { add('assets/vendor/gsap.min.js', function () { add('assets/vendor/ScrollTrigger.min.js', function () { add('assets/motion.js'); }); }); }
   function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(go, { timeout: 700 }); }
