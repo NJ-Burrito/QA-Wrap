@@ -312,7 +312,7 @@ main:not(.home) .hero h1::after { content: ""; display: block; width: 3rem; heig
 main:not(.home) .hero .lead { margin-top: 1rem; }
 
 /* ---- Home: bands -------------------------------------------------------- */
-.band { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+.band { padding: clamp(2rem, 4vw, 3rem) 0; }
 .band-dark { background: var(--band); color: var(--on-band); }
 .band-dark h2, .band-dark h3 { color: var(--on-band); }
 .band-dark p, .band-dark li { color: var(--on-band-mid); }
@@ -320,21 +320,18 @@ main:not(.home) .hero .lead { margin-top: 1rem; }
 .band-sunken { background: var(--surface-sunken); }
 .band h2 { margin-bottom: 1.75rem; }
 
-/* Hero: the headline, then the cloth itself. */
-.hero-home { background: var(--band) url(cloth-tile.webp) 0 0 / 235px; color: var(--on-band); padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(1rem, 3vw, 2rem); overflow: hidden; }
-.hero-head { display: grid; gap: 1.25rem 3.5rem; align-items: end; }
-.hero-home h1, .hero-home .h1 { font-family: var(--font); font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--on-band-mid); margin: 0 0 0.6rem; }
-.hero-home .tagline { font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.5rem); line-height: 1.04; color: var(--on-band); margin: 0; text-wrap: balance; }
-.hero-home [lang="ar"] .tagline { line-height: 1.3; font-size: clamp(2.4rem, 8vw, 4.6rem); }
-.hero-home .lede { font-size: 1.1rem; margin: 0 0 1rem; }
-.hero-home .actions { margin: 0 0 0.6rem; }
-.hero-home .film-link { margin-bottom: 0.4rem; }
-.hero-home .film-link a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--band-accent); }
-.hero-home .note { color: var(--on-band-muted); margin: 0; }
-.hero-home .stage { margin-top: -0.75rem; }
-.hero-home .film-link a { display: inline-block; padding: 0.55rem 0; } .hero-home .film-link a .fi { display: inline-block; vertical-align: middle; margin-inline-end: 0.5rem; }
-@media (max-width: 35rem) { .hero-home .stage { margin-inline: calc(var(--gutter) * -1); } .hero-home .actions { gap: 0.5rem; } .hero-home .actions a { padding: 0 0.8rem; gap: 0.4rem; } }
-@media (min-width: 62rem) { .hero-head { grid-template-columns: 1.15fr 1fr; } .hero-title { padding-bottom: 1rem; } }
+/* Hero: the headline and the three buttons, then the cloth: the whole story fits the first screen. */
+.hero-home { background: var(--band) url(cloth-tile.webp) 0 0 / 235px; color: var(--on-band); padding: clamp(0.6rem, 1.5vw, 1.1rem) 0 0; overflow: hidden; }
+.hero-home .wrap { max-width: 82rem; }
+.hero-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; position: relative; z-index: 1; }
+.hero-home h1, .hero-home .h1 { font-family: var(--font); font-size: clamp(0.9rem, 1.6vw, 1.05rem); font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--on-band-mid); margin: 0 0 0.25rem; }
+.hero-home .tagline { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.1; color: var(--on-band); margin: 0; text-wrap: balance; }
+.hero-home [lang="ar"] .tagline { line-height: 1.35; }
+.hero-home .actions { margin: 0; }
+.hero-home .film-link { margin: 0.15rem 0 0; }
+.hero-home .film-link a { display: inline-block; padding: 0.55rem 0; color: var(--band-accent); }
+.hero-home .film-link a .fi { display: inline-block; vertical-align: middle; margin-inline-end: 0.5rem; }
+@media (max-width: 35rem) { .hero-home .actions { gap: 0.5rem; flex-wrap: nowrap; } .hero-home .actions a { padding: 0 0.85rem; min-height: 44px; } .hero-home .actions .fi { display: none; } }
 
 /* Jump links */
 .jump { background: var(--band); border-top: 1px solid var(--band-line); }
@@ -349,31 +346,6 @@ main:not(.home) .hero .lead { margin-top: 1rem; }
   transition: color .2s var(--ease), border-color .2s var(--ease);
 }
 .jump a:hover { color: var(--band-accent); border-bottom-color: var(--band-accent); }
-
-/* Steps: one trace line runs through three stops */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; position: relative; }
-.steps > li { margin: 0; position: relative; padding-inline-start: 4.25rem; }
-.steps > li::before {
-  content: ""; position: absolute; inset-inline-start: 1.6rem; top: 3.4rem; bottom: -2.2rem;
-  width: 2px; background: var(--border-strong);
-}
-.steps > li:last-child::before { display: none; }
-.step-ico {
-  position: absolute; inset-inline-start: 0; top: 0; width: 3.4rem; height: 3.4rem;
-  display: grid; place-items: center; border-radius: var(--r-lg);
-  background: var(--band); color: var(--band-accent);
-}
-.step-ico .fi { width: 26px; height: 26px; }
-.steps h3 { margin: 0 0 0.35rem; font-size: 1.25rem; }
-.steps p { margin: 0 0 0.9rem; color: var(--text-mid); }
-.steps details.fold { background: transparent; }
-@media (min-width: 52rem) {
-  .steps { grid-template-columns: 1fr 1.2fr 1fr; gap: 2.5rem; align-items: start; }
-  .steps > li { padding-inline-start: 0; padding-top: 4.9rem; }
-  .step-ico { width: 3.4rem; height: 3.4rem; }
-  .steps > li::before { inset-inline-start: 3.4rem; inset-inline-end: -2.5rem; top: 1.7rem; bottom: auto; width: auto; height: 2px; }
-  .steps > li:last-child::before { display: none; }
-}
 
 /* Film */
 /* Concentric corners: inner radius = outer radius - padding - border. */
@@ -486,7 +458,7 @@ body[data-lang="ar"] [data-lang-block="en"] { display: none; }
 [dir="rtl"] { text-align: right; }
 [dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-right: 1.25rem; }
 [dir="rtl"] .toc, [dir="rtl"] .quick, [dir="rtl"] .more-grid, [dir="rtl"] .facts, [dir="rtl"] .groups,
-[dir="rtl"] .jump ul, [dir="rtl"] .steps, [dir="rtl"] .install-list, [dir="rtl"] footer ul { padding-right: 0; }
+[dir="rtl"] .jump ul, [dir="rtl"] .install-list, [dir="rtl"] footer ul { padding-right: 0; }
 [dir="rtl"] th, [dir="rtl"] td { text-align: right; padding: 0.6rem 0 0.6rem 1.25rem; }
 [dir="rtl"] table td:last-child, [dir="rtl"] table th:last-child { padding-left: 0; padding-right: 1.25rem; }
 [dir="rtl"] caption { text-align: right; }
@@ -558,19 +530,7 @@ h1, h2, h3, .h1 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
 .cta:active, .btn:active { transform: scale(0.97); }
 
-/* How it works: the accent trace over the grey connector (motion.js tweens --trace 0 to 1). */
-.steps > li { --trace: 1; }
-.motion .steps > li { --trace: 0; }
-.steps > li::after {
-  content: ""; position: absolute; inset-inline-start: 1.6rem; top: 3.4rem; bottom: -2.2rem;
-  width: 2px; background: var(--accent); transform-origin: top; transform: scaleY(var(--trace));
-}
-.steps > li:last-child::after { display: none; }
-@media (min-width: 52rem) {
-  .steps > li::after { inset-inline-start: 3.4rem; inset-inline-end: -2.5rem; top: 1.7rem; bottom: auto; width: auto; height: 2px; transform-origin: left; transform: scaleX(var(--trace)); }
-  [dir="rtl"] .steps > li::after { transform-origin: right; }
-}
-@media (prefers-reduced-motion: reduce) { .steps > li { --trace: 1; } .cta:active, .btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cta:active, .btn:active { transform: none; } }
 
 /* In-page film player (assets/site.js): one <dialog>, and the commercial's click-anywhere play button. */
 .film-box { position: relative; }
@@ -590,8 +550,8 @@ p, li, figcaption { text-wrap: pretty; }
 .vdlg-x:focus-visible { outline: 2px solid var(--band-accent); outline-offset: 2px; }
 
 /* Films (3.9.2): own grid, equal columns, no step connectors. */
-.film-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
-.film-grid > li { margin: 0; }
+.film-grid { list-style: none; margin: 0; padding: 0.25rem 0.25rem 1rem; display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; align-items: flex-start; }
+.film-grid > li { margin: 0; flex: 0 0 min(78%, 17rem); scroll-snap-align: start; }
 .film-grid h3 { margin: 0 0 0.35rem; font-size: 1.25rem; }
 .film-grid p { margin: 0 0 0.9rem; color: var(--text-mid); }
 .film-grid .poster { position: relative; display: block; margin-bottom: 14px; border-radius: 12px; overflow: hidden; }
@@ -607,21 +567,66 @@ p, li, figcaption { text-wrap: pretty; }
 /* Stitched buttons: a running stitch just inside the edge. */
 .cta, .btn { position: relative; }
 .cta::after, .btn::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed currentColor; border-radius: 4px; opacity: 0.55; pointer-events: none; }
-/* One coral running stitch down the start edge of the home page, through every section. */
-main.home > section:not(.hero-home) { position: relative; }
-main.home > section:not(.hero-home)::before {
-  content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: calc(var(--gutter) * 0.4); width: 3px; pointer-events: none;
-  background: repeating-linear-gradient(#FF6E50 0 16px, transparent 16px 27px);
-}
 .home .band-dark { background: var(--band) url(cloth-tile.webp) 0 0 / 235px; }
-.home .steps > li::before { height: 3px; background: repeating-linear-gradient(90deg, #E0593D 0 12px, transparent 12px 20px); }
-@media (max-width: 51.99rem) { .home .steps > li::before { width: 3px; height: auto; background: repeating-linear-gradient(#E0593D 0 12px, transparent 12px 20px); } }
-.home .step-ico { outline: 1.5px dashed var(--band-accent); outline-offset: -5px; }
-/* The report step is the patch from the hero. */
-.home .steps > li:last-child .step-ico { background: url(linen-tile.webp) #E4DED3; color: #962F1B; outline-color: #B5432B; }
 .home .trust-line { border: 2px dashed var(--band-accent); border-radius: 4px; padding: 1.25rem 1.5rem; }
 .band-dark .wrap { position: relative; }
-.home .steps > li::after { width: 3px; background: repeating-linear-gradient(#FF6E50 0 12px, transparent 12px 20px); }
-@media (min-width: 52rem) { .home .steps > li::after { width: auto; height: 3px; background: repeating-linear-gradient(90deg, #FF6E50 0 12px, transparent 12px 20px); } }
 /* Sections far below the fold are not rendered until near, so their pictures are not part of the first load. */
-.home #films, .home #tutorials, .home #screens { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+.home #how, .home #films, .home #tutorials, .home #screens { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+.home #how { contain-intrinsic-size: auto 1400px; }
+
+/* ---- Two grounds: indigo cloth for the story and privacy, the patch's linen (very quiet) for reading. ---- */
+.home > section:not(.hero-home):not(.band-dark) { background: linear-gradient(rgba(248, 245, 238, 0.9), rgba(248, 245, 238, 0.9)), url(linen-tile.webp) 0 0 / 260px; }
+:root[data-theme="dark"] .home > section:not(.hero-home):not(.band-dark) { background: linear-gradient(rgba(18, 23, 44, 0.96), rgba(18, 23, 44, 0.96)), url(linen-tile.webp) 0 0 / 260px; }
+
+/* ---- How it works: three close-ups, one thread. ---- */
+.closeups { --gap: clamp(2rem, 4vw, 3rem); --floss: 21px; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+.closeups .cu { margin: 0; position: relative; display: grid; gap: 1rem 3.5rem; align-items: center; padding-inline-start: 1.6rem; }
+.closeups p, .closeups ol { margin: 0; }
+.cu-art { position: relative; container-type: inline-size; max-width: 26rem; width: 100%; }
+.cu-art > img { display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+[dir="rtl"] .cu-art > img { transform: scaleX(-1); }
+.cu-text h3 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin: 0 0 0.5rem; }
+.cu-text > p { margin: 0 0 1rem; font-size: 1.1rem; }
+.home .cu-text details.fold { background: rgba(18, 23, 44, 0.7); }
+/* the thread: down the start edge on a narrow screen, with a turn into each object */
+.closeups .cu::before, .closeups .cu::after { content: ""; position: absolute; pointer-events: none; z-index: 1; filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55)); }
+.closeups .cu::before { inset-inline-start: 0; width: var(--floss); top: calc(var(--gap) * -1); bottom: 0; background: url(thread-v.webp) 0 0 / var(--floss) auto repeat-y; }
+.closeups .cu:first-child::before { top: -2rem; }
+.closeups .cu:last-child::before { bottom: auto; height: calc(var(--gap) + 3rem); }
+.closeups .cu::after { display: none; }
+.closeups .cu-art::before { content: ""; position: absolute; z-index: 1; inset-inline-start: -1.6rem; height: var(--floss); background: url(thread-h.webp) 0 0 / auto var(--floss) repeat-x; filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55)); }
+.closeups .cu-record .cu-art::before { top: calc(77.5% - var(--floss) / 2); width: calc(1.6rem + 10%); }
+.closeups .cu-linked .cu-art::before { top: 36%; width: calc(1.6rem + 36%); }
+.closeups .cu-filed .cu-art::before { top: 3.5rem; width: calc(1.6rem + 3%); }
+
+.cu-field { position: absolute; inset-inline: 15% 14%; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; font-size: 6cqw; font-weight: 700; color: #F4F1EA; line-height: 1.2; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8); transform: translateY(-50%); }
+.cu-f1 { top: 30.8%; } .cu-f2 { top: 54%; } .cu-f3 { top: 77.5%; }
+.cu-f3 { inset-inline: 16% 13%; font-size: 5.4cqw; }
+.cu-tag { font-size: max(0.75rem, 3.3cqw); font-weight: 700; color: #141A35; background: #EFE9DC; border: 1.5px dashed #B5432B; border-radius: 3px; padding: 0.1em 0.5em; text-shadow: none; white-space: nowrap; }
+.cu-request { position: absolute; z-index: 2; inset-inline: 8%; bottom: 0; display: grid; justify-items: center; gap: 0.2em; padding: 0.6em 0.8em; text-align: center; font-size: max(0.85rem, 4cqw); line-height: 1.35;
+  background: url(linen-tile.webp) 0 0 / 220px #E4DED3; color: #141A35; border: 2px dashed #B5432B; border-radius: 3px; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); }
+.cu-request bdi { font-weight: 700; }
+.home .band-dark .cu-request, .home .band-dark .cu-request span, .home .band-dark .cu-report p, .home .band-dark .cu-report li { color: #141A35; }
+.cu-conf { font-weight: 700; font-size: 0.85em; border: 1.5px solid #1F5E2E; border-radius: 999px; padding: 0 0.7em; }
+.home .band-dark .cu-request .cu-conf { color: #1F5E2E; }
+.cu-report { background: url(close-patch.webp) 0 0 / 100% 100%; padding: 2rem 2.25rem; font-size: 0.95rem; line-height: 1.4; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); }
+.home .band-dark .cu-report .cu-title { font-family: var(--display); font-weight: 700; font-size: 1.45em; line-height: 1.25; }
+.home .band-dark .cu-report .cu-h { color: #8A2A17; font-weight: 700; margin-top: 0.7em; }
+.cu-report ol { padding-inline-start: 1.3em; }
+.home .band-dark .cu-report li { margin: 0; }
+
+@media (min-width: 52rem) {
+  .closeups .cu { grid-template-columns: 1.15fr 1fr; padding-inline-start: 0; }
+  /* wide: the thread runs down the middle of the picture column, into each object and out of it */
+  .closeups .cu::before { --col: calc((100% - 3.5rem) * 1.15 / 2.15); --art: min(var(--col), 26rem); inset-inline-start: calc(var(--art) / 2 - var(--floss) / 2); bottom: auto; height: calc(var(--gap) + 8%); }
+  .closeups .cu:first-child::before { height: 4rem; }
+  .closeups .cu-linked::before { height: calc(var(--gap) + 42%); }
+  .closeups .cu:last-child::before { height: calc(var(--gap) + 3%); }
+  .closeups .cu-art::before { display: none; }
+  .closeups .cu-record .cu-art::after, .closeups .cu-linked .cu-art::after { content: ""; position: absolute; left: calc(50% - var(--floss) / 2); width: var(--floss); bottom: 0; z-index: 1;
+    background: url(thread-v.webp) 0 0 / var(--floss) auto repeat-y; filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55)); }
+  .closeups .cu-record .cu-art::after { top: 84%; }
+  .closeups .cu-linked .cu-art::after { top: 55%; }
+}

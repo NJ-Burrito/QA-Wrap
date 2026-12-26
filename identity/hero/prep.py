@@ -97,3 +97,15 @@ def tile(src, box, name, q):
 
 tile(cloth, (880, 540, 1264, 924), 'cloth-tile.webp', 62)
 tile(patch, (280, 580, 664, 964), 'linen-tile.webp', 62)
+
+# "How it works": three close cuts of the same photographs, and the floss that joins them.
+ASSETS = HERE.parents[1] / 'site' / 'assets'
+cloth.crop((90, 145, 740, 805)).save(ASSETS / 'close-record.webp', quality=58, method=6)
+snag.crop((1185, 178, 1671, 543)).resize((729, 548), Image.LANCZOS).save(ASSETS / 'close-knot.webp', quality=58, method=6)
+box.resize((724, 505), Image.LANCZOS).save(ASSETS / 'close-patch.webp', quality=50, method=6)
+floss = np.asarray(Image.open(OUT / 'strip.png').convert('RGBA'), float)[:, 40:360]
+n = floss.shape[1]
+wt = (1 - np.abs(np.linspace(-1, 1, n)))[None, :, None]
+loop = Image.fromarray(np.clip(floss * wt + np.roll(floss, n // 2, 1) * (1 - wt), 0, 255).astype(np.uint8), 'RGBA')
+loop.transpose(Image.ROTATE_90).save(ASSETS / 'thread-v.webp', quality=80, method=6)
+loop.save(ASSETS / 'thread-h.webp', quality=80, method=6)
