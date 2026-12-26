@@ -67,24 +67,6 @@
   }).catch(function () { /* a network error says nothing about the file: keep the poster */ });
 })();
 
-/* The animated banner is a muted loop (MP4, with a poster): it starts only when its slide is on screen,
-   and never for a reader who asked for reduced motion, who keeps the poster. */
-(function () {
-  var vids = document.querySelectorAll('video.banner-loop');
-  if (!vids.length) return;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) {
-        var p = e.target.play();
-        if (p && p.catch) p.catch(function () { /* autoplay refused: the poster stays */ });
-      } else { e.target.pause(); }
-    });
-  }, { rootMargin: '100px' });
-  vids.forEach(function (v) { io.observe(v); });
-})();
-
 /* Films stay on the page. Every link to an .mp4 opens one native <dialog> with the film in it; the href is kept, so
    without JavaScript (or with a modifier key) the link still opens the file. The video element is built on a press
    and removed on close, so nothing is fetched before one. The commercial's own player (#film) loses its controls at

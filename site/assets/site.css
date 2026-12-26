@@ -612,7 +612,7 @@ p, li, figcaption { text-wrap: pretty; }
 .home .band-dark .cu-request .cu-conf { color: #1F5E2E; }
 .cu-report { background: url(close-patch.webp) 0 0 / 100% 100%; padding: 2rem 2.25rem; font-size: 0.95rem; line-height: 1.4; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); }
 .home .band-dark .cu-report .cu-title { font-family: var(--display); font-weight: 700; font-size: 1.45em; line-height: 1.25; }
-.home .band-dark .cu-report .cu-h { color: #8A2A17; font-weight: 700; margin-top: 0.7em; }
+.home .band-dark .cu-report .cu-h { color: #6E1F10; font-weight: 700; margin-top: 0.7em; }
 .cu-report ol { padding-inline-start: 1.3em; }
 .home .band-dark .cu-report li { margin: 0; }
 

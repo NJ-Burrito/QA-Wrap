@@ -30,7 +30,7 @@
 .cloth-words .cw-patch { inset-inline-start: calc(var(--u) * 890); top: calc(var(--u) * 478); width: calc(var(--u) * 700); height: calc(var(--u) * 430);
   padding: calc(var(--u) * 42) calc(var(--u) * 50) 0; color: #141A35; text-shadow: none; font-size: calc(var(--u) * 26); box-sizing: border-box; }
 .cloth-words .cw-title { font-family: "NJ Serif Display", "NJ Sans", serif; font-weight: 700; font-size: calc(var(--u) * 39); line-height: 1.2; margin: 0 0 calc(var(--u) * 6); }
-.cloth-words .cw-h { font-size: calc(var(--u) * 23); font-weight: 700; color: #962F1B; margin-top: calc(var(--u) * 12); }
+.cloth-words .cw-h { font-size: calc(var(--u) * 23); font-weight: 700; color: #6E1F10; margin-top: calc(var(--u) * 12); }
 .cloth-words .cw-patch ol { list-style: none; }
 .cloth-words .cw-patch li { margin: 0; }
 
