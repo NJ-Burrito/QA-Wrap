@@ -108,7 +108,8 @@ console.log('signature.js — the banner');
     for (const label of ['BUILD', 'AT BOOT', 'QAW1']) assert.ok(text.includes(label), label);
     assert.ok(!/hazard|repeating-linear/.test(JSON.stringify(cap.lines)), 'no hazard stripes: Petra is the tape alone');
     assert.ok(!/poke at it/.test(text), 'the old list heading must not come back');
-    assert.ok(!/Thmanyah|Cairo/.test(JSON.stringify(cap.lines).replace(/'NJ Sans',ui-sans-serif,system-ui,sans-serif/g, '')) , 'NJ Sans only, with a generic fallback');
+    const faces = JSON.stringify(cap.lines).match(/font(?:-family)?:[^;"]*/g) || [];
+    assert.ok(faces.length && faces.every((f) => /'NJ Sans',ui-sans-serif,system-ui,sans-serif$/.test(f)), `NJ Sans only, with a generic fallback: ${faces}`);
   });
 }
 

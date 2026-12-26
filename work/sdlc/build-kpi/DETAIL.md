@@ -15,7 +15,7 @@
 - A session counts on the day it started; a bug on the day its note was filed; a recording session with no end uses its last event (never "now").
 - RTL: the plot mirrors (time right to left, value axis on the right). Debatable convention for time axes; chosen so charts read in the page direction. SVG text-anchor is direction-relative, handled by `anc()` in kpi/charts.js. Arabic axis dates are day/month in Latin digits, wrapped in an LRI isolate so 9/11 does not read 11/9.
 - Week starts Monday in English, Saturday in Arabic (weekStartsOn passed by the page).
-- PDF = the browser's print-to-PDF of the page under @media print (A4, controls hidden, cards unbroken). Real text, vector SVG, Thmanyah via the page's font token, direction from the UI language. Chosen over a hand-rolled PDF writer (no Arabic shaping, no font embedding) and over a canvas raster (not real text). Cost: the user picks "Save as PDF" in the print window (hint shown).
+- PDF = the browser's print-to-PDF of the page under @media print (A4, controls hidden, cards unbroken). Real text, vector SVG, the former house font via the page's font token, direction from the UI language. Chosen over a hand-rolled PDF writer (no Arabic shaping, no font embedding) and over a canvas raster (not real text). Cost: the user picks "Save as PDF" in the print window (hint shown).
 - Profile fine print: ONE call site, kpi/pdf.js `traceLine()`, dynamic `import('../core/profile.js')`, `loadProfile()` then `traceLine({lang,date,version})`; when the module is absent (current state: not on this branch) it returns '' and the page prints `QA Wrap {version} · {date}`. See RISK.
 
 ## Gates (this run)

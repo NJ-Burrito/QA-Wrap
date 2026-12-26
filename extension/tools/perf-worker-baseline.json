@@ -1,40 +1,40 @@
 {
   "n": 20,
-  "realKB": 761.55078125,
+  "realKB": 761.48828125,
   "cold": {
     "stub": {
-      "median": 8.5,
+      "median": 9.69999999999709,
       "samples": 20,
-      "spreadPct": 23.235294117715537
+      "spreadPct": 35.309278350593566
     },
-    "762 KB": {
-      "median": 57.84999999997672,
+    "761 KB": {
+      "median": 73.40000000000146,
       "samples": 20,
-      "spreadPct": 18.36646499573618
+      "spreadPct": 13.89645776568316
     },
     "real +70 KB": {
-      "median": 58.54999999998836,
+      "median": 71.55000000000291,
       "samples": 20,
-      "spreadPct": 16.097352689892443
+      "spreadPct": 15.688329839285817
     }
   },
   "paint": {
-    "with": 104,
-    "without": 92
+    "with": 130,
+    "without": 124
   },
   "overlay": {
-    "first": 32.699999999953434,
-    "warm": 12.70000000006985
+    "first": 47.60000000000582,
+    "warm": 20.69999999999709
   },
   "deltaMs": {
-    "x1": 0.7000000000116415,
-    "x6": 4.200000000069849
+    "x1": -1.8499999999985448,
+    "x6": -11.099999999991269
   },
   "load": {
-    "cpuBusyPctBefore": 3.8,
-    "worstSpreadPct": 18.4
+    "cpuBusyPctBefore": 8.8,
+    "worstSpreadPct": 15.7
   },
-  "measuredOn": "2026-11-24, linux 7.0.0-1020-azure, headless Chromium, 20 cold starts per variant, temp profiles",
+  "measuredOn": "2026-12-26, linux 7.0.0-1024-azure, headless Chromium, 20 cold starts per variant, temp profiles",
   "decision": "keep-byte-cap",
   "why": "The rule (830 KB under 15 ms worse than 760 KB at 6x -> ms gate) read literally is met (the padded copy measured faster), but run-to-run spread of one variant is tens of ms, so 15 ms cannot be resolved, and comment padding costs parse only, not evaluation. Evidence too weak to delete the ledger. The cap is not raised; the 6x column is projected (no CPU throttle exists for a service worker).",
   "soak": {

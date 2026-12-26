@@ -4,6 +4,8 @@ All notable changes, newest first. Versions are `major.minor.patch`.
 
 ## Unreleased
 
+## 3.11.0, 2026-12-26
+
 ### Changed
 
 - The interface, the site and every exported document are set in NJ-Font, the open typeface (SIL OFL 1.1), bundled with the extension.
@@ -481,7 +483,7 @@ Covers the council rounds of October 2026 (five rounds, then round 10).
 
 ### Changed
 
-- **Thmanyah everywhere**, including canvas text and code or locator text.
+- **The former house font everywhere**, including canvas text and code or locator text.
 - The debugger permission is disclosed plainly in the store documents.
 - The site and listing name Chrome and Edge only.
 - Colour-scheme and forced-colours fallbacks; the popup, bar and panel follow
@@ -511,7 +513,7 @@ Covers the council rounds of October 2026 (five rounds, then round 10).
 - **Store-facing documents now match the package.** `PRIVACY.md`, the public
   privacy page, `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, the store listing
   and `NOTICE` describe the vault (AES-GCM ciphertext, not plaintext tokens),
-  Thmanyah (not the earlier typeface), all 18 services, per-service host grants,
+  the former house font (not the earlier typeface), all 18 services, per-service host grants,
   evidence attachments, and that media attachments are not secret-scanned.
 - `tools/release-check.mjs` fails if a shipped document or the site names the
   earlier typeface or a Google font host, or if `PRIVACY.md` omits a provider
@@ -548,7 +550,7 @@ Covers the council rounds of October 2026 (five rounds, then round 10).
   horizontal move mirrors itself under RTL, and a reduced-motion block on every
   surface. No page invents a timing of its own any more.
 - **One typeface everywhere, including in the page.** (Historical: the typeface
-  was then the earlier open-licence face; it is now Thmanyah.)
+  was then the earlier open-licence face; it is now the former house font.)
   Every font family in the product resolved to the bundled face. The in-page overlay was the last holdout: its
   stylesheet is inlined into a closed shadow root, where a relative URL resolves
   against the site under test and where Chrome ignores an `@font-face` rule
@@ -859,7 +861,7 @@ of the same version, which is recorded under its own heading further down.
 - One licence file, `LICENSE`. `LICENSE.md` named a different rights holder and
   has been removed; the holder is named once, in `LICENSE`.
 - `NOTICE` lists what is actually redistributed: axe-core 4.13.0 (MPL-2.0, with
-  its source-availability statement) and the earlier typeface (OFL-1.1, since replaced by Thmanyah). The three fonts it used to name are not in the
+  its source-availability statement) and the earlier typeface (OFL-1.1, since replaced by the former house font). The three fonts it used to name are not in the
   product and never were.
 - The homepage, support and privacy addresses point at the publisher's domain
   instead of a repository that does not exist.

@@ -1,7 +1,7 @@
 # build-tut DETAIL (run qaw-1109, tutorials lane, branch wt-qaw-tut)
 
 ## Steps and evidence
-1. Read brief, worker-rules, requests R2, decisions D1/D2, the commercial's frames (basalt ground, ghost blocks, raised cards, corn/coral, Thmanyah), the `identity/banner` HyperFrames project (the house template), and the tutorials page/tests/release-check guards.
+1. Read brief, worker-rules, requests R2, decisions D1/D2, the commercial's frames (basalt ground, ghost blocks, raised cards, corn/coral, the former house font), the `identity/banner` HyperFrames project (the house template), and the tutorials page/tests/release-check guards.
 2. Built a shared kit: `videos-tut/kit/{kit.css,kit.js,symbols.html,fonts,gsap.min.js,logos}`, `videos-tut/build.mjs` (one script file per film -> an EN and an AR HyperFrames project), `chunks.mjs` (caption chunking), `gates.mjs` (text gates), `gen-prepro.mjs`, `gen-lessons.mjs`, `voice.py`.
 3. PREPRO.md for all six (generated from `videos-tut/src/*.json`): committed first (commit 1032eed).
 4. Films 1-3 built (`record-a-session`, `trace-a-failure`, `notes-and-bugs`), each EN + AR, 1920x1080 30 fps, 53 s, `npx hyperframes check` 0 errors on all six projects. Rendered once each with `--browser-gpu` (about 70-105 s each) to `site/media/tutorials/<id>-<lang>.mp4` (8.4-10.7 MB each) and a poster `<id>.jpg`.
@@ -67,7 +67,7 @@ A heredoc with two `E` terminators failed in the shell (nothing ran; redone with
    - event kinds: `panel.timeline.kind.{dom,net,pageerror,screenshot}` Actions/Network/Errors/Shots, الإجراءات/الشبكة/الأخطاء/اللقطات
    - film 3: `report.notes.all` All / الكل, `popup.breakdown.bugs` Bugs / الخلل, `popup.note.*`, `popup.note.placeholder` drawn without tashkeel.
 6. Deviations for the director: (a) film 3 AR title «الخلل وحده يحسب» reads two ways unvowelled (يَحسب / يُحسب); drawn as «الخلل وحده يدخل في أرقامك» (directing §6: rewrite, do not vowel). (b) Film 1 event pills show the event itself (Add to cart, GET /cart.html 200, Continue, Last Name is required, checkout-step-one.png) instead of the generic words Click/Request/Error/Screenshot, which have no frozen string; the counter card and the Timeline rows use the frozen kinds. (c) Film 2 shot 2 drops the Click/Request/Error labels by the dots (colour carries the kind; no frozen strings) and keeps 00:38, 00:41 and the 500 pill. (d) Product term clash stays the Lead's: overlay tag عيب vs popup/panel خلل; the films use خلل.
-7. Captions: Thmanyah Sans 700 at 44 px (the bible asks for 500; only 400 and 700 are in the repo). Not verified against the director.
+7. Captions: the former Sans 700 at 44 px (the bible asks for 500; only 400 and 700 are in the repo). Not verified against the director.
 
 ## Gate lines (stop 1)
 - `node videos-tut/gates.mjs` -> `344 checks passed, 0 failed`
@@ -85,7 +85,7 @@ A heredoc with two `E` terminators failed in the shell (nothing ran; redone with
 
 ## Kit C1-C5 (commit f74c9b0, alone; hash in work/sdlc/build-tut/KIT-READY)
 - C1/C2: `kit/qa-wrap-wordmark-dark.svg` (the lockup without its outlined "by" line, viewBox cropped to the Q tail); `#maker` text 16 px below the descender: EN "Made by Nader Alzghoul (NJ-Burrito)", AR «من صنع نادر الزغول (NJ-Burrito)», NJ-Burrito in a `<bdi>`.
-- C3: `kit/fonts/thmanyah-sans-500.woff2` (copied from the commercial build's thmanyahsans-Medium.woff2; kit fonts are tracked in this repo, as the 400/700/Display files already were); `.cap` weight 500.
+- C3: `kit/fonts/former-sans-500.woff2` (copied from the commercial build's former-sans-Medium.woff2; kit fonts are tracked in this repo, as the 400/700/Display files already were); `.cap` weight 500.
 - C4: `#cap::before` is now a 140 px band of rgba(23,26,29,.6) with a 40 px soft top; films keep world objects out of y >= 900 where the shot allows.
 - C5: `third(cx, w)` in kit.js; every press in films 1-3 lands on the button's inline-end third.
 
@@ -102,7 +102,7 @@ A heredoc with two `E` terminators failed in the shell (nothing ran; redone with
 - Masters (`-q delivery --browser-gpu`, 75-142 s each): site/media/tutorials/{record-a-session,trace-a-failure,notes-and-bugs}-{en,ar}.mp4, all 1920x1080, 30 fps, 52.000 s, 7.1-12.9 MB, video only (silent, captions burned in). Posters <id>.jpg 1280x720 from the EN master (46.0 / 40.5 / 47.5 s).
 - Stills the notes name, from the masters: work/sdlc/build-tut/final-stills/<id>-<lang>-<t>.png (26 files; film 1 5.5 11.6 32.9 51.0; film 2 6.4 12.5 47.8 51.0; film 3 12.8 19.5 41.5 47.5 51.0).
 - test-tutorials `99 check(s) passed`; test-films-hosted `9 passed, 0 failed`; ENTRY_SMOKE passed.
-- C3 font check: the render log lists no fonts; the built page loads thmanyah-sans-500.woff2 and `.cap` is weight 500 (seen in the AR 47.5 s still); a rendered-font list was not produced (not verified by that method).
+- C3 font check: the render log lists no fonts; the built page loads the former font file and `.cap` is weight 500 (seen in the AR 47.5 s still); a rendered-font list was not produced (not verified by that method).
 
 # round 3 (director's final check: films 1 and 2)
 - Film 1: z glyphs rise linearly (y 30 -> -110 over 1.8 s, one every 0.6 s: 47 px between neighbours, more than a glyph), so none overlap; s02 framing camOn(1470, 570, 1.15) ends the browser plate about 60 px above the caption band; Start recording press lands past the label (cx + w/2 - 34).
