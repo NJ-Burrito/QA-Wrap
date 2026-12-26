@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../site/assets/nj-font.css">
+<link rel="stylesheet" href="../../site/assets/hero.css">
+<style>
+  html, body { margin: 0; background: #0E1226; overflow: hidden; font-family: "NJ Sans", sans-serif; }
+  .stage { width: 1672px; }
+  .stage .art canvas { -webkit-mask-image: none; mask-image: none; }
+  .stage [data-at] { transition: none; }
+  .cw-head { inset-inline-start: 786px; top: 112px; width: 460px; }
+  .cw-head span { display: flex; align-items: center; gap: 12px; font: 700 34px "NJ Sans"; }
+  .cw-head b { display: block; margin-top: 14px; font: 700 76px/1.08 "NJ Serif Display"; }
+  [dir="rtl"] .cw-head b { line-height: 1.35; font-size: 68px; }
+  .cw-sign { inset-inline-start: 132px; top: 826px; width: 230px; opacity: .85; }
+  [dir="rtl"] .stage .art canvas { transform: scaleX(-1); }
+</style>
+</head>
+<body>
+<figure class="stage"><div class="art"><canvas width="1672" height="941"></canvas></div></figure>
+<script src="layers/centre.js"></script>
+<script>
+/* render(t) draws one moment of the loop from nothing: no clock, no CSS animation. LOOP seconds, t = 0 and t = LOOP are the same picture. */
+const LOOP = 9;
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const k = (t, a, b) => clamp((t - a) / (b - a));
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const back = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
+const cv = document.querySelector('canvas'), g = cv.getContext('2d');
+const off = document.createElement('canvas'); off.width = 1672; off.height = 941; const o = off.getContext('2d');
+const img = {};
+const ready = Promise.all(['cloth', 'thread', 'knot', 'pucker', 'strip', 'patch', 'patch-plain', 'needle'].map((n) => new Promise((ok, no) => {
+  const i = new Image(); i.onload = ok; i.onerror = () => no(new Error('layer ' + n)); i.src = 'layers/' + n + '.png'; img[n] = i;
+})));
+
+const PATCH = { x: 890, y: 478, w: 700, h: 430 };
+const TAIL = [[1432, 398], [1462, 486], [1520, 452], [1568, 496]];
+const bez = (u) => [0, 1].map((i) => (1 - u) ** 3 * TAIL[0][i] + 3 * (1 - u) ** 2 * u * TAIL[1][i] + 3 * (1 - u) * u * u * TAIL[2][i] + u ** 3 * TAIL[3][i]);
+
+function thread(p) {
+  if (p <= 0) return;
+  const seg = CENTRE.slice(1).map((q, i) => Math.hypot(q[0] - CENTRE[i][0], q[1] - CENTRE[i][1]));
+  let left = seg.reduce((a, b) => a + b, 0) * p;
+  o.clearRect(0, 0, 1672, 941); o.save();
+  o.lineWidth = 92; o.lineCap = 'round'; o.lineJoin = 'round'; o.beginPath(); o.moveTo(...CENTRE[0]);
+  for (let i = 0; i < seg.length && left > 0; i++) {
+    const u = Math.min(1, left / seg[i]); left -= seg[i];
+    o.lineTo(CENTRE[i][0] + (CENTRE[i + 1][0] - CENTRE[i][0]) * u, CENTRE[i][1] + (CENTRE[i + 1][1] - CENTRE[i][1]) * u);
+  }
+  o.stroke(); o.globalCompositeOperation = 'source-in'; o.drawImage(img.thread, 0, 0); o.restore();
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 14; g.shadowOffsetX = 8; g.shadowOffsetY = 12; g.drawImage(off, 0, 0); g.restore();
+}
+
+function tail(p) {
+  const n = 90;
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < n * p; i++) {
+    const a = bez(i / n), b = bez((i + 1) / n), len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    g.save(); g.translate(a[0], a[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
+    if (!pass) { g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 9; }
+    g.drawImage(img.strip, (i * 4) % (img.strip.width - 8), 0, len + 1.5, img.strip.height, 0, -19, len + 1.5, 38);
+    g.restore();
+  }
+}
+
+/* Point on the patch's stitch line at angle a from its centre. */
+function onSeam(a) {
+  const cx = PATCH.x + PATCH.w / 2, cy = PATCH.y + PATCH.h / 2, hw = PATCH.w / 2 - 20, hh = PATCH.h / 2 - 20;
+  const c = Math.cos(a), s = Math.sin(a), r = Math.min(hw / Math.abs(c || 1e-6), hh / Math.abs(s || 1e-6));
+  return [cx + c * r, cy + s * r];
+}
+
+function patch(a, settle, sew) {
+  if (a <= 0) return;
+  const { x, y, w, h } = PATCH, cx = x + w / 2, cy = y + h / 2, z = 1 + .06 * (1 - settle);
+  g.save(); g.globalAlpha = a; g.translate(cx, cy); g.scale(z, z); g.translate(-cx, -cy);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 18 + 40 * (1 - settle); g.shadowOffsetX = 6 + 14 * (1 - settle); g.shadowOffsetY = 10 + 24 * (1 - settle);
+  g.drawImage(img['patch-plain'], x, y, w, h); g.restore();
+  const from = Math.atan2(-h / 2, w / 2), to = from + Math.PI * 2 * sew;
+  if (sew > 0) { g.save(); g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, w, from, to); g.closePath(); g.clip(); g.drawImage(img.patch, x, y, w, h); g.restore(); }
+  g.restore();
+}
+
+function needle(a, px, py) {
+  if (a <= 0) return;
+  const s = .56; g.save(); g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 8; g.shadowOffsetX = 5; g.shadowOffsetY = 9;
+  g.drawImage(img.needle, px - 12 * s, py - 214 * s, img.needle.width * s, img.needle.height * s); g.restore();
+}
+
+function art(t) {
+  g.clearRect(0, 0, 1672, 941);
+  g.drawImage(img.cloth, 0, 0);
+  const puck = eio(k(t, 2.9, 3.6)) * (1 - k(t, 8.55, 8.95));
+  if (puck) { g.globalAlpha = puck; g.drawImage(img.pucker, 0, 0); g.globalAlpha = 1; }
+  const dip = Math.sin(Math.PI * k(t, 1.4, 1.8));
+  if (dip > 0) {
+    const z = 1 - .035 * dip; g.save(); g.translate(417, 660); g.scale(z, z);
+    g.drawImage(img.cloth, 180, 601, 475, 118, -237.5, -59, 475, 118);
+    g.fillStyle = `rgba(0,0,20,${.22 * dip})`; g.beginPath(); g.roundRect(-237, -58, 473, 115, 24); g.fill(); g.restore();
+  }
+  thread(eio(k(t, 1.8, 3.1)) * (1 - eio(k(t, 8.45, 8.9))));
+  const kn = k(t, 3.0, 3.5) * (1 - k(t, 8.6, 8.8)), sew = k(t, 5.0, 6.4), gone = 1 - k(t, 8.25, 8.5);
+  patch(eo(k(t, 4.6, 5.0)) * gone, eo(k(t, 4.6, 5.15)), sew);
+  tail(eio(k(t, 4.2, 4.8)) * gone);
+  if (kn) {
+    const z = .45 + .55 * back(k(t, 3.0, 3.5)); g.save(); g.globalAlpha = clamp(kn * 2); g.translate(1428, 362); g.scale(z, z);
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 16; g.shadowOffsetX = 8; g.shadowOffsetY = 12; g.drawImage(img.knot, -1428, -362); g.restore();
+  }
+  const away = eio(k(t, 6.4, 6.9));
+  const [sx, sy] = onSeam(Math.atan2(-PATCH.h / 2, PATCH.w / 2) + Math.PI * 2 * sew);
+  needle(k(t, 4.95, 5.1) * (1 - k(t, 6.55, 6.9)), sx + (1548 - sx) * away, sy + (898 - sy) * away);
+}
+
+/* opts.words: the page's own words block (build.mjs lifts it out of site/index.html), or null for the wordless film the page plays. */
+window.setup = async (opts) => {
+  document.documentElement.dir = opts.lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = opts.lang;
+  const fig = document.querySelector('.stage');
+  if (opts.words) fig.insertAdjacentHTML('beforeend', opts.words);
+  if (opts.banner) {
+    fig.querySelector('.cloth-words').insertAdjacentHTML('beforeend', `<p class="cw-head"><span><svg viewBox="0 0 64 64" width="46" height="46"><g transform="translate(-2 3.5)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path stroke="#F4F1EA" d="M45.01 37.98 A17 17 0 1 0 34.97 46.26"/><path stroke="#FF8A6E" d="M36 36L42.5 44L55 20"/></g></svg><bdi dir="ltr">QA-Wrap</bdi></span><b>${opts.lang === 'ar' ? 'كل عطل، متتبع.' : 'Every failure, traced.'}</b></p><img class="cw-sign" alt="" src="signature.png">`);
+    fig.style.marginTop = '-84px';
+  }
+  await ready;
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.decode()));
+};
+window.render = (t) => {
+  art(t % LOOP);
+  document.querySelectorAll('[data-at]').forEach((el) => { el.style.opacity = k(t % LOOP, +el.dataset.at, +el.dataset.at + .25) * (1 - k(t % LOOP, 8.3, 8.6)); });
+};
+</script>
+</body>
+</html>

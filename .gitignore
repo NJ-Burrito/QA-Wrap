@@ -93,3 +93,7 @@ videos-tut/*/assets/fonts/
 
 # Folder icons (Windows): the update helper dresses the tool folder
 desktop.ini
+
+# The hero film: cut layers and rendered frames are rebuilt by identity/hero/build.mjs
+identity/hero/layers/
+identity/hero/frames/
