@@ -11,7 +11,7 @@
 ## Step 2 rebuild (done)
 - New: extension/tools/film/commercial40/{composition.template.html,build.mjs,snap.mjs,vo-ar.json,voice-ar.py,mix.py,poster-ar.mjs}; extension/tools/film/audio/cues/qa-wrap-40.cues.json (bed re-cut to 40 s, bed.py output work/film/c40/audio/bed.wav, 40.000 s).
 - One HyperFrames 0.8.144 composition, `--lang en|ar` x `--aspect 16x9|9x16`; GSAP paused timeline, seek-safe (no callbacks), seeded jitter. Renders: `npx hyperframes@0.8.144 render . -q delivery --crf 14 --browser-gpu` (GPU, ~45 s each).
-- D4 reproduction (EN 16x9 rebuilt vs shipped EN mp4, ssim over 1200 frames): mean 0.957; first shot 0-4 s 0.93-0.94; per 2 s window range 0.932-0.978. Known diffs: chip scatter/bokeh/ghost-block positions are re-authored (source lost), icon glyph shapes are Lucide-like approximations, caption font is Thmanyah Sans (shipped looked IBM Plex-like), stamp/card geometry measured within a few px.
+- D4 reproduction (EN 16x9 rebuilt vs shipped EN mp4, ssim over 1200 frames): mean 0.957; first shot 0-4 s 0.93-0.94; per 2 s window range 0.932-0.978. Known diffs: chip scatter/bokeh/ghost-block positions are re-authored (source lost), icon glyph shapes are Lucide-like approximations, caption font is the former Sans (shipped looked IBM Plex-like), stamp/card geometry measured within a few px.
 - Gate G1 ffprobe: site/media/qa-wrap-commercial-40s-ar.mp4 1920x1080 40.000 s; -ar-9x16.mp4 1080x1920 40.000 s (h264 + aac).
 - Gate G2 caption-window parity (ink on-set detector at 30 fps, same crop method): AR starts 0.40 2.50 4.07 8.23 10.40 13.10 15.50 17.00 17.80 20.10 21.63 22.73 24.80 26.43 28.70 30.13 31.53 33.10 36.40 37.47 vs shipped EN 0.37 2.47 4.03 8.20 10.37 13.07 15.47 16.97 17.77 20.07 21.60 22.70 24.77 26.40 28.67 30.10 31.50 33.07 36.37 37.43: every diff 1 frame (detector latency), limit 2.
 - Gate G3 text: on-screen AR strings: tashkeel 0, Persian letters 0, Latin punctuation in Arabic 0, tatweel 0, Arabic-Indic digits 0, Cairo 0; tashkeel only inside vo-ar.json "tts". Foreign words glossed first use (Jira, Data Center, QA Wrap).
@@ -33,7 +33,7 @@ Gates (stop 1):
 - hyperframes@0.8.144 check: ar-16x9 0 errors 1 warning (file size), 18/18 contrast; ar-9x16 same. Check passed.
 - ffprobe draft-ar-16x9.mp4 1920x1080 30/1 40.000000 s 4.2 MB; draft-ar-9x16.mp4 1080x1920 30/1 40.000000 s 3.5 MB (video only, silent).
 - gate_captions.py: 16x9 21 on-sets max diff 1.1 fr PASS; 9x16 21 on-sets max diff 1.9 fr PASS (limit 2).
-- gate_text.mjs: 59 Arabic strings; tashkeel 0, tatweel 0, Persian 0, Latin punctuation 0, Arabic-Indic digits 0; fonts used (CDP platform fonts) Thmanyah Sans/Serif Display/Serif Text only; non-Thmanyah 0; Cairo 0. Both aspects PASS.
+- gate_text.mjs: 59 Arabic strings; tashkeel 0, tatweel 0, Persian 0, Latin punctuation 0, Arabic-Indic digits 0; fonts used (CDP platform fonts) the former Sans/Serif Display/Serif Text only; other fonts 0; Cairo 0. Both aspects PASS.
 - hyperframes snapshot --describe false (Gemini vision off): stills at 0, 1.2, 3.2, 4.8, 6.8, 8.6, 11.5, 15.45, 15.6, 18.25, 18.9, 20.9, 23, 27, 31.48, 31.5, 34.8, 38.5, 38.8 per aspect + contact sheets.
 Open for the director (sign-off focus): AR stamp 84 px fits the card at -9 deg (still 1.2 s); 9:16 world sits in the lower half with an empty top third (inherited layout); frame 0 shows the stamp mid-flight at 40 % opacity.
 Stop 2 blocker to settle before any voice call: machine rule bans Gemini (2026-10-23, ~/.claude/CLAUDE.md); the exception exists only as a Lead ruling in the brief. Needs Nader's own confirmation.
@@ -55,6 +55,6 @@ Final gates (finals in site/media):
 - render -q delivery --browser-gpu: 63 s / 56 s.
 - ffprobe -ar.mp4 h264 1920x1080 30/1 + aac, 40.000000 s, 7.7 MB; -ar-9x16.mp4 h264 1080x1920 30/1 + aac, 40.000000 s, 8.3 MB.
 - CAPTIONS PASS 16x9: 21 on-sets, max diff 1.9 fr; CAPTIONS PASS 9x16: 21 on-sets, max diff 1.9 fr.
-- TEXT PASS x2: 59 Arabic strings, 0 tashkeel/tatweel/Persian/Latin punctuation/Arabic-Indic digits; fonts Thmanyah only; Cairo 0.
+- TEXT PASS x2: 59 Arabic strings, 0 tashkeel/tatweel/Persian/Latin punctuation/Arabic-Indic digits; fonts House font only; Cairo 0.
 - Posters: site/media/qa-wrap-commercial-40s-ar.jpg + -ar-1280.jpg (poster-ar.mjs; no 9x16 poster exists for EN either).
 - Stills: work/sdlc/build-film/final-stills/ (16.6 and 34.8 both aspects; 9:16 card beats 1.2, 18.25, 38.5; wide beats 11.5, 30.3).

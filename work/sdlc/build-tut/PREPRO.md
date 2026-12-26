@@ -6,7 +6,7 @@ files by `node videos-tut/gen-prepro.mjs`, so it cannot drift from the films.
 
 ## Style (the commercial's look)
 - Basalt ground (#1D2024), blurred ghost blocks drifting, one soft glow per scene (corn, coral, green), raised cards with a hairline edge,
-  corn (#E2AE38) as the highlight, coral (#FF9270) for failure, limestone ink. Thmanyah only (Sans 400/700, Serif Display 700). No Cairo.
+  corn (#E2AE38) as the highlight, coral (#FF9270) for failure, limestone ink. House font only (Sans 400/700, Serif Display 700). No Cairo.
 - Illustrative motion and story, never a screen recording and never a walkthrough. Each film is one story: a tester, a page, a thing
   the tool does, the proof. The tool is drawn (popup, report card), not captured.
 - Web scenes are miniatures of public practice apps: Sauce Demo (Swag Labs), Practice Software Testing (Toolshop), the-internet. No lorem.
