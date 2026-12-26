@@ -31,7 +31,7 @@
 
 By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/), an AI QA automation engineer in Amman, Jordan.
 
-[![QA-Wrap animated banner](site/assets/banner.gif)](https://nj-burrito.github.io/QA-Wrap/)
+[![QA-Wrap: a coral thread runs from the pressed button to the failed request and sews the bug report](site/assets/banner.gif)](https://nj-burrito.github.io/QA-Wrap/)
 
 <p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">

@@ -31,7 +31,7 @@
 
 من [نادر الزغول (NJ-Burrito)](https://nj-burrito.github.io/)، مهندس أتمتة جودة في عمّان، الأردن.
 
-[![QA-Wrap animated banner](site/assets/banner.gif)](https://nj-burrito.github.io/QA-Wrap/)
+[![QA-Wrap: خيط مرجاني يمتد من الزر المضغوط إلى الطلب الفاشل ثم يخيط تقرير الخلل](site/assets/banner-ar.gif)](https://nj-burrito.github.io/QA-Wrap/)
 
 <p align="center"><a href="https://nj-burrito.github.io/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
