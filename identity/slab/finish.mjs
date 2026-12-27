@@ -7,7 +7,7 @@ const job = { webm: () => ff('-c:v', 'libsvtav1', '-crf', '29', '-preset', '6', 
   mp4: () => ff('-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-g', '60', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(A, `slab-${l}.mp4`)),
   still: () => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(dir, '0000.png'), '-c:v', 'libwebp', '-quality', '86', path.join(A, `slab-${l}.webp`)]),
   report: () => execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(dir, '0290.png'), '-c:v', 'libwebp', '-quality', '86', path.join(A, `slab-${l}-report.webp`)]),
-  readme: () => ff('-vf', 'fps=20,scale=960:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-quality', '72', '-compression_level', '4', '-loop', '0', path.join(A, `banner${s}.webp`)) };
+  readme: () => ff('-vf', 'fps=20,scale=960:-2:flags=lanczos', '-c:v', 'libwebp_anim', '-quality', '90', '-compression_level', '4', '-loop', '0', path.join(A, `banner${s}.webp`)) };
 for (const k of want) if (job[k]) job[k]();
 if (want.includes('share')) {
   const { chromium } = createRequire(path.join(repo, 'extension/package.json'))('playwright'); const u = (f, t) => `data:${t};base64,${fs.readFileSync(f).toString('base64')}`; const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 640 } });
