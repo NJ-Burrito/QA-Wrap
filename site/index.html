@@ -2,78 +2,39 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SH9Ov6ydn7JKriD9NI5c7N0CstSyHYSWgRj7y6pw41E=' 'sha256-zIcC3XlCzyCq01ZVqw6uBKCxHBReVLc7+Wc3S0manBg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zIcC3XlCzyCq01ZVqw6uBKCxHBReVLc7+Wc3S0manBg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QA-Wrap: free bug reporting tool for Chrome, Edge, Firefox</title>
-<meta name="description" content="QA-Wrap (QA Wrap) by Nader Alzghoul: a free, open-source bug reporting tool for QA. It links each failure to its click and writes the bug report for Jira.">
+<title>QA Wrap: it broke, here’s the click</title>
+<meta name="description" content="Free browser extension for manual testers: it records your test, links every failure to the click behind it, and writes the bug report. Arabic and English.">
 <meta name="author" content="Nader Alzghoul (NJ-Burrito)">
 <link rel="canonical" href="https://nj-burrito.github.io/QA-Wrap/">
-<meta name="theme-color" content="#141A2E">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NJ-Burrito">
-<meta property="og:title" content="QA-Wrap: free bug reporting tool for Chrome, Edge, Firefox">
-<meta property="og:description" content="QA-Wrap (QA Wrap) by Nader Alzghoul: a free, open-source bug reporting tool for QA. It links each failure to its click and writes the bug report for Jira.">
-<meta property="og:url" content="https://nj-burrito.github.io/QA-Wrap/">
-<meta property="og:image" content="https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="QA-Wrap: every failure, traced">
-<meta name="twitter:image:alt" content="QA-Wrap: every failure, traced">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ar_JO">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="QA-Wrap: free bug reporting tool for Chrome, Edge, Firefox">
-<meta name="twitter:description" content="QA-Wrap (QA Wrap) by Nader Alzghoul: a free, open-source bug reporting tool for QA. It links each failure to its click and writes the bug report for Jira.">
-<meta name="twitter:image" content="https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nj-burrito.github.io/QA-Wrap/#website", "url": "https://nj-burrito.github.io/QA-Wrap/", "name": "QA-Wrap", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://nj-burrito.github.io/#person"}}, {"@type": "SoftwareApplication", "@id": "https://nj-burrito.github.io/QA-Wrap/#app", "name": "QA-Wrap", "alternateName": ["QA Wrap", "QAWrap", "qa-wrap", "qa_wrap", "QA_Wrap", "qa wrap"], "description": "Free, open-source bug reporting tool for QA. Record a manual test session; QA-Wrap links each failure to the click behind it and writes the bug report.", "applicationCategory": "BrowserApplication", "applicationSubCategory": "Bug reporting browser extension", "operatingSystem": "Chrome, Edge, Firefox", "browserRequirements": "Chrome 116 or newer, Edge, Firefox", "softwareVersion": "3.11.0", "downloadUrl": "https://github.com/NJ-Burrito/QA-Wrap/releases/latest", "installUrl": "https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Records a manual test session: clicks, typing with sensitive values removed, page errors and network failures", "Links every failure to the action just before it", "Writes the bug report: title, steps to reproduce, what happened, evidence", "Files to Jira, other trackers or a webhook", "Arabic and English interface and reports", "Read-only MCP bridge for coding agents (qa-wrap-bridge)", "Network filter that folds background noise and keeps every request in exports", "Click labels naming the button pressed", "Sealed timeline export with Verify file", "Performance indicators (KPI) from your own sessions"], "keywords": "bug report extension, bug reporting tool for QA, manual testing, test session recorder, Jira bug report, open source, local-first", "inLanguage": ["en", "ar"], "url": "https://nj-burrito.github.io/QA-Wrap/", "image": "https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png", "screenshot": "https://nj-burrito.github.io/QA-Wrap/assets/shots/1-report-broke-3.11.0.png", "author": {"@id": "https://nj-burrito.github.io/#person"}, "sameAs": ["https://github.com/NJ-Burrito/QA-Wrap", "https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha", "https://www.npmjs.com/package/qa-wrap-bridge", "https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge"]}, {"@type": "SoftwareSourceCode", "@id": "https://nj-burrito.github.io/QA-Wrap/#source", "name": "QA-Wrap source", "codeRepository": "https://github.com/NJ-Burrito/QA-Wrap", "programmingLanguage": "JavaScript", "license": "https://opensource.org/licenses/MIT", "targetProduct": {"@id": "https://nj-burrito.github.io/QA-Wrap/#app"}, "author": {"@id": "https://nj-burrito.github.io/#person"}}, {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul", "alternateName": ["نادر الزغول", "NJ-Burrito", "NJ Burrito", "NJBurrito", "nj-burrito", "NJ"], "url": "https://nj-burrito.github.io/", "jobTitle": "QA Automation Engineer", "sameAs": ["https://nj-burrito.github.io/", "https://github.com/NJ-Burrito", "https://www.linkedin.com/in/nader-alzghoul", "https://nj-burrito.github.io/Business-Wrap/", "https://nj-burrito.github.io/QA-Wrap/", "https://nj-burrito.github.io/Profile-Wrap/", "https://nj-burrito.github.io/NJ-Kit/", "https://nj-burrito.github.io/NJ-Whip/", "https://nj-burrito.github.io/NJ-Flush/", "https://nj-burrito.github.io/NJ-Sort/", "https://nj-burrito.github.io/NJ-Wallpaper/", "https://nj-burrito.github.io/NJ-Camera/", "https://nj-burrito.github.io/NJ-Font/", "https://nj-burrito.github.io/story-wrap/", "https://github.com/NJ-Burrito/Story-Wrap"], "address": {"@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO"}}, {"@type": "FAQPage", "@id": "https://nj-burrito.github.io/QA-Wrap/#faq", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is QA-Wrap?", "acceptedAnswer": {"@type": "Answer", "text": "QA-Wrap is a free, open-source bug report extension for QA testers. It records a manual test session in your browser, links every failure to the click that caused it, and writes the bug report."}}, {"@type": "Question", "name": "Is QA-Wrap free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no paid plan and no account. QA-Wrap is released under the MIT licence and the source is public on GitHub."}}, {"@type": "Question", "name": "Is QA-Wrap a free alternative to Jam, Marker.io or BugHerd?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the recording has to stay on your own machine. Those tools are hosted services that share reports through their cloud. QA-Wrap has no server: the session stays in your browser until you send it to Jira, a tracker or a webhook."}}, {"@type": "Question", "name": "Does my data leave my computer?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing leaves your computer until you send it to Jira, a tracker or a webhook. The one automatic request is a plain check of the release list for updates."}}, {"@type": "Question", "name": "Can it file the bug to Jira?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. File to Jira opens one dialog that drafts the summary, maps severity to a Jira priority and lists what is sent and what is not. Other trackers and webhooks are set up in Settings."}}, {"@type": "Question", "name": "Which browsers does it work in?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome and Edge are the tested browsers (Chrome 116 or newer). Chrome installs from the release zip and Edge from Microsoft Edge Add-ons. Firefox installs from Firefox Add-ons (no screen recording there). The Opera store listing is in review."}}, {"@type": "Question", "name": "Can a coding agent read the reports?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. qa-wrap-bridge is a read-only MCP bridge that lets a coding agent such as Claude Code or Cursor read the sessions QA-Wrap recorded. It is on npm and in the Official MCP Registry, and it stays off until you turn on Agent bridge in Settings."}}, {"@type": "Question", "name": "Does it work in Arabic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The interface and the reports come in English and Arabic, right to left where Arabic needs it."}}, {"@type": "Question", "name": "Who makes QA-Wrap?", "acceptedAnswer": {"@type": "Answer", "text": "Nader Alzghoul, a QA automation engineer in Amman, Jordan. Contact: naderalzghoulbusiness@gmail.com."}}]}]}</script>
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")}catch(e){}</script>
-<script>(function(){try{var t=localStorage.getItem("qaw-site-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
-<link rel="preload" href="assets/fonts/nj-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#D2CBBE">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NJ-Burrito"><meta property="og:title" content="QA Wrap: it broke, here’s the click"><meta property="og:description" content="Free browser extension for manual testers: it records your test, links every failure to the click behind it, and writes the bug report. Arabic and English."><meta property="og:url" content="https://nj-burrito.github.io/QA-Wrap/">
+<meta property="og:image" content="https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="A checkout page carved in stone, cracked from the Pay now key">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_JO"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="QA Wrap: it broke, here’s the click"><meta name="twitter:description" content="Free browser extension for manual testers: it records your test, links every failure to the click behind it, and writes the bug report. Arabic and English."><meta name="twitter:image" content="https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png"><meta name="twitter:image:alt" content="A checkout page carved in stone, cracked from the Pay now key">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/nj-font.css">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/hero.css">
+<script>(function(){try{var t=localStorage.getItem("qaw-site-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<link rel="preload" href="assets/fonts/nj-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/nj-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nj-font.css"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/home.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "QA Wrap", "alternateName": "QA-Wrap", "url": "https://nj-burrito.github.io/QA-Wrap/", "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome, Edge, Firefox", "softwareVersion": "3.11.0", "description": "Free browser extension for manual testers: it records your test, links every failure to the click behind it, and writes the bug report. Arabic and English.", "inLanguage": ["en", "ar"], "license": "https://opensource.org/license/mit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-27", "downloadUrl": "https://github.com/NJ-Burrito/QA-Wrap/releases/latest", "installUrl": "https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha", "sameAs": ["https://github.com/NJ-Burrito/QA-Wrap", "https://addons.mozilla.org/firefox/addon/qa-wrap/", "https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"], "author": {"@type": "Person", "@id": "https://nj-burrito.github.io/#person", "name": "Nader Alzghoul", "url": "https://nj-burrito.github.io/", "sameAs": ["https://github.com/NJ-Burrito", "https://www.linkedin.com/in/nader-alzghoul"]}, "image": "https://nj-burrito.github.io/QA-Wrap/assets/social-preview.png"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No paid plan and no account. The licence is MIT and the source is on GitHub."}}, {"@type": "Question", "name": "Can it file the bug in Jira?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It drafts the ticket, shows what will be sent and what will not, and you press Send. Nine other trackers work too."}}, {"@type": "Question", "name": "Does it record all the time?", "acceptedAnswer": {"@type": "Answer", "text": "No. It sleeps until you wake it on a site, and records when you press start."}}, {"@type": "Question", "name": "Does it speak Arabic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The whole tool and its reports work in Arabic and English."}}, {"@type": "Question", "name": "How is it different from Jam, Marker.io or BugHerd?", "acceptedAnswer": {"@type": "Answer", "text": "Those share reports through their own cloud. QA Wrap has no server. Compare them."}}]}]}</script>
 </head>
 <body data-lang="en">
 <a class="skip" href="#main">Skip to content · انتقل إلى المحتوى</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
-<symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></symbol>
-<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
-<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
-<symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
-<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
-<symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
-<symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-</defs></svg>
-
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="./">
-      <svg viewBox="0 0 64 64" width="26" height="26" role="img" aria-label="QA-Wrap"><g transform="translate(-2 3.5)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="mark-ring" d="M45.01 37.98 A17 17 0 1 0 34.97 46.26"/><path class="mark-check" d="M36 36L42.5 44L55 20"/></g></svg>
+      <svg viewBox="0 0 64 64" width="26" height="26" role="img" aria-label="QA-Wrap">
+        <g transform="translate(-2 3.5)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path class="mark-ring" d="M45.01 37.98 A17 17 0 1 0 34.97 46.26"/>
+          <path class="mark-check" d="M36 36L42.5 44L55 20"/>
+        </g>
+      </svg>
       QA-Wrap
     </a>
     <div class="masthead-right">
       <nav aria-label="Site">
-        <ul>
-          <li data-lang-block="en" lang="en" dir="ltr"><a href="support.html">Support</a></li>
-          <li data-lang-block="en" lang="en" dir="ltr"><a href="privacy.html">Privacy</a></li>
-          <li data-lang-block="en" lang="en" dir="ltr"><a href="terms.html">Terms</a></li>
-          <li data-lang-block="en" lang="en" dir="ltr"><a href="trust.html">Trust</a></li>
-          <li data-lang-block="ar" lang="ar" dir="rtl"><a href="support.html">الدعم</a></li>
-          <li data-lang-block="ar" lang="ar" dir="rtl"><a href="privacy.html">الخصوصية</a></li>
-          <li data-lang-block="ar" lang="ar" dir="rtl"><a href="terms.html">الشروط</a></li>
-          <li data-lang-block="ar" lang="ar" dir="rtl"><a href="trust.html">الثقة</a></li>
-        </ul>
+        <ul><li data-lang-block="en" lang="en" dir="ltr"><a href="#break">Try it</a></li><li data-lang-block="en" lang="en" dir="ltr"><a href="#tools">Tools</a></li><li data-lang-block="en" lang="en" dir="ltr"><a href="#watch">Films</a></li><li data-lang-block="en" lang="en" dir="ltr"><a href="trust.html">Trust</a></li><li data-lang-block="en" lang="en" dir="ltr"><a href="support.html">Support</a></li><li data-lang-block="en" lang="en" dir="ltr"><a href="#store">Get it</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="#break">جربها</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="#tools">الأدوات</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="#watch">أفلام</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="trust.html">الثقة</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="support.html">الدعم</a></li><li data-lang-block="ar" lang="ar" dir="rtl"><a href="#store">احصل عليها</a></li></ul>
       </nav>
       <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Light or dark · الوضع الفاتح أو الداكن"><svg class="fi i-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="fi i-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
       <button type="button" id="lang-toggle" class="lang-toggle">
@@ -83,582 +44,67 @@
     </div>
   </div>
 </header>
-
-<main id="main" class="home">
-
-<section class="hero-home hero">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<div class="hero-head">
-  <div class="hero-title">
-    <h1>QA-Wrap: record a test session, get the bug report</h1>
-    <p class="tagline">Every failure, traced.</p>
-  </div>
-  <div class="hero-copy">
-    <p class="actions">
-      <a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Chrome</a>
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Edge</a>
-      <a class="btn" href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Firefox</a>
-    </p>
-    <p class="film-link"><a href="#film"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>See QA-Wrap in action · 40 s</a></p>
-  </div>
-</div>
-  <figure class="stage">
-    <figcaption class="sr-only">A stitched form on indigo cloth. A coral thread runs from the pressed button to the failed request, then sews the bug report onto a linen patch.</figcaption>
-    <div class="art" aria-hidden="true"><video class="hero-loop" muted loop playsinline preload="none" tabindex="-1" width="1672" height="941" poster="assets/hero-poster.webp"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video></div>
-    <div class="cloth-words">
-      <p class="cw-l1">Applicant name</p>
-      <p class="cw-v1" data-at="0.4"><bdi dir="ltr">ACME Demo</bdi></p>
-      <p class="cw-l2">Password</p>
-      <p class="cw-v2" data-at="0.9" aria-hidden="true">××××××××</p>
-      <p class="cw-btn">Submit application</p>
-      <p class="cw-click" data-at="3.0">right after the click</p>
-      <p class="cw-500" data-at="3.5">500</p>
-      <p class="cw-req" data-at="3.8"><bdi dir="ltr">POST /api/applications</bdi></p>
-      <p class="cw-tag" data-at="5.4" aria-hidden="true">The bug report</p>
-      <div class="cw-patch">
-        <p class="cw-title" data-at="5.4">Application submit returns 500</p>
-        <p class="cw-h" data-at="5.7">Steps to reproduce</p>
-        <ol data-at="5.9"><li>1. Typed "ACME Demo" into Applicant name</li><li>2. Typed "••••••••" into Password</li><li>3. Clicked Submit application</li></ol>
-        <p class="cw-h" data-at="6.3">What happened</p>
-        <p data-at="6.5"><bdi dir="ltr">POST /api/applications 500</bdi>, right after the click</p>
-        <p class="cw-h" data-at="6.8">Evidence</p>
-        <p data-at="7.0">The failed request, console output, screenshot</p>
-      </div>
-    </div>
-  </figure>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<div class="hero-head">
-  <div class="hero-title">
-    <p class="h1" role="heading" aria-level="1">QA-Wrap: سجّل جلسة الاختبار، واحصل على تقرير الخلل</p>
-    <p class="tagline">كل عطل، متتبع.</p>
-  </div>
-  <div class="hero-copy">
-    <p class="actions">
-      <a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Chrome</a>
-      <a class="btn" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Edge</a>
-      <a class="btn" href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Firefox</a>
-    </p>
-    <p class="film-link"><a href="#film"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>شاهد <bdi dir="ltr">QA-Wrap</bdi> وهو يعمل · 40 ثانية</a></p>
-  </div>
-</div>
-  <figure class="stage">
-    <figcaption class="sr-only">نموذج مطرز على قماش نيلي. خيط مرجاني يمتد من الزر المضغوط إلى الطلب الفاشل، ثم يخيط تقرير الخلل على رقعة من الكتان.</figcaption>
-    <div class="art" aria-hidden="true"><video class="hero-loop" muted loop playsinline preload="none" tabindex="-1" width="1672" height="941" poster="assets/hero-poster.webp"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video></div>
-    <div class="cloth-words">
-      <p class="cw-l1">اسم مقدم الطلب</p>
-      <p class="cw-v1" data-at="0.4"><bdi dir="ltr">ACME Demo</bdi></p>
-      <p class="cw-l2">كلمة المرور</p>
-      <p class="cw-v2" data-at="0.9" aria-hidden="true">××××××××</p>
-      <p class="cw-btn">إرسال الطلب</p>
-      <p class="cw-click" data-at="3.0">مباشرة بعد الضغطة</p>
-      <p class="cw-500" data-at="3.5">500</p>
-      <p class="cw-req" data-at="3.8"><bdi dir="ltr">POST /api/applications</bdi></p>
-      <p class="cw-tag" data-at="5.4" aria-hidden="true">تقرير الخلل</p>
-      <div class="cw-patch">
-        <p class="cw-title" data-at="5.4">إرسال الطلب يعيد الخطأ 500</p>
-        <p class="cw-h" data-at="5.7">خطوات إعادة الإنتاج</p>
-        <ol data-at="5.9"><li>1. كتب «ACME Demo» في حقل اسم مقدم الطلب</li><li>2. كتب «••••••••» في حقل كلمة المرور</li><li>3. ضغط إرسال الطلب</li></ol>
-        <p class="cw-h" data-at="6.3">ما الذي حدث</p>
-        <p data-at="6.5"><bdi dir="ltr">POST /api/applications 500</bdi> مباشرة بعد الضغطة</p>
-        <p class="cw-h" data-at="6.8">الأدلة</p>
-        <p data-at="7.0">الطلب الفاشل، ومخرجات وحدة التحكم، ولقطة الشاشة</p>
-      </div>
-    </div>
-  </figure>
-</div>
+<main id="main">
+<section class="stage">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h1><em>It broke.</em> Here’s the click.</h1><div><p>QA Wrap is a free browser extension for people who test by hand. It records the test, finds the click behind each failure, and writes the bug report.</p>
+<p class="actions"><a class="key" href="#store">Get QA Wrap, free</a><a class="key plain" href="#break">Break this page</a></p></div></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><p class="h1"><em>تعطلت الصفحة.</em> وهذه هي النقرة.</p><div><p>QA Wrap إضافة متصفح مجانية لمن يختبر بيده. تسجل الاختبار، وتجد النقرة وراء كل عطل، وتكتب تقرير الخلل.</p>
+<p class="actions"><a class="key" href="#store">احصل على QA Wrap مجانا</a><a class="key plain" href="#break">عطل هذه الصفحة</a></p></div></div>
+<div class="film-hero" data-lang-block="en" lang="en" dir="ltr"><video muted loop playsinline preload="none" poster="assets/slab-en.webp" data-still="assets/slab-en-report.webp" width="1600" height="800" aria-label="A checkout page carved in stone. Pay now is pressed, the slab cracks and breaks, time runs back, and the red crack returns to the key. The slab turns round: its back is the finished bug report."><source src="assets/slab-en.webm" type="video/webm"><source src="assets/slab-en.mp4" type="video/mp4"></video>
+<button type="button" aria-pressed="true" aria-label="Play or pause the film"><svg class="pa" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button></div>
+<div class="film-hero" data-lang-block="ar" lang="ar" dir="rtl"><video muted loop playsinline preload="none" poster="assets/slab-ar.webp" data-still="assets/slab-ar-report.webp" width="1600" height="800" aria-label="صفحة دفع منحوتة في الحجر. يُضغط «ادفع الآن» فيتشقق اللوح وينكسر، ثم يعود الزمن ويرجع الشق الأحمر إلى الزر. يدور اللوح، وعلى ظهره تقرير الخلل جاهزا."><source src="assets/slab-ar.webm" type="video/webm"><source src="assets/slab-ar.mp4" type="video/mp4"></video>
+<button type="button" aria-pressed="true" aria-label="تشغيل الفيلم أو إيقافه"><svg class="pa" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="pl" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg></button></div>
 </section>
-<div class="jump">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<nav aria-label="On this page"><ul><li><a href="#how">How it works</a></li><li><a href="#new">New</a></li><li><a href="#films">Films</a></li><li><a href="#tutorials">Tutorials</a></li><li><a href="#screens">Screens</a></li><li><a href="#trust">Privacy</a></li><li><a href="#compare">Compare</a></li><li><a href="#tools">Tools</a></li><li><a href="#store">Install</a></li><li><a href="#faq">Questions</a></li><li><a href="#about">About</a></li></ul></nav>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<nav aria-label="في هذه الصفحة"><ul><li><a href="#how">كيف تعمل</a></li><li><a href="#new">الجديد</a></li><li><a href="#films">الأفلام</a></li><li><a href="#tutorials">الدروس</a></li><li><a href="#screens">الشاشات</a></li><li><a href="#trust">الخصوصية</a></li><li><a href="#compare">مقارنة</a></li><li><a href="#tools">الأدوات</a></li><li><a href="#store">التثبيت</a></li><li><a href="#faq">أسئلة</a></li><li><a href="#about">عن المشروع</a></li></ul></nav>
-</div>
-</div>
-
-<section class="band band-dark" id="how">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>Three things, in this order</h2>
-<ol class="closeups">
-<li class="cu cu-record"><div class="cu-art"><img loading="lazy" decoding="async" src="assets/close-record.webp" width="650" height="660" alt="">
-<p class="cu-field cu-f1"><bdi dir="ltr">ACME Demo</bdi><span class="cu-tag">typed</span></p>
-<p class="cu-field cu-f2"><span aria-hidden="true">××××××</span><span class="cu-tag">typed, value removed</span></p>
-<p class="cu-field cu-f3"><span>Submit application</span><span class="cu-tag">click</span></p></div><div class="cu-text"><h3>Record a session</h3><p>Wake it in your test window and press Start. It keeps your clicks, typing, requests and console output.</p>
-<details class="fold"><summary>More detail</summary><p>Wake it in the window you are testing, name the charter, press Start. From then on it keeps your clicks, typing, form steps and navigations, with a locator for each element you touched, alongside the page's own network requests and console output, across every tab in that window. It stays asleep in every window you did not wake.</p></details></div></li>
-<li class="cu cu-linked"><div class="cu-art"><img loading="lazy" decoding="async" src="assets/close-knot.webp" width="729" height="548" alt="">
-<p class="cu-request"><bdi dir="ltr">POST /api/applications 500</bdi><span>right after the click</span><span class="cu-conf">high confidence</span></p></div><div class="cu-text"><h3>Every failure linked to its click</h3><p>Each failure sits next to the click that caused it, with the gap in milliseconds.</p>
-<details class="fold"><summary>More detail</summary><p>When a request fails or the console throws, the report puts the action immediately before it next to the failure, with the gap between them in milliseconds and how confident the match is. The chain is built while you test, not reconstructed afterwards from a video and your memory of what you pressed.</p></details></div></li>
-<li class="cu cu-filed"><div class="cu-art cu-report">
-<p class="cu-title">Application submit returns 500</p>
-<p class="cu-h">Steps to reproduce</p><ol><li>Typed "ACME Demo" into Applicant name</li><li>Typed "••••••••" into Password</li><li>Clicked Submit application</li></ol>
-<p class="cu-h">What happened</p><p><bdi dir="ltr">POST /api/applications 500</bdi>, right after the click</p>
-<p class="cu-h">Evidence</p><p>The failed request, console output, screenshot</p></div><div class="cu-text"><h3>Filed as a report you hand over</h3><p>Press Stop and the report is written. File it to Jira or take it out as files.</p>
-<details class="fold"><summary>More detail</summary><p>Press Stop and it is written: a headline, the cause and effect chain, the screenshots and recordings, the accessibility and page speed findings, and a timeline you can scrub. Take it out as a defect report or a test case to ISO/IEC/IEEE 29119-3, a Playwright page object with locators verified against the page, a Postman collection, JUnit, HAR, Excel, Markdown or JSON. Or file it into Jira, GitHub, Linear, Trello, ClickUp or Asana, once you have set that up and pressed the button. It can also be handed over as a record of the session: filed to Jira, a tracker or a chat, or saved as files in a folder you choose.</p></details></div></li>
-</ol>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>ثلاثة أمور، بهذا الترتيب</h2>
-<ol class="closeups">
-<li class="cu cu-record"><div class="cu-art"><img loading="lazy" decoding="async" src="assets/close-record.webp" width="650" height="660" alt="">
-<p class="cu-field cu-f1"><bdi dir="ltr">ACME Demo</bdi><span class="cu-tag">كتابة</span></p>
-<p class="cu-field cu-f2"><span aria-hidden="true">××××××</span><span class="cu-tag">كتابة، حُذفت القيمة</span></p>
-<p class="cu-field cu-f3"><span>إرسال الطلب</span><span class="cu-tag">نقرة</span></p></div><div class="cu-text"><h3>سجل جلسة</h3><p>أيقظها في نافذة الاختبار واضغط ابدأ. تحفظ نقراتك وما تكتبه والطلبات ومخرجات وحدة التحكم.</p>
-<details class="fold"><summary>تفاصيل أكثر</summary><p>أيقظها في النافذة التي تختبرها، سم ميثاق الاختبار، ثم اضغط ابدأ. من تلك اللحظة تحفظ الأداة نقراتك، وما تكتبه، وخطوات النماذج، والتنقلات، مع محدد لكل عنصر لمسته، إلى جانب طلبات الشبكة الخاصة بالصفحة نفسها ومخرجات وحدة التحكم، عبر كل تبويب في تلك النافذة. وتبقى نائمة في أي نافذة لم توقظها.</p></details></div></li>
-<li class="cu cu-linked"><div class="cu-art"><img loading="lazy" decoding="async" src="assets/close-knot.webp" width="729" height="548" alt="">
-<p class="cu-request"><bdi dir="ltr">POST /api/applications 500</bdi><span>مباشرة بعد الضغطة</span><span class="cu-conf">ثقة عالية</span></p></div><div class="cu-text"><h3>كل عطل مرتبط بنقرته</h3><p>يوضع كل عطل بجانب النقرة التي تسببت فيه، مع الفارق بالمللي ثانية.</p>
-<details class="fold"><summary>تفاصيل أكثر</summary><p>حين يفشل طلب أو تلقي وحدة التحكم خطأ، يضع التقرير الإجراء السابق مباشرة بجانب العطل، مع الفارق الزمني بينهما بالمللي ثانية ومدى الثقة بهذا الربط. تبنى السلسلة أثناء اختبارك، لا بإعادة تركيبها لاحقا من فيديو وذاكرتك عما ضغطته.</p></details></div></li>
-<li class="cu cu-filed"><div class="cu-art cu-report">
-<p class="cu-title">إرسال الطلب يعيد الخطأ 500</p>
-<p class="cu-h">خطوات إعادة الإنتاج</p><ol><li>كتب «ACME Demo» في حقل اسم مقدم الطلب</li><li>كتب «••••••••» في حقل كلمة المرور</li><li>ضغط إرسال الطلب</li></ol>
-<p class="cu-h">ما الذي حدث</p><p><bdi dir="ltr">POST /api/applications 500</bdi>، مباشرة بعد الضغطة</p>
-<p class="cu-h">الأدلة</p><p>الطلب الفاشل، ومخرجات وحدة التحكم، ولقطة الشاشة</p></div><div class="cu-text"><h3>يودع تقريرا تسلمه</h3><p>اضغط أوقف فيكتب التقرير. أودعه في Jira أو أخرجه في ملفات.</p>
-<details class="fold"><summary>تفاصيل أكثر</summary><p>اضغط أوقف ويكتب التقرير: عنوان، وسلسلة السبب والأثر، ولقطات الشاشة والتسجيلات، ونتائج إمكانية الوصول وسرعة الصفحة، وخط زمني يمكنك تصفحه. أخرجه تقرير عطل أو حالة اختبار وفق ISO/IEC/IEEE 29119-3، أو كائن صفحة Playwright بمحددات تحققت من الصفحة، أو مجموعة Postman، أو JUnit، أو HAR، أو Excel، أو Markdown، أو JSON. أو أودعه في Jira أو GitHub أو Linear أو Trello أو ClickUp أو Asana، متى أعددت ذلك وضغطت الزر. ويمكن تسليمه سجلا للجلسة: يرفع إلى Jira أو أداة تتبع أو محادثة، أو يحفظ ملفات في مجلد تختاره.</p></details></div></li>
-</ol>
-</div>
+<section class="band" id="break">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Go on, break it.</h2><p class="lead">Type something, then press Pay now. The report on the other side is made from what you really did.</p>
+<div class="bench"><div class="slab page"><span class="rec"><i></i><b>00:00</b></span><h3 data-n="Checkout">Checkout</h3><form autocomplete="off"><label for="n-en">Name</label><input class="field" id="n-en" name="name" dir="auto" maxlength="40" value="Lina Haddad"><label for="c-en">Card (use a made-up number)</label><input class="field" id="c-en" name="card" inputmode="numeric" maxlength="19" dir="ltr" value="0000 0000 0000 4242">
+<div class="pay"><span class="sum" data-n="Total">Total<b>24.00</b></span><button class="key go" type="submit">Pay now</button></div><p class="oops" role="status"></p></form><svg class="crack" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true"><path class="sd" pathLength="1" d="M394 324L388 322L381 312L372 311L365 304L354 302L343 305L332 299L326 305L312 307L303 301L283 299L267 304L252 295L237 294L225 288L217 277L201 276L188 281L172 274L151 272L144 283L133 283L127 290L121 288L110 293L100 302L98 297L85 290L79 293L60 290L48 284L38 271L27 275L15 272L0 275"/><path class="sd" pathLength="1" d="M415 362L411 367L370 385L375 400"/><path class="sd" pathLength="1" d="M575 362L589 377L589 394L594 400"/><path class="sd" pathLength="1" d="M600 312L623 287L627 289L632 284L640 284"/><path class="sd" pathLength="1" d="M570 278L568 271L571 260L566 249L561 244L561 231L554 226L562 220L572 199L586 184L585 172L588 162L584 157L585 140L580 130L611 144L617 138L628 136L637 143L640 128"/><path class="sd" pathLength="1" d="M508 278L497 253L501 239L498 232L500 223L492 202L497 193L495 190L499 183L499 176L506 172L508 164L500 154L496 140L499 137L492 123L487 120L487 117L464 93L472 81L483 75L484 46L490 40L482 25L480 12L487 4L484 0"/><path class="sd" pathLength="1" d="M308 178L306 184L300 185L294 195L293 199L296 204L292 208L295 214L281 218L276 226L262 225L241 234L237 245L251 286L248 294"/><path class="sd" pathLength="1" d="M174 119L170 130L173 143L172 150L153 176L155 181L149 184L150 202L144 208L142 215L134 212L128 218L136 238L135 245L124 259L128 275L133 280L130 287"/><path class="sd" pathLength="1" d="M207 131L215 140L230 142L239 142L249 136L254 138L264 134L268 137L277 136L281 143L299 144L316 137L347 134L364 121L375 120L385 122L401 138L409 132L421 134L428 130L434 130L451 117L462 117L465 107L469 103L476 78"/><path class="sd" pathLength="1" d="M500 153L518 162L527 159L540 161L540 158L547 156L553 164L560 165L565 174L568 174L573 169L585 172"/><path class="sd" pathLength="1" d="M484 61L489 73L497 75L500 81L513 85L519 98L525 102L545 102L573 122L582 123L584 130L592 130L594 135"/><path class="sd" pathLength="1" d="M60 63L63 74L66 76L66 80L72 89L65 95L64 100L74 117L72 127L77 134L75 150L81 163L93 163L96 170L95 173L81 179L70 190L58 214L54 216L52 233L37 241L42 257L38 260L34 272"/><path class="sd" pathLength="1" d="M265 302L271 303L273 313L286 326L295 327L321 342L326 353L339 363L343 371L341 376L356 377L371 383L372 394"/><path class="sd" pathLength="1" d="M586 178L587 189L593 197L603 199L608 195L613 195L618 200L622 216L621 221L627 224L628 230L626 236L630 247L624 255L633 269L629 286"/><path class="sd" pathLength="1" d="M150 98L154 82L163 79L174 65L170 58L174 51L172 43L174 34L182 29L195 14L194 0"/><path class="sd" pathLength="1" d="M210 278L206 295L202 299L202 308L196 315L224 358L218 367L191 387L194 400"/><path class="sd" pathLength="1" d="M225 138L235 128L240 112L253 96L255 81L264 73L285 67L283 57L277 53L278 49L283 42L284 30L296 10L300 10L302 7L303 0"/><path class="sd" pathLength="1" d="M100 302L92 314L88 331L80 332L77 342L55 359L54 371L50 378L60 400"/><path class="tr" pathLength="1" d="M441 278L435 257L428 255L424 245L410 240L395 222L385 221L370 210L342 204L329 187L298 174L286 162L262 157L252 148L241 145L235 137L219 137L215 133L185 128L167 111L159 109L144 88L117 71L96 80L93 74L71 69L44 54L32 44L27 33L11 24L0 32"/></svg></div>
+<div class="slab rep" tabindex="-1" aria-live="polite"><div class="wait"><h3>The report</h3><p>Nothing has failed yet.</p></div><div class="body" hidden><h3 class="ti"></h3><div class="pair"><div><small>You did</small><b class="d"></b></div><span class="ms" dir="ltr"></span><div class="then"><small>Then</small><b dir="ltr">POST /api/orders › 500</b></div></div>
+<strong>Steps to reproduce</strong><ol></ol><p class="actions"><button type="button" class="key copy">Copy report</button><button type="button" class="key plain again">Mend it</button></p></div></div></div>
+<p class="note">A model of the tool, running only in this tab: the shop and its error are not real, and nothing you type is sent or stored. For the real extension, use the <a href="try/">practice page</a>.</p></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>هيا، عطلها.</h2><p class="lead">اكتب شيئا ثم اضغط «ادفع الآن». التقرير في الجهة الأخرى مكتوب مما فعلته أنت.</p>
+<div class="bench"><div class="slab page"><span class="rec"><i></i><b>00:00</b></span><h3 data-n="الدفع">الدفع</h3><form autocomplete="off"><label for="n-ar">الاسم</label><input class="field" id="n-ar" name="name" dir="auto" maxlength="40" value="لينا حداد"><label for="c-ar">البطاقة (استخدم رقما وهميا)</label><input class="field" id="c-ar" name="card" inputmode="numeric" maxlength="19" dir="ltr" value="0000 0000 0000 4242">
+<div class="pay"><span class="sum" data-n="المجموع">المجموع<b>24.00</b></span><button class="key go" type="submit">ادفع الآن</button></div><p class="oops" role="status"></p></form><svg class="crack" viewBox="0 0 640 400" preserveAspectRatio="none" aria-hidden="true"><path class="sd" pathLength="1" d="M394 324L388 322L381 312L372 311L365 304L354 302L343 305L332 299L326 305L312 307L303 301L283 299L267 304L252 295L237 294L225 288L217 277L201 276L188 281L172 274L151 272L144 283L133 283L127 290L121 288L110 293L100 302L98 297L85 290L79 293L60 290L48 284L38 271L27 275L15 272L0 275"/><path class="sd" pathLength="1" d="M415 362L411 367L370 385L375 400"/><path class="sd" pathLength="1" d="M575 362L589 377L589 394L594 400"/><path class="sd" pathLength="1" d="M600 312L623 287L627 289L632 284L640 284"/><path class="sd" pathLength="1" d="M570 278L568 271L571 260L566 249L561 244L561 231L554 226L562 220L572 199L586 184L585 172L588 162L584 157L585 140L580 130L611 144L617 138L628 136L637 143L640 128"/><path class="sd" pathLength="1" d="M508 278L497 253L501 239L498 232L500 223L492 202L497 193L495 190L499 183L499 176L506 172L508 164L500 154L496 140L499 137L492 123L487 120L487 117L464 93L472 81L483 75L484 46L490 40L482 25L480 12L487 4L484 0"/><path class="sd" pathLength="1" d="M308 178L306 184L300 185L294 195L293 199L296 204L292 208L295 214L281 218L276 226L262 225L241 234L237 245L251 286L248 294"/><path class="sd" pathLength="1" d="M174 119L170 130L173 143L172 150L153 176L155 181L149 184L150 202L144 208L142 215L134 212L128 218L136 238L135 245L124 259L128 275L133 280L130 287"/><path class="sd" pathLength="1" d="M207 131L215 140L230 142L239 142L249 136L254 138L264 134L268 137L277 136L281 143L299 144L316 137L347 134L364 121L375 120L385 122L401 138L409 132L421 134L428 130L434 130L451 117L462 117L465 107L469 103L476 78"/><path class="sd" pathLength="1" d="M500 153L518 162L527 159L540 161L540 158L547 156L553 164L560 165L565 174L568 174L573 169L585 172"/><path class="sd" pathLength="1" d="M484 61L489 73L497 75L500 81L513 85L519 98L525 102L545 102L573 122L582 123L584 130L592 130L594 135"/><path class="sd" pathLength="1" d="M60 63L63 74L66 76L66 80L72 89L65 95L64 100L74 117L72 127L77 134L75 150L81 163L93 163L96 170L95 173L81 179L70 190L58 214L54 216L52 233L37 241L42 257L38 260L34 272"/><path class="sd" pathLength="1" d="M265 302L271 303L273 313L286 326L295 327L321 342L326 353L339 363L343 371L341 376L356 377L371 383L372 394"/><path class="sd" pathLength="1" d="M586 178L587 189L593 197L603 199L608 195L613 195L618 200L622 216L621 221L627 224L628 230L626 236L630 247L624 255L633 269L629 286"/><path class="sd" pathLength="1" d="M150 98L154 82L163 79L174 65L170 58L174 51L172 43L174 34L182 29L195 14L194 0"/><path class="sd" pathLength="1" d="M210 278L206 295L202 299L202 308L196 315L224 358L218 367L191 387L194 400"/><path class="sd" pathLength="1" d="M225 138L235 128L240 112L253 96L255 81L264 73L285 67L283 57L277 53L278 49L283 42L284 30L296 10L300 10L302 7L303 0"/><path class="sd" pathLength="1" d="M100 302L92 314L88 331L80 332L77 342L55 359L54 371L50 378L60 400"/><path class="tr" pathLength="1" d="M441 278L435 257L428 255L424 245L410 240L395 222L385 221L370 210L342 204L329 187L298 174L286 162L262 157L252 148L241 145L235 137L219 137L215 133L185 128L167 111L159 109L144 88L117 71L96 80L93 74L71 69L44 54L32 44L27 33L11 24L0 32"/></svg></div>
+<div class="slab rep" tabindex="-1" aria-live="polite"><div class="wait"><h3>التقرير</h3><p>لم يتعطل شيء بعد.</p></div><div class="body" hidden><h3 class="ti"></h3><div class="pair"><div><small>ما فعلته</small><b class="d"></b></div><span class="ms" dir="ltr"></span><div class="then"><small>ثم</small><b dir="ltr">POST /api/orders › 500</b></div></div>
+<strong>خطوات إعادة الإنتاج</strong><ol></ol><p class="actions"><button type="button" class="key copy">انسخ التقرير</button><button type="button" class="key plain again">أصلحها</button></p></div></div></div>
+<p class="note">نموذج عن الأداة يعمل في هذا التبويب فقط: المتجر وخطؤه ليسا حقيقيين، ولا يُرسل ما تكتبه ولا يُحفظ. لتجربة الإضافة نفسها استخدم <a href="try/">صفحة التدريب</a>.</p></div>
 </section>
-
-<section class="band band-sunken film" id="film">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>See QA-Wrap in action · 40 s</h2>
-<div class="film-box"><video controls preload="none" width="1280" height="720" poster="media/qa-wrap-commercial-40s-1280.jpg" src="media/qa-wrap-commercial-40s.mp4">Your browser cannot play this video.</video></div>
-<p class="note"><a href="media/qa-wrap-commercial-40s-9x16.mp4">Vertical version</a></p>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>شاهد <bdi dir="ltr">QA-Wrap</bdi> وهو يعمل · 40 ثانية</h2>
-<div class="film-box"><video controls preload="none" width="1280" height="720" poster="media/qa-wrap-commercial-40s-ar-1280.jpg" src="media/qa-wrap-commercial-40s-ar.mp4">متصفحك لا يشغّل هذا الفيديو.</video></div>
-<p class="note"><a href="media/qa-wrap-commercial-40s-ar-9x16.mp4">النسخة العمودية</a></p>
-</div>
-</section>
-
-<section class="band" id="films">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>Six films about QA-Wrap</h2>
-<p class="note">Not tutorials: each film shows one thing QA-Wrap does, with captions on screen, in English and in Arabic. No film loads until you press it.</p>
-<ul class="film-grid"><li><a class="poster" href="media/qa-wrap-every-moment-en.mp4"><img src="media/qa-wrap-every-moment-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Every Moment, Kept: film"></a><h3>Every Moment, Kept</h3><p>One recording keeps every click, request and page change, and points the one real failure at the step behind it.</p><p class="note">42 s · <a href="media/qa-wrap-every-moment-en.mp4" aria-label="Watch Every Moment, Kept (MP4)">Watch</a></p></li><li><a class="poster" href="media/qa-wrap-one-report-en.mp4"><img src="media/qa-wrap-one-report-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="One Report, Every Desk: film"></a><h3>One Report, Every Desk</h3><p>The session writes the bug report, in the shape your team reads, and sends it where they work.</p><p class="note">42 s · <a href="media/qa-wrap-one-report-en.mp4" aria-label="Watch One Report, Every Desk (MP4)">Watch</a></p></li><li><a class="poster" href="media/qa-wrap-show-it-en.mp4"><img src="media/qa-wrap-show-it-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Show It, Don't Describe It: film"></a><h3>Show It, Don't Describe It</h3><p>Every bug arrives with its picture, its clip and the marks that point at it.</p><p class="note">40 s · <a href="media/qa-wrap-show-it-en.mp4" aria-label="Watch Show It, Don't Describe It (MP4)">Watch</a></p></li><li><a class="poster" href="media/qa-wrap-the-toolbox-en.mp4"><img src="media/qa-wrap-the-toolbox-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The Whole Toolbox: film"></a><h3>The Whole Toolbox</h3><p>The checks a page needs, in one popup, while you test it.</p><p class="note">43 s · <a href="media/qa-wrap-the-toolbox-en.mp4" aria-label="Watch The Whole Toolbox (MP4)">Watch</a></p></li><li><a class="poster" href="media/qa-wrap-yours-sealed-en.mp4"><img src="media/qa-wrap-yours-sealed-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Yours, and Sealed: film"></a><h3>Yours, and Sealed</h3><p>Your evidence stays on your machine, carries your name, and shows when anyone has changed it.</p><p class="note">47 s · <a href="media/qa-wrap-yours-sealed-en.mp4" aria-label="Watch Yours, and Sealed (MP4)">Watch</a></p></li><li><a class="poster" href="media/qa-wrap-your-way-en.mp4"><img src="media/qa-wrap-your-way-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Your Language, Your Numbers, Your Agent: film"></a><h3>Your Language, Your Numbers, Your Agent</h3><p>QA Wrap fits the way you work: in Arabic or English, with your own numbers, beside your coding agent, learned by playing.</p><p class="note">40 s · <a href="media/qa-wrap-your-way-en.mp4" aria-label="Watch Your Language, Your Numbers, Your Agent (MP4)">Watch</a></p></li></ul>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>ستة أفلام عن <bdi dir="ltr">QA-Wrap</bdi></h2>
-<p class="note">ليست دروسا: كل فيلم يعرض شيئا واحدا تفعله QA-Wrap، بنص مكتوب على الشاشة، بالعربية والإنجليزية. لا يحمل أي فيلم قبل أن تضغطه.</p>
-<ul class="film-grid"><li><a class="poster" href="media/qa-wrap-every-moment-ar.mp4"><img src="media/qa-wrap-every-moment-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="كل لحظة محفوظة: فيلم"></a><h3>كل لحظة محفوظة</h3><p>تسجيل واحد يحفظ كل نقرة وطلب وتغيير صفحة، ويشير بالخلل الحقيقي إلى الخطوة التي سببته.</p><p class="note">42 ثانية · <a href="media/qa-wrap-every-moment-ar.mp4" aria-label="شاهد فيلم كل لحظة محفوظة (MP4)">شاهد</a></p></li><li><a class="poster" href="media/qa-wrap-one-report-ar.mp4"><img src="media/qa-wrap-one-report-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="تقرير واحد لكل مكتب: فيلم"></a><h3>تقرير واحد لكل مكتب</h3><p>الجلسة تكتب تقرير الخلل بالشكل الذي يقرؤه فريقك، وترسله إلى حيث يعمل.</p><p class="note">42 ثانية · <a href="media/qa-wrap-one-report-ar.mp4" aria-label="شاهد فيلم تقرير واحد لكل مكتب (MP4)">شاهد</a></p></li><li><a class="poster" href="media/qa-wrap-show-it-ar.mp4"><img src="media/qa-wrap-show-it-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="أره ولا تصفه: فيلم"></a><h3>أره ولا تصفه</h3><p>كل خلل يصل ومعه صورته ومقطعه والعلامات التي تشير إليه.</p><p class="note">40 ثانية · <a href="media/qa-wrap-show-it-ar.mp4" aria-label="شاهد فيلم أره ولا تصفه (MP4)">شاهد</a></p></li><li><a class="poster" href="media/qa-wrap-the-toolbox-ar.mp4"><img src="media/qa-wrap-the-toolbox-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="عدة الاختبار كاملة: فيلم"></a><h3>عدة الاختبار كاملة</h3><p>الفحوص التي تحتاجها الصفحة في نافذة واحدة، وأنت تختبرها.</p><p class="note">43 ثانية · <a href="media/qa-wrap-the-toolbox-ar.mp4" aria-label="شاهد فيلم عدة الاختبار كاملة (MP4)">شاهد</a></p></li><li><a class="poster" href="media/qa-wrap-yours-sealed-ar.mp4"><img src="media/qa-wrap-yours-sealed-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="عملك، مختوم: فيلم"></a><h3>عملك، مختوم</h3><p>أدلتك تبقى على جهازك، وتحمل اسمك، وتكشف أي تعديل يطرأ عليها.</p><p class="note">47 ثانية · <a href="media/qa-wrap-yours-sealed-ar.mp4" aria-label="شاهد فيلم عملك، مختوم (MP4)">شاهد</a></p></li><li><a class="poster" href="media/qa-wrap-your-way-ar.mp4"><img src="media/qa-wrap-your-way-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="بلغتك، وبأرقامك، ومع وكيلك: فيلم"></a><h3>بلغتك، وبأرقامك، ومع وكيلك</h3><p>يناسب QA Wrap طريقة عملك: بالعربية أو الإنجليزية، وبأرقامك أنت، بجانب وكيلك البرمجي، ويُتعلَّم باللعب.</p><p class="note">40 ثانية · <a href="media/qa-wrap-your-way-ar.mp4" aria-label="شاهد فيلم بلغتك، وبأرقامك، ومع وكيلك (MP4)">شاهد</a></p></li></ul>
-</div>
-</section>
-
-<section class="band" id="new">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>New in QA-Wrap</h2>
-<h3>Version 3.11.0</h3>
-<ul class="relnotes"><li>NJ-Font, a new open typeface for Arabic and English, is now used in the extension, the reports it exports and the website.</li></ul>
-<details class="fold"><summary>Earlier releases, 3.9.0 to 3.10.6</summary>
-<h3>Version 3.10.6</h3>
-<ul class="relnotes"><li>Update works after a move: if the QA Wrap folder was moved, the updater asks the browser where it is now, or says what to do.</li><li>No false failure: when the new files are already in the folder, Update reloads the extension instead of saying it did not finish.</li></ul>
-<h3>Version 3.10.5</h3>
-<ul class="relnotes"><li>The view follows what you type: a long note, and a text label on a screenshot, keep the words being written in sight, in Arabic and English. The label's box grows with the text and stays on the image.</li><li>With "AI writing" on (your own key), a Claude request now leaves room for the model's thinking, so a suggestion is not cut off and reported as unreadable.</li><li>Settings &gt; About shows Nader Alzghoul's animated signature.</li></ul>
-<h3>Version 3.10.4</h3>
-<ul class="relnotes"><li>Every extension page that opens in a tab now shows the QA Wrap mark as its tab icon instead of the browser's blank one.</li><li>The site's 404 page gets the same Content-Security-Policy and referrer policy as every other page.</li></ul>
-<h3>Version 3.10.3</h3>
-<ul class="relnotes"><li><b>Security:</b> the helper's web server dependencies (hono 4.13.20, @hono/node-server 2.1.11) close seven advisories; the repository now has a SECURITY.md (private vulnerability reporting is on) and a CODEOWNERS file.</li></ul>
-<h3>Version 3.10.2</h3>
-<ul class="relnotes"><li><b>Folder icons show the new art at once:</b> each icon file carries a fingerprint of its content, so Explorer's icon cache can no longer show an older, blurred copy; the largest image is drawn at 256 px.</li><li><b>Save every file works on silent recordings:</b> sound is only exported from clips recorded with "Tab sound" or "Mic", so a silent clip no longer reports a sound that could not be decoded.</li></ul>
-<h3>Version 3.10.1</h3>
-<ul class="relnotes"><li><b>Folder icons are sharp in large views:</b> each icon carries a 512 px image, so a screen scaled to 125 % or more no longer stretches a smaller one.</li><li><b>Folder icons are on by default:</b> they appear after each save and each update, on the Save into folder and the QA Wrap tool folder too. "Restore plain folders" in Settings turns them off.</li></ul>
-<h3>Version 3.10.0</h3>
-<ul class="relnotes"><li><b>Folder icons on Windows.</b> Settings, Files, "Apply folder icons" gives the QA Wrap folder and each folder inside it (Screenshots, Recordings, Reports and the rest) its own icon in Explorer, sharp from the small list to extra large icons. Only folders change, never a file, and new folders get theirs after each save. It uses the update helper.</li><li><b>The replay shows the page.</b> "Watch the replay" opens one tab, and the page comes back with its styling, its direction, where it was scrolled and the size of the window, where it used to be bare text.</li><li><b>Favourites fold.</b> The Favourites section of the tool list folds and opens like "All tools", and remembers how you left it.</li></ul>
-<h3>Version 3.9.4</h3>
-<ul class="relnotes"><li><b>Saved files go where you chose.</b> "Ask where to save each file" opens the Save dialog for every file, Cancel saves nothing, and a folder you picked is used from the popup, the side panel and the DevTools panel too.</li><li><b>Evidence saves under any title.</b> A session title or screenshot label carrying an invisible direction mark (common in Arabic text) made the browser refuse the file name. Those names are cleaned before the save.</li><li><b>Side panel.</b> The tools line up with the session cards, the Tools section is as tall as what it holds, and the profile chip fits the top bar while recording.</li></ul>
-<h3>Version 3.9.3</h3>
-<ul class="relnotes"><li><b>Store builds update through the store.</b> The Edge, Firefox and Opera packages carry no updater of their own.</li></ul>
-<h3>Version 3.9.2</h3>
-<ul class="relnotes"><li><b>The report names itself.</b> Its headline is the session name you typed; the failure sits in a "What broke" row.</li><li><b>Replay across pages.</b> A session that moved between pages now replays the page as it was, with its real length and the red marks on the track.</li><li><b>Six new films, played in the page.</b> English and Arabic, each one a short story about what QA-Wrap does.</li></ul>
-<h3>Version 3.9.1</h3>
-<ul class="relnotes"><li><b>Profile tab and top-bar chip.</b> Profile has its own tab in Settings, with your name in English and in Arabic. Your picture and name show at the end of the top bar, in the language you use QA-Wrap in. The picture stays on your computer.</li><li><b>Network filter.</b> The timeline no longer drowns in background noise: analytics beacons, blocked ad tags, cancelled requests, favicon and font misses. It is folded behind one line that counts it and never deleted, and every export keeps every request. A failure on your own site, a failure right after your action and a failed signed-in request are never hidden.</li><li><b>Click labels.</b> A recorded click carries the name of the button pressed, such as Clicked "Save" (button). Emails, phone numbers, card numbers and long digit runs are removed, and nothing is read from fields or passwords. One switch turns it off.</li></ul>
-<h3>Version 3.9.0</h3>
-<ul class="relnotes"><li><b>Your profile.</b> Set your name and, if you like, a picture. Every file you export ends with one small line: name, date and QA Wrap version.</li><li><b>Sealed timeline and Verify file.</b> Export the whole timeline as a readable Markdown file with your profile in it. A seal block at the end shows any later edit, and Verify file says intact or altered, and whose it is.</li><li><b>Performance indicators (KPI).</b> Time spent testing, page coverage and bugs filed per day and week, counted only from your own sessions and only from notes you filed as a bug. Export the dashboard as a PDF.</li><li><b>Films in both languages.</b> The 40-second film in Arabic, and six short tutorials in English and Arabic.</li></ul>
-<details class="fold"><summary>What the seal is, and is not</summary>
-<p>The seal is tamper-evidence, not secrecy. The text stays readable, and the seal shows that it has not changed since the key written in the file signed it. It does not prove the name is true: anyone can edit a file and seal it again with their own key, which gives a different key fingerprint. Compare the fingerprint with one you already trust.</p>
-<p>Your profile name and picture stay on this computer. The picture appears only inside a sealed timeline you export yourself.</p>
-</details>
-</details>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>الجديد في <bdi dir="ltr">QA-Wrap</bdi></h2>
-<h3>الإصدار <bdi dir="ltr">3.11.0</bdi></h3>
-<ul class="relnotes"><li>خط NJ-Font، خط مفتوح جديد للعربية والإنجليزية، هو الآن خط الإضافة والتقارير التي تصدّرها والموقع.</li></ul>
-<details class="fold"><summary>الإصدارات السابقة، من <bdi dir="ltr">3.9.0</bdi> إلى <bdi dir="ltr">3.10.6</bdi></summary>
-<h3>الإصدار <bdi dir="ltr">3.10.6</bdi></h3>
-<ul class="relnotes"><li>التحديث يعمل بعد نقل المجلد: إذا نُقل مجلد QA Wrap تسأل أداة التحديث المتصفح عن مكانه الجديد، أو تخبرك بما عليك فعله.</li><li>لا فشل كاذب: عندما تكون الملفات الجديدة موجودة في المجلد، يعيد زر «تحديث» تحميل الإضافة بدل القول إن التحديث لم يكتمل.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.5</bdi></h3>
-<ul class="relnotes"><li>العرض يتبع ما تكتبه: الملاحظة الطويلة والنص على لقطة الشاشة يُبقيان الكلمات التي تكتبها ظاهرة، بالعربية والإنجليزية. ومربع النص يكبر مع الكلام ويبقى داخل الصورة.</li><li>مع تشغيل «الكتابة بالذكاء الاصطناعي» (بمفتاحك الخاص)، صار طلب Claude يترك مساحة لتفكير النموذج، فلا يُقطع الاقتراح ويظهر كأنه غير مقروء.</li><li>الإعدادات، «حول»: يظهر توقيع نادر الزغول المتحرك.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.4</bdi></h3>
-<ul class="relnotes"><li>كل صفحة من صفحات الإضافة تُفتح في تبويب (التقرير والإعدادات والترحيب وما الجديد ومحرّر الفيديو والتعليق التوضيحي وAPI والمبلّغ وصفحة الأخطاء التدريبية) تعرض الآن علامة QA Wrap أيقونةً للتبويب بدل الأيقونة الفارغة للمتصفح.</li><li>تحصل صفحة 404 في الموقع على سياسة أمان المحتوى وسياسة المرجع نفسها كسائر الصفحات.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.3</bdi></h3>
-<ul class="relnotes"><li><b>الأمان:</b> رُقّيت اعتماديات خادم الويب في المساعد (hono 4.13.20 و @hono/node-server 2.1.11) فأُغلقت سبع ثغرات منشورة، وأُضيف إلى المستودع ملف SECURITY.md (الإبلاغ الخاص عن الثغرات مفعّل) وملف CODEOWNERS.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.2</bdi></h3>
-<ul class="relnotes"><li><b>أيقونات المجلدات تظهر بالرسم الجديد فورًا:</b> يحمل اسم كل ملف أيقونة بصمة لمحتواه، فلا تعرض ذاكرة المستكشف نسخة قديمة غير واضحة، وأكبر صورة مرسومة بحجم 256 بكسل.</li><li><b>«احفظ كل ملف» يعمل مع التسجيلات الصامتة:</b> يُصدَّر الصوت فقط من المقاطع المسجلة مع «صوت التبويب» أو «الميكروفون»، فلا يظهر خطأ فك الصوت لمقطع بلا صوت.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.1</bdi></h3>
-<ul class="relnotes"><li><b>أيقونات المجلدات واضحة في العرض الكبير:</b> كل أيقونة تحمل صورة بحجم 512 بكسل، فلا تتمدد صورة أصغر على شاشة مكبّرة 125 % أو أكثر.</li><li><b>أيقونات المجلدات مفعّلة افتراضيًا:</b> تظهر بعد كل حفظ وكل تحديث، وعلى مجلد «احفظ في» ومجلد أداة QA Wrap أيضًا. زر «استعادة المجلدات العادية» في الإعدادات يوقفها.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.10.0</bdi></h3>
-<ul class="relnotes"><li><b>أيقونات المجلدات على Windows.</b> من الإعدادات، الملفات، زر «تطبيق أيقونات المجلدات» يعطي مجلد QA Wrap وكل مجلد داخله (لقطات الشاشة والتسجيلات والتقارير وغيرها) أيقونته الخاصة في المستكشف، واضحة من القائمة الصغيرة إلى الأيقونات الكبيرة جدًا. تتغير المجلدات فقط، لا الملفات، والمجلدات الجديدة تأخذ أيقونتها بعد كل حفظ. يستخدم أداة التحديث.</li><li><b>إعادة التشغيل تعرض الصفحة.</b> زر «شاهد إعادة التشغيل» يفتح تبويبًا واحدًا، وتعود الصفحة بتنسيقها واتجاهها وموضع التمرير وحجم النافذة، بعد أن كانت نصًا مجردًا.</li><li><b>طي المفضلة.</b> قسم المفضلة في قائمة الأدوات يُطوى ويُفتح مثل «كل الأدوات»، ويتذكر كيف تركته.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.9.4</bdi></h3>
-<ul class="relnotes"><li><b>الملفات المحفوظة تذهب حيث اخترت.</b> خيار «اسأل أين يحفظ كل ملف» يفتح نافذة الحفظ لكل ملف، والإلغاء لا يحفظ شيئا، والمجلد الذي اخترته يُستعمل من النافذة المنبثقة واللوحة الجانبية ولوحة DevTools أيضا.</li><li><b>الأدلة تُحفظ مهما كان العنوان.</b> كان عنوان جلسة أو اسم لقطة يحمل علامة اتجاه غير مرئية (شائعة في النص العربي) يجعل المتصفح يرفض اسم الملف. تُنظَّف هذه الأسماء الآن قبل الحفظ.</li><li><b>اللوحة الجانبية.</b> الأدوات على خط واحد مع بطاقات الجلسة، وقسم الأدوات بارتفاع ما فيه، وشارة الملف الشخصي تتسع في الشريط العلوي أثناء التسجيل.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.9.3</bdi></h3>
-<ul class="relnotes"><li><b>نسخ المتاجر تتحدث من المتجر.</b> حزم Edge وFirefox وOpera لا تحمل أداة تحديث خاصة بها.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.9.2</bdi></h3>
-<ul class="relnotes"><li><b>التقرير يحمل اسم جلستك.</b> عنوانه هو اسم الجلسة الذي كتبته، ويأتي الخلل في صف «ما الذي تعطل».</li><li><b>إعادة التشغيل عبر الصفحات.</b> الجلسة التي تنقلت بين صفحات تعيد الآن الصفحة كما كانت، بطولها الحقيقي وبعلاماتها الحمراء على المسار.</li><li><b>ستة أفلام جديدة تُشغَّل داخل الصفحة.</b> بالعربية والإنجليزية، كل فيلم حكاية قصيرة عما تفعله QA-Wrap.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.9.1</bdi></h3>
-<ul class="relnotes"><li><b>تبويب الملف الشخصي وشارة الشريط العلوي.</b> صار للملف الشخصي تبويبه الخاص في الإعدادات، باسمك بالإنجليزية واسمك بالعربية. وتظهر صورتك واسمك في آخر الشريط العلوي بلغة QA-Wrap التي تستعملها. تبقى الصورة على حاسوبك.</li><li><b>غربلة الشبكة.</b> لم يعد الخط الزمني يغرق في ضجيج الخلفية: إشارات التحليلات ووسوم الإعلانات المحجوبة والطلبات الملغاة وغياب الأيقونة والخطوط. يُطوى خلف سطر واحد يعدّه ولا يُحذف شيء، وكل تصدير يحتفظ بكل الطلبات. ولا يُخفى أبدا فشل في موقعك أنت، ولا فشل بعد إجرائك مباشرة، ولا فشل طلب مسجّل الدخول.</li><li><b>أسماء النقرات.</b> تحمل النقرة المسجّلة اسم الزر الذي ضُغط، مثل: نقر على «حفظ» (زر). تُزال عناوين البريد وأرقام الهواتف وأرقام البطاقات وسلاسل الأرقام الطويلة، ولا يُقرأ شيء من الحقول ولا كلمات المرور. ومفتاح واحد يوقفها.</li></ul>
-<h3>الإصدار <bdi dir="ltr">3.9.0</bdi></h3>
-<ul class="relnotes"><li><b>ملفك الشخصي.</b> اكتب اسمك وأضف صورة إن شئت. ينتهي كل ملف تصدره بسطر صغير واحد: الاسم والتاريخ وإصدار QA-Wrap.</li><li><b>خط زمني مختوم والتحقق من الملف.</b> صدر الخط الزمني كاملا في ملف نصي منسق (Markdown) مقروء ومعه ملفك الشخصي. تكشف كتلة الختم في آخره أي تعديل لاحق، ويخبرك «تحقق من ملف مختوم» إن كان سليما أو معدلا ولمن هو.</li><li><b>مؤشرات الأداء (KPI).</b> الوقت الذي قضيته في الاختبار وتغطية الصفحات والأخطاء المسجلة في اليوم والأسبوع، محسوبة من جلساتك أنت فقط، ومن الملاحظات التي سجلتها كخلل فقط. صدر اللوحة بصيغة PDF.</li><li><b>أفلام باللغتين.</b> الفيلم القصير بالعربية، وستة دروس قصيرة بالإنجليزية والعربية.</li></ul>
-<details class="fold"><summary>ما الختم وما ليس هو</summary>
-<p>الختم كاشف للتعديل وليس سرية. يبقى النص مقروءا، ويبين الختم أنه لم يتغير منذ وقعه المفتاح المكتوب في الملف. ولا يثبت أن الاسم صحيح: يستطيع أي شخص تعديل الملف وختمه من جديد بمفتاحه، فتظهر بصمة مفتاح مختلفة. قارن البصمة ببصمة تثق بها.</p>
-<p>يبقى اسم ملفك الشخصي وصورته على هذا الحاسوب. تظهر الصورة داخل الخط الزمني المختوم الذي تصدره بنفسك فقط.</p>
-</details>
-</details>
-</div>
-</section>
-
-<section class="band band-sunken" id="tutorials">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>Six short tutorials</h2>
-<p class="note">Each is a short illustrated film with captions on screen, in English and in Arabic. No film loads until you press it.</p>
-<ul class="film-grid"><li><a href="media/tutorials/record-a-session-en.mp4"><img src="media/tutorials/record-a-session-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Record a session: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>Record a session</h3><p>Wake QA Wrap on the site you are testing, name the run, press Start, then read what it caught.</p><p class="note">52 s · <a href="media/tutorials/record-a-session-en.mp4" aria-label="Watch Record a session (MP4)">Watch</a></p></li><li><a href="media/tutorials/trace-a-failure-en.mp4"><img src="media/tutorials/trace-a-failure-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Trace a failure to the click: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>Trace a failure to the click</h3><p>A request fails. QA Wrap shows the click that came right before it, with its time.</p><p class="note">52 s · <a href="media/tutorials/trace-a-failure-en.mp4" aria-label="Watch Trace a failure to the click (MP4)">Watch</a></p></li><li><a href="media/tutorials/notes-and-bugs-en.mp4"><img src="media/tutorials/notes-and-bugs-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Notes and bugs: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>Notes and bugs</h3><p>Write a note while you test, mark it as a bug, attach a screenshot, and find it again on the timeline.</p><p class="note">52 s · <a href="media/tutorials/notes-and-bugs-en.mp4" aria-label="Watch Notes and bugs (MP4)">Watch</a></p></li><li><a href="media/tutorials/export-and-seal-en.mp4"><img src="media/tutorials/export-and-seal-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Export and seal: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>Export and seal</h3><p>Export the whole timeline as a Markdown file with your profile in it, sealed so any hand edit is detected, then check it with Verify file.</p><p class="note">54 s · <a href="media/tutorials/export-and-seal-en.mp4" aria-label="Watch Export and seal (MP4)">Watch</a></p></li><li><a href="media/tutorials/profile-and-fine-print-en.mp4"><img src="media/tutorials/profile-and-fine-print-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Profile and fine print: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>Profile and fine print</h3><p>Set your name and an optional picture. Every export ends with one small line, so the work can be traced to you.</p><p class="note">46 s · <a href="media/tutorials/profile-and-fine-print-en.mp4" aria-label="Watch Profile and fine print (MP4)">Watch</a></p></li><li><a href="media/tutorials/kpi-dashboard-en.mp4"><img src="media/tutorials/kpi-dashboard-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The KPI dashboard: film" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>The KPI dashboard</h3><p>Time spent testing, page coverage and bugs filed, counted from your own sessions, then exported as a PDF.</p><p class="note">54 s · <a href="media/tutorials/kpi-dashboard-en.mp4" aria-label="Watch The KPI dashboard (MP4)">Watch</a></p></li></ul>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>ستة دروس قصيرة</h2>
-<p class="note">كل درس فيلم مصور قصير بنص مكتوب على الشاشة، بالعربية والإنجليزية. لا يحمل أي فيلم قبل أن تضغطه.</p>
-<ul class="film-grid"><li><a href="media/tutorials/record-a-session-ar.mp4"><img src="media/tutorials/record-a-session-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="سجل جلسة: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>سجل جلسة</h3><p>أيقظ QA-Wrap على الموقع الذي تختبره، وسم الجلسة، واضغط ابدأ، ثم اقرأ ما التقطته.</p><p class="note">52 ثانية · <a href="media/tutorials/record-a-session-ar.mp4" aria-label="شاهد سجل جلسة (MP4)">شاهد</a></p></li><li><a href="media/tutorials/trace-a-failure-ar.mp4"><img src="media/tutorials/trace-a-failure-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="تتبع الخطأ إلى النقرة: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>تتبع الخطأ إلى النقرة</h3><p>يفشل طلب، فتعرض QA-Wrap النقرة التي سبقته مباشرة مع وقتها.</p><p class="note">52 ثانية · <a href="media/tutorials/trace-a-failure-ar.mp4" aria-label="شاهد تتبع الخطأ إلى النقرة (MP4)">شاهد</a></p></li><li><a href="media/tutorials/notes-and-bugs-ar.mp4"><img src="media/tutorials/notes-and-bugs-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="الملاحظات والأخطاء: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>الملاحظات والأخطاء</h3><p>دون ملاحظة أثناء الاختبار، وسجلها كخلل، وأرفق لقطة شاشة، ثم اعثر عليها على الخط الزمني.</p><p class="note">52 ثانية · <a href="media/tutorials/notes-and-bugs-ar.mp4" aria-label="شاهد الملاحظات والأخطاء (MP4)">شاهد</a></p></li><li><a href="media/tutorials/export-and-seal-ar.mp4"><img src="media/tutorials/export-and-seal-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="التصدير والختم: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>التصدير والختم</h3><p>صدر الخط الزمني كاملا في ملف نصي منسق (Markdown) ومعه ملفك الشخصي، مختوما ليكشف أي تعديل يدوي، ثم تحقق منه بزر «تحقق من ملف مختوم».</p><p class="note">54 ثانية · <a href="media/tutorials/export-and-seal-ar.mp4" aria-label="شاهد التصدير والختم (MP4)">شاهد</a></p></li><li><a href="media/tutorials/profile-and-fine-print-ar.mp4"><img src="media/tutorials/profile-and-fine-print-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="ملفك الشخصي والسطر التعريفي: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>ملفك الشخصي والسطر التعريفي</h3><p>اكتب اسمك وأضف صورة إن شئت. ينتهي كل ملف تصدره بسطر صغير واحد ليُنسب العمل إليك.</p><p class="note">46 ثانية · <a href="media/tutorials/profile-and-fine-print-ar.mp4" aria-label="شاهد ملفك الشخصي والسطر التعريفي (MP4)">شاهد</a></p></li><li><a href="media/tutorials/kpi-dashboard-ar.mp4"><img src="media/tutorials/kpi-dashboard-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="لوحة مؤشرات أدائك: فيلم" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;margin-bottom:14px"></a><h3>لوحة مؤشرات أدائك</h3><p>الوقت الذي قضيته في الاختبار وتغطية الصفحات والأخطاء المسجلة، محسوبة من جلساتك أنت، ثم تصدّر بصيغة PDF.</p><p class="note">54 ثانية · <a href="media/tutorials/kpi-dashboard-ar.mp4" aria-label="شاهد لوحة مؤشرات أدائك (MP4)">شاهد</a></p></li></ul>
-</div>
-</section>
-
 <section class="band" id="screens">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>What you are looking at</h2>
-<div class="gallery-ctl"><button type="button" data-gal="-1" aria-label="Previous screen"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button><button type="button" data-gal="1" aria-label="Next screen"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button></div>
-<div class="gallery" role="region" tabindex="0" aria-label="What you are looking at"><figure>
-          <picture><source type="image/webp" srcset="assets/shots/1-report-broke-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/1-report-broke-3.11.0.png" width="1280" height="800"
-               alt="The QA-Wrap report for a session titled Application submit returns 500. A red Failed badge sits above the headline POST /api/applications 500, right after: Clicked Submit application, with the three steps to reproduce listed beside it and the third highlighted. Chips read 1 traced failure, 1 related error and 7 accessibility issues, and the What broke tab shows the click and the failed request side by side."></picture>
-          <figcaption>The failure and the click before it: the headline names the request, the steps to reproduce end on the click that caused it, and nothing says Passed.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/2-popup-recording-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/2-popup-recording-3.11.0.png" width="1280" height="800"
-               alt="The QA-Wrap popup during a session. A card reads Awake, allowed on every site, with a Sleep button. A progress line reads 4 of 7 activities, next Design. The session Application submit returns 500 shows 10 events and 9 problems, above a note field, a Screenshot and note button and a Stop and review button."></picture>
-          <figcaption>The popup mid-session. The card at the top always says whether the window is
-            awake, because that is the switch behind every greyed-out tool.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/3-inpage-bar-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/3-inpage-bar-3.11.0.png" width="1280" height="800"
-               alt="The QA-Wrap bar docked at the bottom of a plain application form during a session. It shows a recording timer, a red problems chip reading 4, a Stop and review button and the four purpose tabs."></picture>
-          <figcaption>The bar keeps a live count of problems, 4 here, so you know a failure happened before you open the report.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/4-inpage-palette-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/4-inpage-palette-3.11.0.png" width="1280" height="800"
-               alt="A plain application form with the QA-Wrap value palette open over the Applicant name field. It lists boundary values including empty, single space, leading and trailing spaces, exactly max 40 characters and max plus one, then a section of Arabic and right-to-left values."></picture>
-          <figcaption>The value palette reads what the field declares, then offers the partitions
-            and boundaries for it. Arabic and right-to-left cases sit in the same list.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/5-report-filing-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/5-report-filing-3.11.0.png" width="1280" height="800"
-               alt="The File to Jira dialog open over the report. It shows the project APP, issue type Bug, a drafted summary, how severity maps to a Jira priority, and a list of what will be sent and what will not."></picture>
-          <figcaption>File to Jira in one dialog that lists what is sent and what is not: cookies, passwords and other tabs never leave the browser.</figcaption>
-        </figure></div>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>ما الذي تراه</h2>
-<div class="gallery-ctl"><button type="button" data-gal="-1" aria-label="الشاشة السابقة"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button><button type="button" data-gal="1" aria-label="الشاشة التالية"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button></div>
-<div class="gallery" role="region" tabindex="0" aria-label="ما الذي تراه"><figure>
-          <picture><source type="image/webp" srcset="assets/shots/ar/1-report-broke-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/1-report-broke-3.11.0.png" width="1280" height="800"
-               alt="تقرير QA-Wrap لجلسة عنوانها: إرسال الطلب يعيد الخطأ 500. شارة حمراء تقرأ فشل فوق العنوان: طلب POST إلى api/applications يعيد 500 مباشرة بعد: ضغط إرسال الطلب، وبجانبه خطوات إعادة الإنتاج الثلاث والثالثة مميزة. تقرأ الشارات: عطل واحد متتبع، وخطأ واحد مرتبط، و7 مشكلات وصول، وتبويب ما الذي تعطل يعرض الضغطة والطلب الفاشل جنبا إلى جنب."></picture>
-          <figcaption>العطل والضغطة التي سبقته: العنوان يسمي الطلب، وخطوات إعادة الإنتاج تنتهي عند الضغطة التي سببته، ولا شيء فيه يقول نجح.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/ar/2-popup-recording-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/2-popup-recording-3.11.0.png" width="1280" height="800"
-               alt="القائمة المنبثقة لـ QA-Wrap أثناء جلسة. بطاقة تقرأ: مستيقظة، مسموح على كل موقع، مع زر نوم. سطر تقدم يقرأ: 4 من 7 أنشطة، والتالي التصميم. تظهر الجلسة إرسال الطلب يعيد الخطأ 500 عشرة أحداث و9 مشكلات، فوق حقل ملاحظة وزر لقطة وملاحظة وزر أوقف وراجع."></picture>
-          <figcaption>القائمة المنبثقة في منتصف الجلسة. البطاقة أعلاها تقول دائما إن كانت النافذة
-            مستيقظة، لأن ذلك هو المفتاح خلف كل أداة رمادية اللون.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/ar/3-inpage-bar-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/3-inpage-bar-3.11.0.png" width="1280" height="800"
-               alt="شريط QA-Wrap مثبتا أسفل نموذج طلب بسيط أثناء جلسة. يظهر فيه مؤقت التسجيل، وشارة حمراء للمشكلات تقرأ 4، وزر أوقف وراجع، وتبويبات الأغراض الأربعة."></picture>
-          <figcaption>الشريط يعد المشكلات أثناء الاختبار، وهي 4 هنا، فتعرف أن عطلا وقع قبل أن تفتح التقرير.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/ar/4-inpage-palette-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/4-inpage-palette-3.11.0.png" width="1280" height="800"
-               alt="نموذج طلب بسيط ولوحة قيم QA-Wrap مفتوحة فوق حقل اسم مقدم الطلب. تسرد قيما حدية منها: فارغ، مسافة واحدة، مسافات بادئة ولاحقة، الحد الأقصى بالضبط 40 حرفا، والحد الأقصى زائد واحد، ثم قسم لقيم عربية واتجاه من اليمين لليسار."></picture>
-          <figcaption>لوحة القيم تقرأ ما تعلنه الخانة، ثم تعرض التجزئات والقيم الحدية المناسبة
-            لها. الحالات العربية واتجاه اليمين لليسار في القائمة نفسها.</figcaption>
-        </figure><figure>
-          <picture><source type="image/webp" srcset="assets/shots/ar/5-report-filing-3.11.0.webp"><img loading="lazy" decoding="async" src="assets/shots/ar/5-report-filing-3.11.0.png" width="1280" height="800"
-               alt="نافذة رفع إلى Jira مفتوحة فوق التقرير. تعرض المشروع APP ونوع المهمة Bug وملخصا مسودة وكيف تتحول الشدة إلى أولوية في Jira وقائمة بما سيرسل وما لن يرسل."></picture>
-          <figcaption>رفع إلى Jira في نافذة واحدة تسرد ما يرسل وما لا يرسل: ملفات تعريف الارتباط وكلمات المرور والتبويبات الأخرى لا تغادر المتصفح.</figcaption>
-        </figure></div>
-</div>
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>This is the real thing.</h2><div class="shots"><figure class="slab"><img src="assets/shots/1-report-broke-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="The QA-Wrap report for a session titled Application submit returns 500. A red Failed badge sits above the headline POST /api/applications 500, right after: Clicked Submit application, with the three steps to reproduce listed beside it and the third highlighted. Chips read 1 traced failure, 1 related error and 7 accessibility issues, and the What broke tab shows the click and the failed request side by side."><figcaption>The failure, next to the click before it.</figcaption></figure><figure class="slab"><img src="assets/shots/2-popup-recording-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="The QA-Wrap popup during a session. A card reads Awake, allowed on every site, with a Sleep button. A progress line reads 4 of 7 activities, next Design. The session Application submit returns 500 shows 10 events and 9 problems, above a note field, a Screenshot and note button and a Stop and review button."><figcaption>One switch, one Stop button, nineteen tools.</figcaption></figure><figure class="slab"><img src="assets/shots/3-inpage-bar-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="The QA-Wrap bar docked at the bottom of a plain application form during a session. It shows a recording timer, a red problems chip reading 4, a Stop and review button and the four purpose tabs."><figcaption>A live count while you test.</figcaption></figure><figure class="slab"><img src="assets/shots/4-inpage-palette-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="A plain application form with the QA-Wrap value palette open over the Applicant name field. It lists boundary values including empty, single space, leading and trailing spaces, exactly max 40 characters and max plus one, then a section of Arabic and right-to-left values."><figcaption>Values worth trying, for this exact field.</figcaption></figure><figure class="slab"><img src="assets/shots/5-report-filing-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="The File to Jira dialog open over the report. It shows the project APP, issue type Bug, a drafted summary, how severity maps to a Jira priority, and a list of what will be sent and what will not."><figcaption>The ticket, filled in and ready to send.</figcaption></figure></div></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>وهذه هي الأداة نفسها.</h2><div class="shots"><figure class="slab"><img src="assets/shots/ar/1-report-broke-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="تقرير QA-Wrap لجلسة عنوانها: إرسال الطلب يعيد الخطأ 500. شارة حمراء تقرأ فشل فوق العنوان: طلب POST إلى api/applications يعيد 500 مباشرة بعد: ضغط إرسال الطلب، وبجانبه خطوات إعادة الإنتاج الثلاث والثالثة مميزة. تقرأ الشارات: عطل واحد متتبع، وخطأ واحد مرتبط، و7 مشكلات وصول، وتبويب ما الذي تعطل يعرض الضغطة والطلب الفاشل جنبا إلى جنب."><figcaption>العطل، وبجانبه النقرة التي سبقته.</figcaption></figure><figure class="slab"><img src="assets/shots/ar/2-popup-recording-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="القائمة المنبثقة لـ QA-Wrap أثناء جلسة. بطاقة تقرأ: مستيقظة، مسموح على كل موقع، مع زر نوم. سطر تقدم يقرأ: 4 من 7 أنشطة، والتالي التصميم. تظهر الجلسة إرسال الطلب يعيد الخطأ 500 عشرة أحداث و9 مشكلات، فوق حقل ملاحظة وزر لقطة وملاحظة وزر أوقف وراجع."><figcaption>مفتاح واحد وزر إيقاف واحد وتسع عشرة أداة.</figcaption></figure><figure class="slab"><img src="assets/shots/ar/3-inpage-bar-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="شريط QA-Wrap مثبتا أسفل نموذج طلب بسيط أثناء جلسة. يظهر فيه مؤقت التسجيل، وشارة حمراء للمشكلات تقرأ 4، وزر أوقف وراجع، وتبويبات الأغراض الأربعة."><figcaption>عداد حي أثناء الاختبار.</figcaption></figure><figure class="slab"><img src="assets/shots/ar/4-inpage-palette-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="نموذج طلب بسيط ولوحة قيم QA-Wrap مفتوحة فوق حقل اسم مقدم الطلب. تسرد قيما حدية منها: فارغ، مسافة واحدة، مسافات بادئة ولاحقة، الحد الأقصى بالضبط 40 حرفا، والحد الأقصى زائد واحد، ثم قسم لقيم عربية واتجاه من اليمين لليسار."><figcaption>قيم تستحق التجربة، لهذا الحقل تحديدا.</figcaption></figure><figure class="slab"><img src="assets/shots/ar/5-report-filing-3.11.0.png" width="1280" height="800" loading="lazy" decoding="async" alt="نافذة رفع إلى Jira مفتوحة فوق التقرير. تعرض المشروع APP ونوع المهمة Bug وملخصا مسودة وكيف تتحول الشدة إلى أولوية في Jira وقائمة بما سيرسل وما لن يرسل."><figcaption>التذكرة معبأة وجاهزة للإرسال.</figcaption></figure></div></div>
 </section>
-
-<section class="band band-dark" id="trust">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2 class="trust-line">Nothing leaves your computer until you send it to Jira or a tracker.</h2>
-<ul class="facts"><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>There is no QA-Wrap server.</li><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-drive"/></svg>Sessions and recordings stay in your browser profile.</li><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eyeoff"/></svg>No analytics, no crash reports, no remote code.</li></ul>
-<details class="fold"><summary>The full detail</summary>
-<p>There is no QA-Wrap server, and the only destinations are the Jira site, tracker or webhook you configure. Sessions, screenshots and recordings are written to IndexedDB inside your own browser profile. The extension makes no request of its own, carries no analytics and no crash reporting, and loads no remote code; the accessibility engine is bundled in the package.</p>
-<p>Data leaves only when you configure Jira, a tracker or a webhook in Settings and press a button that names where it is going. Password fields and cookie values are not written into a session or an export, and you can mask anything on the page by hand, with an opaque block that holds through every screenshot and every navigation for the rest of the session.</p>
-<p>Finished sessions are deleted after 30 days by default, media included. The whole policy, including the standards each control answers to, is on the <a href="privacy.html">privacy page</a>.</p>
-</details>
-<p class="actions"><a class="btn" href="privacy.html">Privacy policy</a><a class="btn" href="trust.html">How to check it yourself</a></p>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2 class="trust-line">لا شيء يغادر جهازك حتى ترسله إلى Jira أو أداة تتبع.</h2>
-<ul class="facts"><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>لا يوجد خادم لـ QA-Wrap.</li><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-drive"/></svg>الجلسات والتسجيلات تبقى في ملف متصفحك الشخصي.</li><li><svg class="fi" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-eyeoff"/></svg>بلا تحليلات ولا تقارير أعطال ولا شيفرة عن بعد.</li></ul>
-<details class="fold"><summary>التفاصيل كاملة</summary>
-<p>لا يوجد خادم لـ QA-Wrap، ولا وجهة سوى موقع Jira أو أداة تتبع أو ويب هوك تعدها أنت. تكتب الجلسات ولقطات الشاشة والتسجيلات في قاعدة بيانات IndexedDB داخل ملف متصفحك الشخصي. لا ترسل الأداة أي طلب من عندها، ولا تحمل أي تحليلات ولا تقارير أعطال، ولا تحمل أي شيفرة عن بعد؛ محرك إمكانية الوصول مدمج داخل الحزمة.</p>
-<p>لا تغادر البيانات إلا حين تعد Jira أو أداة تتبع أو ويب هوك في الإعدادات وتضغط زرا يسمي إلى أين تذهب. لا تكتب حقول كلمات المرور ولا قيم الكعكات (cookies) في جلسة أو ملف مصدر، ويمكنك إخفاء أي شيء في الصفحة يدويا، بكتلة معتمة تبقى ثابتة عبر كل لقطة شاشة وكل تنقل حتى نهاية الجلسة.</p>
-<p>تحذف الجلسات المنتهية بعد 30 يوما افتراضيا، بما فيها الوسائط. السياسة كاملة، بما في ذلك المعايير التي يستجيب لها كل ضابط، على <a href="privacy.html">صفحة الخصوصية</a>.</p>
-</details>
-<p class="actions"><a class="btn" href="privacy.html">سياسة الخصوصية</a><a class="btn" href="trust.html">كيف تتحقق بنفسك</a></p>
-</div>
-</section>
-
-<section class="band" id="compare">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>QA-Wrap compared with Jam, Marker.io, BugHerd and Bird Eats Bug</h2>
-<p class="section-lede">All five report a bug from the browser. They differ in what it costs to start, whether you can read the code, and where the recording lives.</p>
-<div class="table-scroll compare-table" role="region" tabindex="0" aria-label="From each tool’s own home and pricing pages, read on 24 October 2026. Plans change, so check their pages."><table><caption>From each tool’s own home and pricing pages, read on 24 October 2026. Plans change, so check their pages.</caption><thead><tr><th scope="col">Tool</th><th scope="col">Cost to start</th><th scope="col">Source code</th><th scope="col">Where the recording lives</th></tr></thead><tbody>
-<tr class="us"><th scope="row" dir="ltr">QA-Wrap</th><td data-label="Cost to start">Free, no account</td><td data-label="Source code">Open (MIT)</td><td data-label="Where the recording lives">Your browser, until you send it to Jira, a tracker or a webhook</td></tr>
-<tr><th scope="row" dir="ltr">Jam</th><td data-label="Cost to start">Free plan, paid plans</td><td data-label="Source code">Not open source</td><td data-label="Where the recording lives">Jam’s cloud</td></tr>
-<tr><th scope="row" dir="ltr">Marker.io</th><td data-label="Cost to start">Trial, then paid</td><td data-label="Source code">Not open source</td><td data-label="Where the recording lives">Marker.io’s cloud</td></tr>
-<tr><th scope="row" dir="ltr">BugHerd</th><td data-label="Cost to start">Trial, then paid</td><td data-label="Source code">Not open source</td><td data-label="Where the recording lives">BugHerd’s cloud</td></tr>
-<tr><th scope="row" dir="ltr">Bird Eats Bug</th><td data-label="Cost to start">Free plan (15 uploads a month), paid plans</td><td data-label="Source code">Not open source</td><td data-label="Where the recording lives">Bird Eats Bug’s cloud</td></tr>
-</tbody></table></div>
-<p class="pick">Pick a hosted tool when your team wants share links anyone can open. Pick QA-Wrap when the recording has to stay on the tester’s machine, or when you want to read and change the code.</p>
-<p class="actions"><a class="btn" href="alternatives.html">The full comparison</a></p>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>QA-Wrap مقارنة مع Jam وMarker.io وBugHerd وBird Eats Bug</h2>
-<p class="section-lede">الأدوات الخمس تبلّغ عن الخلل من المتصفح، وتختلف في كلفة البدء، وفي إمكانية قراءة الشيفرة، وفي مكان حفظ التسجيل.</p>
-<div class="table-scroll compare-table" role="region" tabindex="0" aria-label="من الصفحة الرئيسية وصفحة الأسعار لكل أداة، قُرئت في 24 أكتوبر 2026. الخطط تتغير، فراجع صفحاتهم."><table><caption>من الصفحة الرئيسية وصفحة الأسعار لكل أداة، قُرئت في 24 أكتوبر 2026. الخطط تتغير، فراجع صفحاتهم.</caption><thead><tr><th scope="col">الأداة</th><th scope="col">كلفة البدء</th><th scope="col">الشيفرة المصدرية</th><th scope="col">أين يُحفظ التسجيل</th></tr></thead><tbody>
-<tr class="us"><th scope="row" dir="ltr">QA-Wrap</th><td data-label="كلفة البدء">مجانية، بلا حساب</td><td data-label="الشيفرة المصدرية">مفتوحة (MIT)</td><td data-label="أين يُحفظ التسجيل">في متصفحك، حتى ترسله إلى Jira أو أداة تتبع أو ويب هوك</td></tr>
-<tr><th scope="row" dir="ltr">Jam</th><td data-label="كلفة البدء">خطة مجانية وخطط مدفوعة</td><td data-label="الشيفرة المصدرية">مغلقة المصدر</td><td data-label="أين يُحفظ التسجيل">سحابة Jam</td></tr>
-<tr><th scope="row" dir="ltr">Marker.io</th><td data-label="كلفة البدء">فترة تجربة ثم اشتراك مدفوع</td><td data-label="الشيفرة المصدرية">مغلقة المصدر</td><td data-label="أين يُحفظ التسجيل">سحابة Marker.io</td></tr>
-<tr><th scope="row" dir="ltr">BugHerd</th><td data-label="كلفة البدء">فترة تجربة ثم اشتراك مدفوع</td><td data-label="الشيفرة المصدرية">مغلقة المصدر</td><td data-label="أين يُحفظ التسجيل">سحابة BugHerd</td></tr>
-<tr><th scope="row" dir="ltr">Bird Eats Bug</th><td data-label="كلفة البدء">خطة مجانية (15 رفعًا في الشهر) وخطط مدفوعة</td><td data-label="الشيفرة المصدرية">مغلقة المصدر</td><td data-label="أين يُحفظ التسجيل">سحابة Bird Eats Bug</td></tr>
-</tbody></table></div>
-<p class="pick">اختر أداة مستضافة حين يريد فريقك روابط مشاركة يفتحها أي شخص. واختر QA-Wrap حين يجب أن يبقى التسجيل على جهاز المختبِر، أو حين تريد قراءة الشيفرة وتعديلها.</p>
-<p class="actions"><a class="btn" href="alternatives.html">المقارنة كاملة</a></p>
-</div>
-</section>
-
 <section class="band" id="tools">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>Nineteen tools, in four groups</h2>
-<ul class="groups"><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><strong>Capture</strong><span class="n">4</span><span class="t">Capture the evidence.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><strong>Check</strong><span class="n">5</span><span class="t">Let the machine check what it can.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg><strong>Design</strong><span class="n">8</span><span class="t">Design the values worth trying.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg><strong>Break</strong><span class="n">2</span><span class="t">Break things on purpose.</span></li></ul>
-<details class="fold"><summary>Show the table</summary>
-<div class="table-scroll">
-        <table>
-          <caption>Every tool the popup offers, grouped the way it groups them.</caption>
-          <thead><tr><th scope="col">Group</th><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" rowspan="4">Capture</th><td>Photograph the page</td><td>Photograph the page and keep it with the session.</td></tr>
-            <tr><td>Record the screen</td><td>Film this tab, or the whole screen, into a video kept with the session.</td></tr>
-            <tr><td>Check another size</td><td>Open this same page again in a real window at a phone, tablet or laptop size.</td></tr>
-            <tr><td>Mask real data</td><td>Cover anything on the page so it never reaches a picture, a video or the report.</td></tr>
-            <tr><th scope="row" rowspan="5">Check</th><td>Check accessibility</td><td>List what would stop somebody using this page with a screen reader or a keyboard.</td></tr>
-            <tr><td>Check page speed</td><td>Measure how fast this page really drew and answered, logged in and mid-flow.</td></tr>
-            <tr><td>Check the links</td><td>Ask every link on the page whether it still answers.</td></tr>
-            <tr><td>Measure code coverage</td><td>Measure which of this page's own JavaScript actually ran while you used it.</td></tr>
-            <tr><td>Check the fine print</td><td>Check the legal surface of the page: policies, consent, trackers, who is behind it.</td></tr>
-            <tr><th scope="row" rowspan="8">Design</th><td>Design the values</td><td>Point at a field and get the handful of values worth testing, and why each one.</td></tr>
-            <tr><td>Try nasty values</td><td>Point at any field and get the awkward values built for that exact field.</td></tr>
-            <tr><td>Fill the form</td><td>Fill every field at once with a value a tester would have chosen, and name what it could not.</td></tr>
-            <tr><td>Harvest the page</td><td>Read every control on the page into a page object a test suite can use.</td></tr>
-            <tr><td>Copy a locator</td><td>Point at anything and get the one line of code a test needs to find it again.</td></tr>
-            <tr><td>Draw the flow</td><td>Turn what you just did into a workflow diagram on one page.</td></tr>
-            <tr><td>Reverse-engineer the spec</td><td>Read this page back as a draft specification, in Arabic and English.</td></tr>
-            <tr><td>Send a request</td><td>Call the site's own API as the user who is logged in, without copying a token into another app.</td></tr>
-            <tr><th scope="row" rowspan="2">Break</th><td>Break a request</td><td>Make the site fail on purpose, then stop it failing without reloading anything.</td></tr>
-            <tr><td>Stress the layout</td><td>Flip the page right-to-left and lengthen every label, the way a translation would.</td></tr>
-          </tbody>
-        </table>
-      </div></details>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>تسع عشرة أداة، في أربع مجموعات</h2>
-<ul class="groups"><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg><strong>التقاط</strong><span class="n">4</span><span class="t">التقط الدليل.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><strong>الفحص</strong><span class="n">5</span><span class="t">دع الآلة تفحص ما تستطيعه.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg><strong>التصميم</strong><span class="n">8</span><span class="t">صمم القيم الجديرة بالتجربة.</span></li><li><svg class="fi" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bug"/></svg><strong>الإخلال</strong><span class="n">2</span><span class="t">أخل بالأمور عمدا.</span></li></ul>
-<details class="fold"><summary>اعرض الجدول</summary>
-<div class="table-scroll">
-        <table>
-          <caption>كل أداة تعرضها القائمة المنبثقة، مجمعة كما تجمعها هي.</caption>
-          <thead><tr><th scope="col">المجموعة</th><th scope="col">الأداة</th><th scope="col">ما تفعله</th></tr></thead>
-          <tbody>
-            <tr><th scope="row" rowspan="4">التقاط</th><td>التقط صورة للصفحة</td><td>التقط صورة للصفحة واحتفظ بها مع الجلسة.</td></tr>
-            <tr><td>سجل الشاشة</td><td>صور هذا التبويب، أو الشاشة كاملة، في مقطع فيديو يحفظ مع الجلسة.</td></tr>
-            <tr><td>جرب مقاسا آخر</td><td>افتح الصفحة نفسها من جديد في نافذة حقيقية بمقاس هاتف أو جهاز لوحي أو حاسوب محمول.</td></tr>
-            <tr><td>أخف البيانات الحقيقية</td><td>غط أي عنصر في الصفحة حتى لا يصل إلى صورة أو فيديو أو التقرير.</td></tr>
-            <tr><th scope="row" rowspan="5">الفحص</th><td>افحص إمكانية الوصول</td><td>اعرض ما قد يمنع شخصا من استخدام هذه الصفحة بقارئ الشاشة أو لوحة المفاتيح.</td></tr>
-            <tr><td>افحص سرعة الصفحة</td><td>قس سرعة رسم هذه الصفحة واستجابتها فعليا، عند الدخول وفي منتصف العملية.</td></tr>
-            <tr><td>افحص الروابط</td><td>اسأل كل رابط في الصفحة إن كان لا يزال يستجيب.</td></tr>
-            <tr><td>قس تغطية الشيفرة</td><td>قس أي جزء من شيفرة هذه الصفحة نفذ فعليا أثناء استخدامك لها.</td></tr>
-            <tr><td>افحص الشروط الدقيقة</td><td>افحص الجانب القانوني للصفحة: السياسات، والموافقة، وأدوات التتبع، ومن يقف خلفها.</td></tr>
-            <tr><th scope="row" rowspan="8">التصميم</th><td>صمم القيم</td><td>أشر إلى حقل واحصل على مجموعة القيم الجديرة بالاختبار، ولماذا اختيرت كل قيمة.</td></tr>
-            <tr><td>جرب قيما خبيثة</td><td>أشر إلى أي حقل واحصل على القيم الصعبة المصممة لذلك الحقل بالتحديد.</td></tr>
-            <tr><td>املأ النموذج</td><td>املأ كل حقل دفعة واحدة بقيمة كان سيختارها مختبر، مع تسمية ما تعذر ملؤه.</td></tr>
-            <tr><td>احصد الصفحة</td><td>اقرأ كل عنصر تحكم في الصفحة في كائن صفحة تستخدمه مجموعة اختبارات.</td></tr>
-            <tr><td>انسخ محدد عنصر</td><td>أشر إلى أي عنصر واحصل على سطر الشيفرة الذي يحتاجه الاختبار ليجده مرة أخرى.</td></tr>
-            <tr><td>ارسم مخطط سير العمل</td><td>حول ما فعلته للتو إلى مخطط سير عمل في صفحة واحدة.</td></tr>
-            <tr><td>استخرج المواصفة</td><td>اقرأ هذه الصفحة من جديد بوصفها مسودة مواصفة، بالعربية والإنجليزية.</td></tr>
-            <tr><td>أرسل طلبا</td><td>ناد واجهة برمجة تطبيقات الموقع نفسه بصفتك المستخدم المسجل دخوله، من دون نسخ رمز دخول إلى تطبيق آخر.</td></tr>
-            <tr><th scope="row" rowspan="2">الإخلال</th><td>عطل طلبا</td><td>اجعل الموقع يفشل عمدا، ثم أوقف الفشل من دون إعادة تحميل أي شيء.</td></tr>
-            <tr><td>اختبر التخطيط تحت الضغط</td><td>اقلب اتجاه الصفحة إلى اليمين، وأطل كل تسمية كما تفعل الترجمة.</td></tr>
-          </tbody>
-        </table>
-      </div></details>
-</div>
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Nineteen tools. Turn one over.</h2><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Capture</small><b>Take a screenshot</b></span><span class="bk slab">Kept with the session, marked up if you like.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Capture</small><b>Record the screen</b></span><span class="bk slab">This tab or the whole screen, as a video.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Capture</small><b>Check another size</b></span><span class="bk slab">The same page in a real phone, tablet or laptop window.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Capture</small><b>Mask real data</b></span><span class="bk slab">Cover anything before it reaches a picture or the report.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Check</small><b>Check accessibility</b></span><span class="bk slab">What would stop somebody using a keyboard or a screen reader.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Check</small><b>Check page speed</b></span><span class="bk slab">How fast this page really drew and answered.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Check</small><b>Check the links</b></span><span class="bk slab">Asks every link whether it still answers.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Check</small><b>Measure code coverage</b></span><span class="bk slab">Which of the page’s own code ran while you used it.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Check</small><b>Check the fine print</b></span><span class="bk slab">Policies, consent, trackers, and who is behind the page.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Design the values</b></span><span class="bk slab">Point at a field, get the values worth testing and why.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Try nasty values</b></span><span class="bk slab">Awkward values built for that exact field.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Fill the form</b></span><span class="bk slab">Every field at once, with values a tester would pick.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Map the page</b></span><span class="bk slab">Every control, as a page object for your test suite.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Copy a locator</b></span><span class="bk slab">The one line of code a test needs to find it again.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Draw the flow</b></span><span class="bk slab">What you just did, as a one-page diagram.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Reverse-engineer the spec</b></span><span class="bk slab">The page read back as a draft specification.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Design</small><b>Send a request</b></span><span class="bk slab">Call the site’s own API as the signed-in user.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Break</small><b>Break a request</b></span><span class="bk slab">Make the site fail on purpose, then let it work again.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">Break</small><b>Stress the layout</b></span><span class="bk slab">Flip it right to left and stretch every label.</span></button></li><li><a class="tile end" href="#store">All nineteen, free</a></li></ul></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>تسع عشرة أداة. اقلب واحدة.</h2><ul class="tiles"><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التقاط</small><b>التقط صورة</b></span><span class="bk slab">تُحفظ مع الجلسة، ويمكنك التأشير عليها.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التقاط</small><b>سجل الشاشة</b></span><span class="bk slab">هذا التبويب أو الشاشة كلها، مقطع فيديو.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التقاط</small><b>جرب مقاسا آخر</b></span><span class="bk slab">الصفحة نفسها في نافذة بمقاس هاتف أو لوحي أو حاسوب.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التقاط</small><b>أخف البيانات الحقيقية</b></span><span class="bk slab">غط أي شيء قبل أن يصل إلى صورة أو إلى التقرير.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الفحص</small><b>افحص إمكانية الوصول</b></span><span class="bk slab">ما قد يمنع من يستخدم لوحة المفاتيح أو قارئ الشاشة.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الفحص</small><b>افحص سرعة الصفحة</b></span><span class="bk slab">السرعة الفعلية لرسم الصفحة واستجابتها.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الفحص</small><b>افحص الروابط</b></span><span class="bk slab">يسأل كل رابط إن كان لا يزال يستجيب.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الفحص</small><b>قس تغطية الشيفرة</b></span><span class="bk slab">أي جزء من شيفرة الصفحة عمل أثناء استخدامك.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الفحص</small><b>افحص الشروط الدقيقة</b></span><span class="bk slab">السياسات والموافقة وأدوات التتبع ومن يقف خلف الصفحة.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>صمم القيم</b></span><span class="bk slab">أشر إلى حقل وخذ القيم الجديرة بالاختبار ولماذا.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>جرب قيما خبيثة</b></span><span class="bk slab">قيم صعبة مصممة لذلك الحقل تحديدا.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>املأ النموذج</b></span><span class="bk slab">كل الحقول دفعة واحدة، بقيم يختارها مختبر.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>ارسم خريطة الصفحة</b></span><span class="bk slab">كل عنصر تحكم، في كائن صفحة لاختباراتك.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>انسخ محدد عنصر</b></span><span class="bk slab">سطر الشيفرة الذي يحتاجه الاختبار ليجده مجددا.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>ارسم مخطط سير العمل</b></span><span class="bk slab">ما فعلته للتو، في مخطط من صفحة واحدة.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>استخرج المواصفة</b></span><span class="bk slab">الصفحة مقروءة من جديد كمسودة مواصفة.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">التصميم</small><b>أرسل طلبا</b></span><span class="bk slab">ناد واجهة الموقع نفسه بصفتك المستخدم المسجل.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الإخلال</small><b>عطل طلبا</b></span><span class="bk slab">اجعل الموقع يفشل عمدا، ثم دعه يعمل من جديد.</span></button></li><li><button type="button" class="tile" aria-pressed="false"><span class="fr slab"><small class="grp">الإخلال</small><b>اختبر التخطيط تحت الضغط</b></span><span class="bk slab">اقلب الاتجاه وأطل كل تسمية.</span></button></li><li><a class="tile end" href="#store">كلها مجانا</a></li></ul></div>
 </section>
-
-<section class="band band-sunken" id="store">
-<div class="wrap" data-lang-block="en" lang="en" dir="ltr">
-<h2>Download and install</h2>
-    <p class="lead">A free, open-source bug report extension for QA testers. No account and no server.</p>
-    <p class="note">Free, MIT licence. English and Arabic. Chrome installs from the release zip, Edge from Microsoft Edge Add-ons, Firefox from Firefox Add-ons. Opera is in review.</p>
-<h3 class="get-h">Get QA-Wrap</h3>
-<ul class="get-list">
-<li><a href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Firefox</span><span class="get-status ok">Live</span></a></li>
-<li><a href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Chrome (from the release zip)</span><span class="get-status ok">Live</span></a></li>
-<li><a href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Edge</span><span class="get-status ok">Live</span></a></li>
-<li class="get-wait"><span class="get-row"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Opera</span><span class="get-status wait">In review</span></span></li>
-<li><a href="https://www.npmjs.com/package/qa-wrap-bridge"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">npm: MCP bridge</span><span class="get-status ok">Live</span></a></li>
-<li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Official MCP Registry</span><span class="get-status ok">Live</span></a></li>
-</ul>
-<p class="get-note">Chrome Web Store: not listed, so Chrome users install from the release zip. The release zip is 3.11.0. Firefox Add-ons carries 3.9.3 and Edge Add-ons 3.9.2; 3.11.0 follows there.</p>
-<ol class="install-list">
-<li><span>Open the <a href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest">latest release</a> and download the zip for your browser. Unzip it to a folder you will keep.</span></li>
-<li><span>Open the browser's extensions page, turn on Developer mode, press <strong>Load unpacked</strong> and choose the folder. You do this once.</span></li>
-<li><span>Updates are automatic after that: QA-Wrap checks the release list once a day and offers the new version with one press.</span></li>
-</ol>
-<p class="actions"><a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download</a></p>
-<div class="install-more">
-<details class="fold"><summary>Two packages, one codebase</summary>
-<p>The content scripts, the interface, the exporters and the ISTQB model are identical in both. Only the manifest differs, and only where an engine forces it.</p>
-
-<div class="table-scroll">
-        <table>
-          <caption>What each package can do, and where it is honest about not being able to.</caption>
-          <thead>
-            <tr><th scope="col">Browser</th><th scope="col">Engine</th><th scope="col">What you get</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Chrome</th><td>Chromium</td><td>The reference build. Every suite runs against this one.</td></tr>
-            <tr><th scope="row">Edge</th><td>Chromium</td><td>Identical to the Chrome build. Listed separately because the store is.</td></tr>
-          </tbody>
-        </table>
-      </div></details>
-<div><h3>Source and help</h3>
-<p>The source, the build commands and the tests are in the <a href="https://github.com/NJ-Burrito/QA-Wrap">repository</a>. Something went wrong? <a href="support.html">The support page</a> says what to send. Try it first on the <a href="try/">practice page</a>.</p></div>
-<div><h3>From the same maker</h3>
-<p>Write the test plan and test cases with <a href="https://nj-burrito.github.io/Business-Wrap/">free SRS and test plan templates in Arabic and English</a>. Drive your testing from Claude Code with <a href="https://nj-burrito.github.io/NJ-Kit/">a working method in 64 skills where every skill ends in a checking script</a>.</p></div>
-<div><h3>Privacy, terms and licence</h3>
-<p>Read the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms</a>. QA-Wrap is released under the MIT licence; third-party components keep their own licences.</p></div>
-</div>
-</div>
-<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl">
-<h2>التنزيل والتثبيت</h2>
-    <p class="lead">إضافة متصفح مجانية ومفتوحة المصدر لكتابة تقارير الأخطاء، لمختبري الجودة. بلا حساب وبلا خادم.</p>
-    <p class="note">مجانية برخصة MIT، بالعربية والإنجليزية. تُثبَّت في Chrome من ملف الإصدار المضغوط، وفي Edge من متجر إضافات Microsoft Edge، وفي Firefox من إضافات Firefox. وOpera قيد المراجعة.</p>
-<h3 class="get-h">احصل على QA-Wrap</h3>
-<ul class="get-list">
-<li><a href="https://addons.mozilla.org/firefox/addon/qa-wrap/"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Firefox</span><span class="get-status ok">متاح</span></a></li>
-<li><a href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Chrome (من ملف الإصدار)</span><span class="get-status ok">متاح</span></a></li>
-<li><a href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Edge</span><span class="get-status ok">متاح</span></a></li>
-<li class="get-wait"><span class="get-row"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">Opera</span><span class="get-status wait">قيد المراجعة</span></span></li>
-<li><a href="https://www.npmjs.com/package/qa-wrap-bridge"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">npm: جسر MCP</span><span class="get-status ok">متاح</span></a></li>
-<li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=qa-wrap-bridge"><svg class="fi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="get-name">سجل MCP الرسمي</span><span class="get-status ok">متاح</span></a></li>
-</ul>
-<p class="get-note">متجر Chrome: غير مدرج، فيثبّت مستخدمو Chrome من ملف الإصدار. ملف الإصدار هو 3.11.0. يحمل متجر Firefox الإصدار 3.9.3 ومتجر Edge الإصدار 3.9.2، ويصلهما 3.11.0 لاحقًا.</p>
-<ol class="install-list">
-<li><span>افتح <a href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest">آخر إصدار</a> ونزّل ملف zip الخاص بمتصفحك، ثم فك ضغطه في مجلد تحتفظ به.</span></li>
-<li><span>افتح صفحة الإضافات في المتصفح، فعّل وضع المطوّر، واضغط <strong>تحميل إضافة غير معبأة</strong> واختر المجلد. تفعل ذلك مرة واحدة.</span></li>
-<li><span>بعد ذلك تأتي التحديثات تلقائيا: يفحص QA-Wrap قائمة الإصدارات مرة في اليوم ويعرض الإصدار الجديد بضغطة واحدة.</span></li>
-</ol>
-<p class="actions"><a class="cta" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>نزّل الآن</a></p>
-<div class="install-more">
-<details class="fold"><summary>حزمتان، قاعدة شيفرة واحدة</summary>
-<p>النصوص البرمجية المدرجة في الصفحة، والواجهة، ووحدات التصدير، ونموذج ISTQB متطابقة في الحزمتين. يختلف فقط ملف الإعلان (manifest)، وفقط حيث يفرض المحرك ذلك.</p>
-
-<div class="table-scroll">
-        <table>
-          <caption>ما تستطيع كل حزمة فعله، وأين تصرح بصدق بما لا تستطيعه.</caption>
-          <thead>
-            <tr><th scope="col">المتصفح</th><th scope="col">المحرك</th><th scope="col">ما تحصل عليه</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Chrome</th><td>Chromium</td><td>النسخة المرجعية. كل مجموعة اختبارات تعمل على هذه النسخة.</td></tr>
-            <tr><th scope="row">Edge</th><td>Chromium</td><td>مطابقة لنسخة Chrome. مدرجة على حدة لأن المتجر يفعل ذلك.</td></tr>
-          </tbody>
-        </table>
-      </div></details>
-<div><h3>المصدر والمساعدة</h3>
-<p>الشيفرة وأوامر البناء والاختبارات في <a href="https://github.com/NJ-Burrito/QA-Wrap">المستودع</a>. حدث خطأ؟ <a href="support.html">صفحة الدعم</a> تقول ما ترسله. جرّبها أولًا في <a href="try/">صفحة التدريب</a>.</p></div>
-<div><h3>من المطوّر نفسه</h3>
-<p>اكتب خطة الاختبار وحالاته باستخدام <a href="https://nj-burrito.github.io/Business-Wrap/ar/">قوالب SRS وخطط اختبار مجانية بالعربية والإنجليزية</a>. وأدر اختباراتك من <bdi dir="ltr">Claude Code</bdi> باستخدام <a href="https://nj-burrito.github.io/NJ-Kit/">منهج عمل من 64 مهارة تنتهي كل مهارة فيها بسكربت يفحص العمل</a>.</p></div>
-<div><h3>الخصوصية والشروط والرخصة</h3>
-<p>اقرأ <a href="privacy.html">سياسة الخصوصية</a> و<a href="terms.html">الشروط</a>. QA-Wrap منشورة برخصة MIT، وتحتفظ المكونات الخارجية برخصها.</p></div>
-</div>
-</div>
+<section class="band" id="send">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Then hand it over.</h2><p class="lead">File it, copy it, or save it: Markdown, HTML, Excel, a Playwright test and more, with your notes in Word. Coding agents can read it too, through a <a href="https://www.npmjs.com/package/qa-wrap-bridge">read-only MCP bridge</a>.</p><ul class="goes"><li class="slab" dir="ltr">Jira</li><li class="slab" dir="ltr">GitHub</li><li class="slab" dir="ltr">GitLab</li><li class="slab" dir="ltr">Azure DevOps</li><li class="slab" dir="ltr">Linear</li><li class="slab" dir="ltr">YouTrack</li><li class="slab" dir="ltr">Trello</li><li class="slab" dir="ltr">Asana</li><li class="slab" dir="ltr">ClickUp</li><li class="slab" dir="ltr">Shortcut</li></ul></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>ثم سلمه.</h2><p class="lead">أرسله أو انسخه أو احفظه: Markdown وHTML وExcel واختبار Playwright وغيرها، وملاحظاتك في Word. ويستطيع وكيل البرمجة قراءته أيضا عبر <a href="https://www.npmjs.com/package/qa-wrap-bridge">جسر MCP للقراءة فقط</a>.</p><ul class="goes"><li class="slab" dir="ltr">Jira</li><li class="slab" dir="ltr">GitHub</li><li class="slab" dir="ltr">GitLab</li><li class="slab" dir="ltr">Azure DevOps</li><li class="slab" dir="ltr">Linear</li><li class="slab" dir="ltr">YouTrack</li><li class="slab" dir="ltr">Trello</li><li class="slab" dir="ltr">Asana</li><li class="slab" dir="ltr">ClickUp</li><li class="slab" dir="ltr">Shortcut</li></ul></div>
 </section>
-
+<section class="band basalt" id="trust">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>It stays with you.</h2><ul class="zeros"><li><b>0</b>QA Wrap servers</li><li><b>0</b>accounts</li><li><b>0</b>usage reports sent</li></ul><p class="lead">Nothing leaves your computer until you send it to Jira, a tracker or a webhook. Once a day it can ask GitHub whether there is a new version. <a href="trust.html">Check it yourself</a>.</p></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>يبقى عندك.</h2><ul class="zeros"><li><b>0</b>خوادم لـ QA Wrap</li><li><b>0</b>حسابات</li><li><b>0</b>تقارير استخدام مرسلة</li></ul><p class="lead">لا شيء يغادر جهازك حتى ترسله إلى Jira أو أداة تتبع أو ويب هوك. ويمكنه مرة في اليوم أن يسأل GitHub عن إصدار جديد. <a href="trust.html">تحقق بنفسك</a>.</p></div>
+</section>
+<section class="band" id="watch">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Learn it in a minute.</h2><ul class="reel" id="tutorials-en"><li class="slab"><a href="media/tutorials/record-a-session-en.mp4"><img src="media/tutorials/record-a-session-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Record a session<small>52 s</small></h3><p>Wake QA Wrap on the site you are testing, name the run, press Start, then read what it caught.</p></li><li class="slab"><a href="media/tutorials/trace-a-failure-en.mp4"><img src="media/tutorials/trace-a-failure-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Trace a failure to the click<small>52 s</small></h3><p>A request fails. QA Wrap shows the click that came right before it, with its time.</p></li><li class="slab"><a href="media/tutorials/notes-and-bugs-en.mp4"><img src="media/tutorials/notes-and-bugs-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Notes and bugs<small>52 s</small></h3><p>Write a note while you test, mark it as a bug, attach a screenshot, and find it again on the timeline.</p></li><li class="slab"><a href="media/tutorials/export-and-seal-en.mp4"><img src="media/tutorials/export-and-seal-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Export and seal<small>54 s</small></h3><p>Export the whole timeline as a Markdown file with your profile in it, sealed so any hand edit is detected, then check it with Verify file.</p></li><li class="slab"><a href="media/tutorials/profile-and-fine-print-en.mp4"><img src="media/tutorials/profile-and-fine-print-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Profile and fine print<small>46 s</small></h3><p>Set your name and an optional picture. Every export ends with one small line, so the work can be traced to you.</p></li><li class="slab"><a href="media/tutorials/kpi-dashboard-en.mp4"><img src="media/tutorials/kpi-dashboard-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>The KPI dashboard<small>54 s</small></h3><p>Time spent testing, page coverage and bugs filed, counted from your own sessions, then exported as a PDF.</p></li></ul><p class="reel-h">Seven films about what it does</p><ul class="reel"><li class="slab"><a href="media/qa-wrap-commercial-40s.mp4"><img src="media/qa-wrap-commercial-40s-1280.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>QA Wrap in 40 seconds<small>40 s</small></h3><p>One bug, from the click to the ticket.</p></li><li class="slab"><a href="media/qa-wrap-every-moment-en.mp4"><img src="media/qa-wrap-every-moment-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Every Moment, Kept<small>42 s</small></h3><p>One recording keeps every click, request and page change, and points the one real failure at the step behind it.</p></li><li class="slab"><a href="media/qa-wrap-one-report-en.mp4"><img src="media/qa-wrap-one-report-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>One Report, Every Desk<small>42 s</small></h3><p>The session writes the bug report, in the shape your team reads, and sends it where they work.</p></li><li class="slab"><a href="media/qa-wrap-show-it-en.mp4"><img src="media/qa-wrap-show-it-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Show It, Don't Describe It<small>40 s</small></h3><p>Every bug arrives with its picture, its clip and the marks that point at it.</p></li><li class="slab"><a href="media/qa-wrap-the-toolbox-en.mp4"><img src="media/qa-wrap-the-toolbox-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>The Whole Toolbox<small>43 s</small></h3><p>The checks a page needs, in one popup, while you test it.</p></li><li class="slab"><a href="media/qa-wrap-yours-sealed-en.mp4"><img src="media/qa-wrap-yours-sealed-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Yours, and Sealed<small>47 s</small></h3><p>Your evidence stays on your machine, carries your name, and shows when anyone has changed it.</p></li><li class="slab"><a href="media/qa-wrap-your-way-en.mp4"><img src="media/qa-wrap-your-way-en.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>Your Language, Your Numbers, Your Agent<small>40 s</small></h3><p>QA Wrap fits the way you work: in Arabic or English, with your own numbers, beside your coding agent, learned by playing.</p></li></ul></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>تعلمها في دقيقة.</h2><ul class="reel" id="tutorials-ar"><li class="slab"><a href="media/tutorials/record-a-session-ar.mp4"><img src="media/tutorials/record-a-session-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>سجل جلسة<small>52 ثانية</small></h3><p>أيقظ QA-Wrap على الموقع الذي تختبره، وسم الجلسة، واضغط ابدأ، ثم اقرأ ما التقطته.</p></li><li class="slab"><a href="media/tutorials/trace-a-failure-ar.mp4"><img src="media/tutorials/trace-a-failure-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>تتبع الخطأ إلى النقرة<small>52 ثانية</small></h3><p>يفشل طلب، فتعرض QA-Wrap النقرة التي سبقته مباشرة مع وقتها.</p></li><li class="slab"><a href="media/tutorials/notes-and-bugs-ar.mp4"><img src="media/tutorials/notes-and-bugs-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>الملاحظات والأخطاء<small>52 ثانية</small></h3><p>دون ملاحظة أثناء الاختبار، وسجلها كخلل، وأرفق لقطة شاشة، ثم اعثر عليها على الخط الزمني.</p></li><li class="slab"><a href="media/tutorials/export-and-seal-ar.mp4"><img src="media/tutorials/export-and-seal-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>التصدير والختم<small>54 ثانية</small></h3><p>صدر الخط الزمني كاملا في ملف نصي منسق (Markdown) ومعه ملفك الشخصي، مختوما ليكشف أي تعديل يدوي، ثم تحقق منه بزر «تحقق من ملف مختوم».</p></li><li class="slab"><a href="media/tutorials/profile-and-fine-print-ar.mp4"><img src="media/tutorials/profile-and-fine-print-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>ملفك الشخصي والسطر التعريفي<small>46 ثانية</small></h3><p>اكتب اسمك وأضف صورة إن شئت. ينتهي كل ملف تصدره بسطر صغير واحد ليُنسب العمل إليك.</p></li><li class="slab"><a href="media/tutorials/kpi-dashboard-ar.mp4"><img src="media/tutorials/kpi-dashboard-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>لوحة مؤشرات أدائك<small>54 ثانية</small></h3><p>الوقت الذي قضيته في الاختبار وتغطية الصفحات والأخطاء المسجلة، محسوبة من جلساتك أنت، ثم تصدّر بصيغة PDF.</p></li></ul><p class="reel-h">سبعة أفلام عما تفعله</p><ul class="reel"><li class="slab"><a href="media/qa-wrap-commercial-40s-ar.mp4"><img src="media/qa-wrap-commercial-40s-ar-1280.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>QA Wrap في 40 ثانية<small>40 ث</small></h3><p>خلل واحد، من النقرة إلى التذكرة.</p></li><li class="slab"><a href="media/qa-wrap-every-moment-ar.mp4"><img src="media/qa-wrap-every-moment-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>كل لحظة محفوظة<small>42 ثانية</small></h3><p>تسجيل واحد يحفظ كل نقرة وطلب وتغيير صفحة، ويشير بالخلل الحقيقي إلى الخطوة التي سببته.</p></li><li class="slab"><a href="media/qa-wrap-one-report-ar.mp4"><img src="media/qa-wrap-one-report-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>تقرير واحد لكل مكتب<small>42 ثانية</small></h3><p>الجلسة تكتب تقرير الخلل بالشكل الذي يقرؤه فريقك، وترسله إلى حيث يعمل.</p></li><li class="slab"><a href="media/qa-wrap-show-it-ar.mp4"><img src="media/qa-wrap-show-it-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>أره ولا تصفه<small>40 ثانية</small></h3><p>كل خلل يصل ومعه صورته ومقطعه والعلامات التي تشير إليه.</p></li><li class="slab"><a href="media/qa-wrap-the-toolbox-ar.mp4"><img src="media/qa-wrap-the-toolbox-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>عدة الاختبار كاملة<small>43 ثانية</small></h3><p>الفحوص التي تحتاجها الصفحة في نافذة واحدة، وأنت تختبرها.</p></li><li class="slab"><a href="media/qa-wrap-yours-sealed-ar.mp4"><img src="media/qa-wrap-yours-sealed-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>عملك، مختوم<small>47 ثانية</small></h3><p>أدلتك تبقى على جهازك، وتحمل اسمك، وتكشف أي تعديل يطرأ عليها.</p></li><li class="slab"><a href="media/qa-wrap-your-way-ar.mp4"><img src="media/qa-wrap-your-way-ar.jpg" width="1280" height="720" loading="lazy" decoding="async" alt=""></a><h3>بلغتك، وبأرقامك، ومع وكيلك<small>40 ثانية</small></h3><p>يناسب QA Wrap طريقة عملك: بالعربية أو الإنجليزية، وبأرقامك أنت، بجانب وكيلك البرمجي، ويُتعلَّم باللعب.</p></li></ul></div>
+</section>
+<section class="band" id="store">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Free. Open source. Yours.</h2><div class="get"><div class="slab"><h3 dir="ltr">Chrome</h3><p>Download the zip from the latest release and load it once. It then checks for new versions itself.</p><a class="key" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest">Download</a></div><div class="slab"><h3 dir="ltr">Edge</h3><p>One press from Microsoft Edge Add-ons.</p><a class="key" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha">Add to Edge</a></div><div class="slab"><h3 dir="ltr">Firefox</h3><p>One press from Firefox Add-ons. No screen recording there.</p><a class="key" href="https://addons.mozilla.org/firefox/addon/qa-wrap/">Add to Firefox</a></div></div>
+<details class="fold steps-f"><summary>Chrome, step by step</summary><ol class="steps"><li>Unzip the file into a folder you will keep.</li><li>Open <code>chrome://extensions</code> and turn on Developer mode.</li><li>Press Load unpacked and choose the folder.</li></ol></details>
+<p class="note">The latest release is 3.11.0. The Edge and Firefox stores can be a version behind. QA Wrap is not on the Chrome Web Store, and the Opera listing is in review.</p></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>مجانية. مفتوحة المصدر. لك.</h2><div class="get"><div class="slab"><h3 dir="ltr">Chrome</h3><p>نزل الملف المضغوط من آخر إصدار وحمله مرة واحدة، ثم يفحص بنفسه الإصدارات الجديدة.</p><a class="key" href="https://github.com/NJ-Burrito/QA-Wrap/releases/latest">نزل</a></div><div class="slab"><h3 dir="ltr">Edge</h3><p>بضغطة واحدة من متجر إضافات Microsoft Edge.</p><a class="key" href="https://microsoftedge.microsoft.com/addons/detail/nidbfaeniiaagkecgkiapcebojbjfbha">أضف إلى Edge</a></div><div class="slab"><h3 dir="ltr">Firefox</h3><p>بضغطة واحدة من إضافات Firefox. تسجيل الشاشة غير متاح فيه.</p><a class="key" href="https://addons.mozilla.org/firefox/addon/qa-wrap/">أضف إلى Firefox</a></div></div>
+<details class="fold steps-f"><summary>Chrome خطوة بخطوة</summary><ol class="steps"><li>فك ضغط الملف في مجلد تحتفظ به.</li><li>افتح <code dir="ltr">chrome://extensions</code> وفعل وضع المطور.</li><li>اضغط «تحميل إضافة غير معبأة» واختر المجلد.</li></ol></details>
+<p class="note">آخر إصدار هو 3.11.0، وقد يتأخر عنه متجرا Edge وFirefox. لا يوجد QA Wrap في متجر Chrome الإلكتروني، وإدراج Opera قيد المراجعة.</p></div>
+</section>
+<section class="band" id="faq">
+<div class="wrap" data-lang-block="en" lang="en" dir="ltr"><h2>Asked often.</h2><div class="faq"><details class=fold><summary>Is it really free?</summary><p>Yes. No paid plan and no account. The licence is MIT and the source is on GitHub.</p></details><details class=fold><summary>Can it file the bug in Jira?</summary><p>Yes. It drafts the ticket, shows what will be sent and what will not, and you press Send. Nine other trackers work too.</p></details><details class=fold><summary>Does it record all the time?</summary><p>No. It sleeps until you wake it on a site, and records when you press start.</p></details><details class=fold><summary>Does it speak Arabic?</summary><p>Yes. The whole tool and its reports work in Arabic and English.</p></details><details class=fold><summary>How is it different from Jam, Marker.io or BugHerd?</summary><p>Those share reports through their own cloud. QA Wrap has no server. <a href="alternatives.html">Compare them</a>.</p></details></div></div>
+<div class="wrap" data-lang-block="ar" lang="ar" dir="rtl"><h2>أسئلة متكررة.</h2><div class="faq"><details class=fold><summary>هل هي مجانية فعلا؟</summary><p>نعم. لا خطة مدفوعة ولا حساب. الرخصة MIT والمصدر على GitHub.</p></details><details class=fold><summary>هل ترسل الخلل إلى Jira؟</summary><p>نعم. تكتب مسودة التذكرة وتعرض ما سيُرسل وما لن يُرسل، ثم تضغط إرسال. وتعمل معها تسع أدوات تتبع أخرى.</p></details><details class=fold><summary>هل تسجل طوال الوقت؟</summary><p>لا. تبقى نائمة حتى توقظها على موقع، وتسجل حين تضغط البدء.</p></details><details class=fold><summary>هل تعمل بالعربية؟</summary><p>نعم. الأداة كلها وتقاريرها بالعربية والإنجليزية.</p></details><details class=fold><summary>ما الفرق بينها وبين Jam وMarker.io وBugHerd؟</summary><p>تلك تشارك التقارير عبر سحابتها. أما QA Wrap فبلا خادم. <a href="alternatives.html">قارن بينها</a>.</p></details></div></div>
+</section>
 </main>
-
-<section class="band band-sunken" id="faq"><div class="wrap">
-  <div data-lang-block="en" lang="en" dir="ltr">
-    <h2 id="faq-en">Questions</h2>
-    <details class="fold"><summary>What is QA-Wrap?</summary><p>QA-Wrap is a free, open-source bug report extension for QA testers. It records a manual test session in your browser, links every failure to the click that caused it, and writes the bug report.</p></details>
-    <details class="fold"><summary>Is QA-Wrap free?</summary><p>Yes. There is no paid plan and no account. QA-Wrap is released under the MIT licence and the source is public on GitHub.</p></details>
-    <details class="fold"><summary>Is QA-Wrap a free alternative to Jam, Marker.io or BugHerd?</summary><p>Yes, when the recording has to stay on your own machine. Those tools are hosted services that share reports through their cloud. QA-Wrap has no server: the session stays in your browser until you send it to Jira, a tracker or a webhook.</p></details>
-    <details class="fold"><summary>Does my data leave my computer?</summary><p>Nothing leaves your computer until you send it to Jira, a tracker or a webhook. The one automatic request is a plain check of the release list for updates.</p></details>
-    <details class="fold"><summary>Can it file the bug to Jira?</summary><p>Yes. File to Jira opens one dialog that drafts the summary, maps severity to a Jira priority and lists what is sent and what is not. Other trackers and webhooks are set up in Settings.</p></details>
-    <details class="fold"><summary>Which browsers does it work in?</summary><p>Chrome and Edge are the tested browsers (Chrome 116 or newer). Chrome installs from the release zip and Edge from Microsoft Edge Add-ons. Firefox installs from Firefox Add-ons (no screen recording there). The Opera store listing is in review.</p></details>
-    <details class="fold"><summary>Can a coding agent read the reports?</summary><p>Yes. qa-wrap-bridge is a read-only MCP bridge that lets a coding agent such as Claude Code or Cursor read the sessions QA-Wrap recorded. It is on npm and in the Official MCP Registry, and it stays off until you turn on Agent bridge in Settings.</p></details>
-    <details class="fold"><summary>Does it work in Arabic?</summary><p>Yes. The interface and the reports come in English and Arabic, right to left where Arabic needs it.</p></details>
-    <details class="fold"><summary>Who makes QA-Wrap?</summary><p>Nader Alzghoul, a QA automation engineer in Amman, Jordan. Contact: naderalzghoulbusiness@gmail.com.</p></details>
-  </div>
-  <div data-lang-block="ar" lang="ar" dir="rtl">
-    <h2 id="faq-ar">أسئلة شائعة</h2>
-    <details class="fold"><summary>ما هي QA-Wrap؟</summary><p>QA-Wrap إضافة متصفح مجانية ومفتوحة المصدر لكتابة تقارير الأخطاء، صُنعت لمختبري الجودة. تسجل جلسة اختبار يدوي في متصفحك، وتربط كل عطل بالنقرة التي سببته، وتكتب تقرير الخلل.</p></details>
-    <details class="fold"><summary>هل QA-Wrap مجانية؟</summary><p>نعم. لا توجد خطة مدفوعة ولا حاجة إلى حساب. QA-Wrap منشورة برخصة MIT وشيفرتها المصدرية متاحة على GitHub.</p></details>
-    <details class="fold"><summary>هل QA-Wrap بديل مجاني عن Jam أو Marker.io أو BugHerd؟</summary><p>نعم، حين يجب أن يبقى التسجيل على جهازك. تلك الأدوات خدمات مستضافة تشارك التقارير عبر سحابتها. أما QA-Wrap فلا خادم لها: تبقى الجلسة في متصفحك حتى ترسلها إلى Jira أو أداة تتبع أو ويب هوك.</p></details>
-    <details class="fold"><summary>هل تغادر بياناتي جهازي؟</summary><p>لا شيء يغادر جهازك حتى ترسله إلى Jira أو أداة تتبع أو ويب هوك. الطلب التلقائي الوحيد هو قراءة بسيطة لقائمة الإصدارات للتحقق من التحديثات.</p></details>
-    <details class="fold"><summary>هل ترسل الخلل إلى Jira؟</summary><p>نعم. يفتح زر الإرسال إلى Jira نافذة واحدة تصوغ الملخص، وتحوّل الخطورة إلى أولوية في Jira، وتعرض ما سيُرسل وما لن يُرسل. تُضبط أدوات التتبع الأخرى والويب هوك من الإعدادات.</p></details>
-    <details class="fold"><summary>في أي متصفحات تعمل؟</summary><p>Chrome وEdge هما المتصفحان المختبَران (Chrome 116 أو أحدث). تُثبَّت في Chrome من ملف الإصدار المضغوط، وفي Edge من متجر إضافات Microsoft Edge. وتُثبَّت في Firefox من إضافات Firefox (بلا تسجيل للشاشة هناك). وصفحة متجر Opera قيد المراجعة.</p></details>
-    <details class="fold"><summary>هل يستطيع وكيل برمجة قراءة التقارير؟</summary><p>نعم. qa-wrap-bridge جسر MCP للقراءة فقط، يتيح لوكيل برمجة مثل Claude Code أو Cursor قراءة الجلسات التي سجلتها QA-Wrap. تجده على npm وفي سجل MCP الرسمي، ويبقى متوقفا حتى تشغّل جسر الوكيل من الإعدادات.</p></details>
-    <details class="fold"><summary>هل تعمل بالعربية؟</summary><p>نعم. الواجهة والتقارير بالإنجليزية والعربية، ومن اليمين إلى اليسار حيث تحتاج العربية ذلك.</p></details>
-    <details class="fold"><summary>من يصنع QA-Wrap؟</summary><p>نادر الزغول، مهندس أتمتة جودة في عمّان، الأردن. للتواصل: naderalzghoulbusiness@gmail.com.</p></details>
-  </div>
-</div></section>
-<section class="band" id="about"><div class="wrap">
-  <div data-lang-block="en" lang="en" dir="ltr">
-    <h2 id="about-en">About QA-Wrap</h2>
-    <ul class="about-facts">
-      <li><strong>What it is.</strong> A free browser extension for manual testers. It records a test session and writes the bug report.</li>
-      <li><strong>Who made it.</strong> Nader Alzghoul, a QA automation engineer in Amman, Jordan. Also known as NJ-Burrito (NJ Burrito, NJ). QA-Wrap is also written QA Wrap or qa-wrap.</li>
-      <li><strong>Licence.</strong> MIT. The source is public and third-party parts keep their own licences.</li>
-    </ul>
-    <ul class="more-grid">
-      <li><a href="https://nj-burrito.github.io/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span><strong>Portfolio</strong><small>Nader's work and projects</small></span></a></li>
-      <li><a href="https://github.com/NJ-Burrito"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span><strong>GitHub</strong><small>Source and releases</small></span></a></li>
-      <li><a href="https://www.linkedin.com/in/nader-alzghoul"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span><strong>LinkedIn</strong><small>Nader's profile</small></span></a></li>
-      <li><a href="mailto:naderalzghoulbusiness@gmail.com"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><strong>Email</strong><small>naderalzghoulbusiness@gmail.com</small></span></a></li>
-    </ul>
-  </div>
-  <div data-lang-block="ar" lang="ar" dir="rtl">
-    <h2 id="about-ar">عن QA-Wrap</h2>
-    <ul class="about-facts">
-      <li><strong>ما هي.</strong> إضافة متصفح مجانية لمن يختبر يدويًا. تسجل جلسة الاختبار وتكتب تقرير الخلل.</li>
-      <li><strong>من صنعها.</strong> نادر الزغول، مهندس أتمتة جودة في عمّان، الأردن، ويُعرف باسم NJ-Burrito. أداة QA-Wrap تُكتب أيضًا QA Wrap.</li>
-      <li><strong>الرخصة.</strong> MIT. الشيفرة معلنة، وتحتفظ المكونات الخارجية برخصها.</li>
-    </ul>
-    <ul class="more-grid">
-      <li><a href="https://nj-burrito.github.io/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span><strong>المعرض</strong><small>أعمال نادر ومشاريعه</small></span></a></li>
-      <li><a href="https://github.com/NJ-Burrito"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span><strong>GitHub</strong><small>الشيفرة والإصدارات</small></span></a></li>
-      <li><a href="https://www.linkedin.com/in/nader-alzghoul"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span><strong>LinkedIn</strong><small>ملف نادر</small></span></a></li>
-      <li><a href="mailto:naderalzghoulbusiness@gmail.com"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><strong>البريد</strong><small>naderalzghoulbusiness@gmail.com</small></span></a></li>
-    </ul>
-  </div>
-</div></section>
 <section class="more" aria-labelledby="more-en"><div class="wrap">
   <div data-lang-block="en" lang="en" dir="ltr">
     <h2 id="more-en">More from Nader</h2>
-    <details class="fold"><summary>Show the links</summary>
     <ul class="more-grid">
       <li><a href="https://nj-burrito.github.io/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span><strong>Portfolio</strong><small>Nader's work and projects</small></span></a></li>
       <li><a href="https://nj-burrito.github.io/NJ-Kit/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/></svg><span><strong>NJ-Kit</strong><small>A working method in 64 skills</small></span></a></li>
@@ -675,13 +121,11 @@
       <li><a href="https://www.linkedin.com/in/nader-alzghoul"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span><strong>LinkedIn</strong><small>Nader on LinkedIn</small></span></a></li>
       <li><a href="https://nj-burrito.github.io/#contact"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><strong>Contact</strong><small>Say hello on the portfolio</small></span></a></li>
     </ul>
-    </details>
   </div>
 </div></section>
 <section class="more" aria-labelledby="more-ar"><div class="wrap">
   <div data-lang-block="ar" lang="ar" dir="rtl">
     <h2 id="more-ar">المزيد من نادر</h2>
-    <details class="fold"><summary>عرض الروابط</summary>
     <ul class="more-grid">
       <li><a href="https://nj-burrito.github.io/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span><strong>المعرض</strong><small>أعمال نادر ومشاريعه</small></span></a></li>
       <li><a href="https://nj-burrito.github.io/NJ-Kit/"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/></svg><span><strong>NJ-Kit</strong><small>منهج عمل من 64 مهارة</small></span></a></li>
@@ -698,7 +142,6 @@
       <li><a href="https://www.linkedin.com/in/nader-alzghoul"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span><strong>LinkedIn</strong><small>ملف نادر</small></span></a></li>
       <li><a href="https://nj-burrito.github.io/ar/#contact"><svg class="fi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><strong>تواصل</strong><small>راسله من المعرض</small></span></a></li>
     </ul>
-    </details>
   </div>
 </div></section>
 
@@ -706,16 +149,18 @@
   <div class="wrap">
     <p data-lang-block="en" lang="en" dir="ltr">QA-Wrap &middot; By Nader Alzghoul (NJ-Burrito)</p>
     <p data-lang-block="ar" lang="ar" dir="rtl">QA-Wrap &middot; من نادر الزغول (NJ-Burrito)</p>
+    <p data-lang-block="en" lang="en" dir="ltr">More by NJ-Burrito: <a href="https://nj-burrito.github.io/">Portfolio of Nader Alzghoul</a> &middot; <a href="https://nj-burrito.github.io/NJ-Kit/">NJ-Kit</a> &middot; <a href="https://nj-burrito.github.io/Business-Wrap/">Business-Wrap</a> &middot; <a href="https://nj-burrito.github.io/Profile-Wrap/">Profile-Wrap</a> &middot; <a href="https://nj-burrito.github.io/NJ-Whip/">NJ-Whip</a> &middot; <a href="https://nj-burrito.github.io/NJ-Flush/">NJ-Flush</a> &middot; <a href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort</a> &middot; <a href="https://nj-burrito.github.io/NJ-Wallpaper/">NJ-Wallpaper</a> &middot; <a href="https://nj-burrito.github.io/NJ-Camera/">NJ-Camera</a> &middot; <a href="https://nj-burrito.github.io/NJ-Font/">NJ-Font</a> &middot; <a href="https://nj-burrito.github.io/story-wrap/">Story-Wrap</a> &middot; <a href="https://github.com/NJ-Burrito">NJ-Burrito on GitHub</a></p>
+    <p data-lang-block="ar" lang="ar" dir="rtl">المزيد من NJ-Burrito: <a href="https://nj-burrito.github.io/">معرض أعمال نادر الزغول</a> &middot; <a href="https://nj-burrito.github.io/NJ-Kit/">NJ-Kit</a> &middot; <a href="https://nj-burrito.github.io/Business-Wrap/">Business-Wrap</a> &middot; <a href="https://nj-burrito.github.io/Profile-Wrap/">Profile-Wrap</a> &middot; <a href="https://nj-burrito.github.io/NJ-Whip/ar/">NJ-Whip</a> &middot; <a href="https://nj-burrito.github.io/NJ-Flush/">NJ-Flush</a> &middot; <a href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort</a> &middot; <a href="https://nj-burrito.github.io/NJ-Wallpaper/">NJ-Wallpaper</a> &middot; <a href="https://nj-burrito.github.io/NJ-Camera/">NJ-Camera</a> &middot; <a href="https://nj-burrito.github.io/NJ-Font/">NJ-Font</a> &middot; <a href="https://nj-burrito.github.io/story-wrap/">Story-Wrap</a> &middot; <a href="https://github.com/NJ-Burrito">NJ-Burrito على GitHub</a></p>
     <div class="sig" data-lang-block="en" lang="en" dir="ltr"><nj-signature></nj-signature></div>
     <div class="sig" data-lang-block="ar" lang="ar" dir="rtl"><nj-signature></nj-signature></div>
     <ul data-lang-block="en" lang="en" dir="ltr">
-      <li><a href="support.html">Support</a></li>
+      <li><a href="./">Home</a></li>
       <li><a href="privacy.html">Privacy</a></li>
       <li><a href="terms.html">Terms</a></li>
       <li><a href="trust.html">Trust</a></li>
     </ul>
     <ul data-lang-block="ar" lang="ar" dir="rtl">
-      <li><a href="support.html">الدعم</a></li>
+      <li><a href="./">الرئيسية</a></li>
       <li><a href="privacy.html">الخصوصية</a></li>
       <li><a href="terms.html">الشروط</a></li>
       <li><a href="trust.html">الثقة</a></li>
@@ -724,7 +169,7 @@
 </footer>
 
 <script src="assets/site.js" defer></script>
-<script src="assets/hero.js" defer></script>
 <script src="assets/nj-signature.js" defer></script>
+<script src="assets/home.js" defer></script>
 </body>
 </html>

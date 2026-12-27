@@ -1,0 +1,258 @@
+{
+ "films": {
+  "en": [
+   {
+    "src": "media/qa-wrap-every-moment-en.mp4",
+    "img": "media/qa-wrap-every-moment-en.jpg",
+    "t": "Every Moment, Kept",
+    "d": "One recording keeps every click, request and page change, and points the one real failure at the step behind it.",
+    "time": "42 s"
+   },
+   {
+    "src": "media/qa-wrap-one-report-en.mp4",
+    "img": "media/qa-wrap-one-report-en.jpg",
+    "t": "One Report, Every Desk",
+    "d": "The session writes the bug report, in the shape your team reads, and sends it where they work.",
+    "time": "42 s"
+   },
+   {
+    "src": "media/qa-wrap-show-it-en.mp4",
+    "img": "media/qa-wrap-show-it-en.jpg",
+    "t": "Show It, Don't Describe It",
+    "d": "Every bug arrives with its picture, its clip and the marks that point at it.",
+    "time": "40 s"
+   },
+   {
+    "src": "media/qa-wrap-the-toolbox-en.mp4",
+    "img": "media/qa-wrap-the-toolbox-en.jpg",
+    "t": "The Whole Toolbox",
+    "d": "The checks a page needs, in one popup, while you test it.",
+    "time": "43 s"
+   },
+   {
+    "src": "media/qa-wrap-yours-sealed-en.mp4",
+    "img": "media/qa-wrap-yours-sealed-en.jpg",
+    "t": "Yours, and Sealed",
+    "d": "Your evidence stays on your machine, carries your name, and shows when anyone has changed it.",
+    "time": "47 s"
+   },
+   {
+    "src": "media/qa-wrap-your-way-en.mp4",
+    "img": "media/qa-wrap-your-way-en.jpg",
+    "t": "Your Language, Your Numbers, Your Agent",
+    "d": "QA Wrap fits the way you work: in Arabic or English, with your own numbers, beside your coding agent, learned by playing.",
+    "time": "40 s"
+   }
+  ],
+  "ar": [
+   {
+    "src": "media/qa-wrap-every-moment-ar.mp4",
+    "img": "media/qa-wrap-every-moment-ar.jpg",
+    "t": "كل لحظة محفوظة",
+    "d": "تسجيل واحد يحفظ كل نقرة وطلب وتغيير صفحة، ويشير بالخلل الحقيقي إلى الخطوة التي سببته.",
+    "time": "42 ثانية"
+   },
+   {
+    "src": "media/qa-wrap-one-report-ar.mp4",
+    "img": "media/qa-wrap-one-report-ar.jpg",
+    "t": "تقرير واحد لكل مكتب",
+    "d": "الجلسة تكتب تقرير الخلل بالشكل الذي يقرؤه فريقك، وترسله إلى حيث يعمل.",
+    "time": "42 ثانية"
+   },
+   {
+    "src": "media/qa-wrap-show-it-ar.mp4",
+    "img": "media/qa-wrap-show-it-ar.jpg",
+    "t": "أره ولا تصفه",
+    "d": "كل خلل يصل ومعه صورته ومقطعه والعلامات التي تشير إليه.",
+    "time": "40 ثانية"
+   },
+   {
+    "src": "media/qa-wrap-the-toolbox-ar.mp4",
+    "img": "media/qa-wrap-the-toolbox-ar.jpg",
+    "t": "عدة الاختبار كاملة",
+    "d": "الفحوص التي تحتاجها الصفحة في نافذة واحدة، وأنت تختبرها.",
+    "time": "43 ثانية"
+   },
+   {
+    "src": "media/qa-wrap-yours-sealed-ar.mp4",
+    "img": "media/qa-wrap-yours-sealed-ar.jpg",
+    "t": "عملك، مختوم",
+    "d": "أدلتك تبقى على جهازك، وتحمل اسمك، وتكشف أي تعديل يطرأ عليها.",
+    "time": "47 ثانية"
+   },
+   {
+    "src": "media/qa-wrap-your-way-ar.mp4",
+    "img": "media/qa-wrap-your-way-ar.jpg",
+    "t": "بلغتك، وبأرقامك، ومع وكيلك",
+    "d": "يناسب QA Wrap طريقة عملك: بالعربية أو الإنجليزية، وبأرقامك أنت، بجانب وكيلك البرمجي، ويُتعلَّم باللعب.",
+    "time": "40 ثانية"
+   }
+  ]
+ },
+ "tutorials": {
+  "en": [
+   {
+    "src": "media/tutorials/record-a-session-en.mp4",
+    "img": "media/tutorials/record-a-session-en.jpg",
+    "t": "Record a session",
+    "d": "Wake QA Wrap on the site you are testing, name the run, press Start, then read what it caught.",
+    "time": "52 s"
+   },
+   {
+    "src": "media/tutorials/trace-a-failure-en.mp4",
+    "img": "media/tutorials/trace-a-failure-en.jpg",
+    "t": "Trace a failure to the click",
+    "d": "A request fails. QA Wrap shows the click that came right before it, with its time.",
+    "time": "52 s"
+   },
+   {
+    "src": "media/tutorials/notes-and-bugs-en.mp4",
+    "img": "media/tutorials/notes-and-bugs-en.jpg",
+    "t": "Notes and bugs",
+    "d": "Write a note while you test, mark it as a bug, attach a screenshot, and find it again on the timeline.",
+    "time": "52 s"
+   },
+   {
+    "src": "media/tutorials/export-and-seal-en.mp4",
+    "img": "media/tutorials/export-and-seal-en.jpg",
+    "t": "Export and seal",
+    "d": "Export the whole timeline as a Markdown file with your profile in it, sealed so any hand edit is detected, then check it with Verify file.",
+    "time": "54 s"
+   },
+   {
+    "src": "media/tutorials/profile-and-fine-print-en.mp4",
+    "img": "media/tutorials/profile-and-fine-print-en.jpg",
+    "t": "Profile and fine print",
+    "d": "Set your name and an optional picture. Every export ends with one small line, so the work can be traced to you.",
+    "time": "46 s"
+   },
+   {
+    "src": "media/tutorials/kpi-dashboard-en.mp4",
+    "img": "media/tutorials/kpi-dashboard-en.jpg",
+    "t": "The KPI dashboard",
+    "d": "Time spent testing, page coverage and bugs filed, counted from your own sessions, then exported as a PDF.",
+    "time": "54 s"
+   }
+  ],
+  "ar": [
+   {
+    "src": "media/tutorials/record-a-session-ar.mp4",
+    "img": "media/tutorials/record-a-session-ar.jpg",
+    "t": "سجل جلسة",
+    "d": "أيقظ QA-Wrap على الموقع الذي تختبره، وسم الجلسة، واضغط ابدأ، ثم اقرأ ما التقطته.",
+    "time": "52 ثانية"
+   },
+   {
+    "src": "media/tutorials/trace-a-failure-ar.mp4",
+    "img": "media/tutorials/trace-a-failure-ar.jpg",
+    "t": "تتبع الخطأ إلى النقرة",
+    "d": "يفشل طلب، فتعرض QA-Wrap النقرة التي سبقته مباشرة مع وقتها.",
+    "time": "52 ثانية"
+   },
+   {
+    "src": "media/tutorials/notes-and-bugs-ar.mp4",
+    "img": "media/tutorials/notes-and-bugs-ar.jpg",
+    "t": "الملاحظات والأخطاء",
+    "d": "دون ملاحظة أثناء الاختبار، وسجلها كخلل، وأرفق لقطة شاشة، ثم اعثر عليها على الخط الزمني.",
+    "time": "52 ثانية"
+   },
+   {
+    "src": "media/tutorials/export-and-seal-ar.mp4",
+    "img": "media/tutorials/export-and-seal-ar.jpg",
+    "t": "التصدير والختم",
+    "d": "صدر الخط الزمني كاملا في ملف نصي منسق (Markdown) ومعه ملفك الشخصي، مختوما ليكشف أي تعديل يدوي، ثم تحقق منه بزر «تحقق من ملف مختوم».",
+    "time": "54 ثانية"
+   },
+   {
+    "src": "media/tutorials/profile-and-fine-print-ar.mp4",
+    "img": "media/tutorials/profile-and-fine-print-ar.jpg",
+    "t": "ملفك الشخصي والسطر التعريفي",
+    "d": "اكتب اسمك وأضف صورة إن شئت. ينتهي كل ملف تصدره بسطر صغير واحد ليُنسب العمل إليك.",
+    "time": "46 ثانية"
+   },
+   {
+    "src": "media/tutorials/kpi-dashboard-ar.mp4",
+    "img": "media/tutorials/kpi-dashboard-ar.jpg",
+    "t": "لوحة مؤشرات أدائك",
+    "d": "الوقت الذي قضيته في الاختبار وتغطية الصفحات والأخطاء المسجلة، محسوبة من جلساتك أنت، ثم تصدّر بصيغة PDF.",
+    "time": "54 ثانية"
+   }
+  ]
+ },
+ "shots": {
+  "en": [
+   {
+    "src": "assets/shots/1-report-broke-3.11.0.png",
+    "alt": "The QA-Wrap report for a session titled Application submit returns 500. A red Failed badge sits above the headline POST /api/applications 500, right after: Clicked Submit application, with the three steps to reproduce listed beside it and the third highlighted. Chips read 1 traced failure, 1 related error and 7 accessibility issues, and the What broke tab shows the click and the failed request side by side.",
+    "w": "1280",
+    "h": "800",
+    "cap": "The failure and the click before it: the headline names the request, the steps to reproduce end on the click that caused it, and nothing says Passed."
+   },
+   {
+    "src": "assets/shots/2-popup-recording-3.11.0.png",
+    "alt": "The QA-Wrap popup during a session. A card reads Awake, allowed on every site, with a Sleep button. A progress line reads 4 of 7 activities, next Design. The session Application submit returns 500 shows 10 events and 9 problems, above a note field, a Screenshot and note button and a Stop and review button.",
+    "w": "1280",
+    "h": "800",
+    "cap": "The popup mid-session. The card at the top always says whether the window is awake, because that is the switch behind every greyed-out tool."
+   },
+   {
+    "src": "assets/shots/3-inpage-bar-3.11.0.png",
+    "alt": "The QA-Wrap bar docked at the bottom of a plain application form during a session. It shows a recording timer, a red problems chip reading 4, a Stop and review button and the four purpose tabs.",
+    "w": "1280",
+    "h": "800",
+    "cap": "The bar keeps a live count of problems, 4 here, so you know a failure happened before you open the report."
+   },
+   {
+    "src": "assets/shots/4-inpage-palette-3.11.0.png",
+    "alt": "A plain application form with the QA-Wrap value palette open over the Applicant name field. It lists boundary values including empty, single space, leading and trailing spaces, exactly max 40 characters and max plus one, then a section of Arabic and right-to-left values.",
+    "w": "1280",
+    "h": "800",
+    "cap": "The value palette reads what the field declares, then offers the partitions and boundaries for it. Arabic and right-to-left cases sit in the same list."
+   },
+   {
+    "src": "assets/shots/5-report-filing-3.11.0.png",
+    "alt": "The File to Jira dialog open over the report. It shows the project APP, issue type Bug, a drafted summary, how severity maps to a Jira priority, and a list of what will be sent and what will not.",
+    "w": "1280",
+    "h": "800",
+    "cap": "File to Jira in one dialog that lists what is sent and what is not: cookies, passwords and other tabs never leave the browser."
+   }
+  ],
+  "ar": [
+   {
+    "src": "assets/shots/ar/1-report-broke-3.11.0.png",
+    "alt": "تقرير QA-Wrap لجلسة عنوانها: إرسال الطلب يعيد الخطأ 500. شارة حمراء تقرأ فشل فوق العنوان: طلب POST إلى api/applications يعيد 500 مباشرة بعد: ضغط إرسال الطلب، وبجانبه خطوات إعادة الإنتاج الثلاث والثالثة مميزة. تقرأ الشارات: عطل واحد متتبع، وخطأ واحد مرتبط، و7 مشكلات وصول، وتبويب ما الذي تعطل يعرض الضغطة والطلب الفاشل جنبا إلى جنب.",
+    "w": "1280",
+    "h": "800",
+    "cap": "العطل والضغطة التي سبقته: العنوان يسمي الطلب، وخطوات إعادة الإنتاج تنتهي عند الضغطة التي سببته، ولا شيء فيه يقول نجح."
+   },
+   {
+    "src": "assets/shots/ar/2-popup-recording-3.11.0.png",
+    "alt": "القائمة المنبثقة لـ QA-Wrap أثناء جلسة. بطاقة تقرأ: مستيقظة، مسموح على كل موقع، مع زر نوم. سطر تقدم يقرأ: 4 من 7 أنشطة، والتالي التصميم. تظهر الجلسة إرسال الطلب يعيد الخطأ 500 عشرة أحداث و9 مشكلات، فوق حقل ملاحظة وزر لقطة وملاحظة وزر أوقف وراجع.",
+    "w": "1280",
+    "h": "800",
+    "cap": "القائمة المنبثقة في منتصف الجلسة. البطاقة أعلاها تقول دائما إن كانت النافذة مستيقظة، لأن ذلك هو المفتاح خلف كل أداة رمادية اللون."
+   },
+   {
+    "src": "assets/shots/ar/3-inpage-bar-3.11.0.png",
+    "alt": "شريط QA-Wrap مثبتا أسفل نموذج طلب بسيط أثناء جلسة. يظهر فيه مؤقت التسجيل، وشارة حمراء للمشكلات تقرأ 4، وزر أوقف وراجع، وتبويبات الأغراض الأربعة.",
+    "w": "1280",
+    "h": "800",
+    "cap": "الشريط يعد المشكلات أثناء الاختبار، وهي 4 هنا، فتعرف أن عطلا وقع قبل أن تفتح التقرير."
+   },
+   {
+    "src": "assets/shots/ar/4-inpage-palette-3.11.0.png",
+    "alt": "نموذج طلب بسيط ولوحة قيم QA-Wrap مفتوحة فوق حقل اسم مقدم الطلب. تسرد قيما حدية منها: فارغ، مسافة واحدة، مسافات بادئة ولاحقة، الحد الأقصى بالضبط 40 حرفا، والحد الأقصى زائد واحد، ثم قسم لقيم عربية واتجاه من اليمين لليسار.",
+    "w": "1280",
+    "h": "800",
+    "cap": "لوحة القيم تقرأ ما تعلنه الخانة، ثم تعرض التجزئات والقيم الحدية المناسبة لها. الحالات العربية واتجاه اليمين لليسار في القائمة نفسها."
+   },
+   {
+    "src": "assets/shots/ar/5-report-filing-3.11.0.png",
+    "alt": "نافذة رفع إلى Jira مفتوحة فوق التقرير. تعرض المشروع APP ونوع المهمة Bug وملخصا مسودة وكيف تتحول الشدة إلى أولوية في Jira وقائمة بما سيرسل وما لن يرسل.",
+    "w": "1280",
+    "h": "800",
+    "cap": "رفع إلى Jira في نافذة واحدة تسرد ما يرسل وما لا يرسل: ملفات تعريف الارتباط وكلمات المرور والتبويبات الأخرى لا تغادر المتصفح."
+   }
+  ]
+ }
+}

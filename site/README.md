@@ -27,8 +27,8 @@ Every link inside the site is a bare filename (`privacy.html`, not
 without a single edit, and a plain static file server needs no rewrite rules
 to serve it.
 
-The home page hero (`assets/hero.css`, `assets/hero.js`, the loop, banners and share cards) is built by
-`node identity/hero/build.mjs`; see `identity/hero/README.md`.
+`index.html` and the stone tile are written by `identity/slab/site_build.py`: change the words there, not in the page. The film
+(`assets/slab-*`), the README banners and the share pictures come from the same folder; see `identity/slab/README.md`.
 
 ## The paths are a contract
 
